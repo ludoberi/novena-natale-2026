@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La grotta della novena</title>
+<meta name="claude:search" content="Prova grafica di una grotta del presepe in stile piatto e moderno, fatta di nove pietre grigie con i nomi dei giorni di una novena, una pietra dorata con il nome di Gesù e una stella. Un cursore simula i giorni: le pietre si posano una alla volta e il 24 la Santa Famiglia si colora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE prova grafica, sobria e calda
+   IDEA una grotta di pietre posata una sera alla volta, in stile illustrazione piatta
+   PICTURE la grotta grande al centro, con la Santa Famiglia che si accende il 24
+   COLOUR viola profondo della pagina, pietre grigie, oro per cuore e stella, colori pieni per i personaggi
+   TYPE Lora per i nomi, Source Sans 3 per il resto
+   LAYOUT titolo breve, grotta, cursore dei giorni sotto */
+:root{color-scheme:dark;--vio:#2f1646;--vio2:#43205f;--ink:#fffaf0;--soft:#d9c8e6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--vio),var(--vio2) 60%);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;min-height:100svh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(5vw,16px) 40px}
+h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0}
+.lead{margin:6px 0 0;color:var(--soft);font-size:16px}
+.fig{margin:18px auto 0;max-width:620px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2}}
+.lit{animation:lit 2.2s ease-out both}
+@keyframes lit{from{opacity:0}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.12) rotate(8deg)}}
+.ctrl{margin:18px auto 0;max-width:520px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.ctrl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctrl output{color:#f6d77e;white-space:nowrap}
+input[type=range]{width:100%;margin:10px 0 4px;accent-color:#f2c14e;height:32px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f6d77e;outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>La grotta della novena</h1>
+  <p class="lead">Novena di Natale 2026, Unità pastorale SS. Salvatore - S. Paolo, Nicosia. Sposta il cursore per vedere come la grotta cresce sera dopo sera.</p>
+  <div class="fig"><svg id="g" viewBox="0 0 1000 880" role="img" aria-label="Grotta di pietre grigie con pietra dorata di Gesù, stella e Santa Famiglia"></svg></div>
+  <div class="ctrl">
+    <label for="d"><span>Sera simulata</span><output id="out"></output></label>
+    <input type="range" id="d" min="15" max="24" step="1" value="18">
+    <div class="btns"><button id="play" type="button">Guarda tutta la novena</button><button id="all" type="button">Vai al 24</button></div>
+  </div>
+  <p class="note">Su ogni pietra c'è la parola del sussidio dei giovani e, in corsivo, quella del sussidio dei ragazzi quando è diversa.</p>
+</div>
+<script>
+{
+const KN={17:'Fiducia',19:'Perdono',20:'Cura',21:'Unità',23:'Stupore'};
+const D=[[16,'Umiltà'],[17,'Fragilità'],[18,'Ascolto'],[19,'Ricomporre'],[20,'Custodia'],[21,'Comunione'],[22,'Servizio'],[23,'Meraviglia']];
+const WD={15:'prima della novena',16:'mercoledì 16',17:'giovedì 17',18:'venerdì 18',19:'sabato 19',20:'domenica 20',21:'lunedì 21',22:'martedì 22',23:'mercoledì 23',24:'giovedì 24'};
+/* centro, semiassi e rotazione di ogni pietra */
+const ST={16:[150,742,142,90,-4],17:[850,742,142,90,4],18:[168,560,138,88,3],19:[832,560,138,88,-3],20:[226,386,130,84,-5],21:[774,386,130,84,5],22:[300,222,122,80,-8],23:[700,222,122,80,8]};
+const svg=document.getElementById('g'),rng=document.getElementById('d'),out=document.getElementById('out');
+let shown=new Set();
+function blob(cx,cy,rx,ry,seed,rot){
+  let q=seed*7919+17;const rnd=()=>((q=q*16807%2147483647)/2147483647);
+  const N=9,pts=[],c=Math.cos(rot*Math.PI/180),s=Math.sin(rot*Math.PI/180);
+  for(let i=0;i<N;i++){const t=i/N*Math.PI*2+rnd()*0.25,f=0.9+rnd()*0.16;
+    const x=rx*f*Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**0.55,y=ry*f*Math.sign(Math.sin(t))*Math.abs(Math.sin(t))**0.55;
+    pts.push([cx+x*c-y*s,cy+x*s+y*c]);}
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  let d='M'+m(pts[N-1],pts[0]).map(v=>v.toFixed(1)).join(',');
+  for(let i=0;i<N;i++){const p=pts[i],n=m(p,pts[(i+1)%N]);d+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${n[0].toFixed(1)},${n[1].toFixed(1)}`}
+  return d+'Z';
+}
+const STAR=(x,y,R,r,n)=>{let d='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,k=i%2?r:R;d+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+','+(y+k*Math.sin(a)).toFixed(1)}return d+'Z'};
+const HEART=(x,y,s)=>`M${x},${y+0.42*s} C${x-0.62*s},${y+0.02*s} ${x-0.6*s},${y-0.5*s} ${x},${y-0.26*s} C${x+0.6*s},${y-0.5*s} ${x+0.62*s},${y+0.02*s} ${x},${y+0.42*s}Z`;
+/* personaggi: forme piatte, colorate solo la sera del 24 */
+function people(on){
+  const C=(col)=>on?col:'rgba(255,248,230,.14)',L=on?'none':'rgba(255,248,230,.5)',sw=on?0:3;
+  const P=(d,col,extra='')=>`<path d="${d}" fill="${C(col)}" stroke="${L}" stroke-width="${sw}" ${extra}/>`;
+  const O=(cx,cy,r,col)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C(col)}" stroke="${L}" stroke-width="${sw}"/>`;
+  let s='';
+  /* Maria */
+  s+=P('M384,830 L478,830 L462,640 Q431,598 400,640 Z','#4f7fc4')+P('M392,650 Q394,578 431,576 Q468,578 470,650 L458,700 Q450,628 431,626 Q412,628 404,700 Z','#e9eef6')+O(431,612,26,'#efc6a2');
+  /* Giuseppe */
+  s+=P('M528,830 L628,830 L612,612 Q578,568 544,612 Z','#8a6a3c')+O(578,584,28,'#d9a77d')+P('M552,590 Q550,632 578,640 Q606,632 604,590 Q592,606 578,606 Q564,606 552,590 Z','#5a3a24')+P('M548,572 Q578,540 608,572 Q594,560 578,560 Q562,560 548,572 Z','#5a3a24');
+  s+=`<path d="M640,560 L648,830" stroke="${on?'#6b4a26':'rgba(255,248,230,.5)'}" stroke-width="9" stroke-linecap="round"/>`;
+  /* mangiatoia e Gesu */
+  s+=P('M432,780 L568,780 L552,830 L448,830 Z','#a8743f')+P('M432,780 L446,762 L458,778 L472,760 L486,778 L500,760 L514,778 L528,760 L542,778 L556,762 L568,780 Z','#f2c14e');
+  if(on)s+=`<circle class="lit" cx="474" cy="746" r="26" fill="#f6d77e" opacity=".55"/>`;
+  s+=P('M470,756 Q500,732 540,748 Q548,762 520,768 Q490,772 470,756 Z','#fbf7ef')+O(474,746,15,'#efc6a2');
+  return s;
+}
+function draw(){
+  const up=+rng.value,all=up>=24;
+  out.textContent=WD[up];
+  let s=`<defs><radialGradient id="cave" cx=".5" cy=".85" r=".75"><stop offset="0" stop-color="#ffe7a8" stop-opacity="${all?.95:.22}"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#f6d77e" stop-opacity=".45"/><stop offset="1" stop-color="#f6d77e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#e0a92e"/></linearGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdde1"/><stop offset="1" stop-color="#aeb1b8"/></linearGradient></defs>`;
+  if(all)s+=`<circle class="lit" cx="500" cy="470" r="560" fill="url(#halo)"/>`;
+  s+=`<ellipse cx="500" cy="846" rx="470" ry="20" fill="#000" opacity=".25"/>`;
+  /* grotta: volta di roccia e apertura illuminata */
+  s+=`<path d="M236,836 L236,520 Q236,262 500,250 Q764,262 764,520 L764,836 Z" fill="${all?'#8f939b':'rgba(255,255,255,.07)'}" stroke="rgba(255,255,255,.28)" stroke-width="3" ${all?'':'stroke-dasharray="10 8"'}/>`;
+  s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="#1c0d2c"/>`;
+  s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="url(#cave)"/>`;
+  s+=people(all);
+  let k=0;
+  D.forEach(([n,t])=>{
+    const [cx,cy,rx,ry,rot]=ST[n],open=n<=up,fresh=open&&!shown.has(n),today=n===up;
+    s+=`<g class="${fresh?'drop':''}" style="${fresh?`animation-delay:${(k++*0.12).toFixed(2)}s`:''}">`;
+    if(open){
+      s+=`<path d="${blob(cx+6,cy+12,rx,ry,n,rot)}" fill="#14081f" opacity=".35"/>`;
+      s+=`<path d="${blob(cx,cy,rx,ry,n,rot)}" fill="url(#rock)"/>`;
+      s+=`<path d="${blob(cx-6,cy-10,rx*.82,ry*.62,n+30,rot)}" fill="#eceef1" opacity=".75"/>`;
+    }else{
+      s+=`<path d="${blob(cx,cy,rx,ry,n,rot)}" fill="rgba(255,255,255,.06)" stroke="rgba(230,215,245,.55)" stroke-width="3" stroke-dasharray="12 9"/>`;
+    }
+    if(today&&!all)s+=`<path class="pulse" d="${blob(cx,cy,rx+10,ry+10,n,rot)}" fill="none" stroke="#f6d77e" stroke-width="6"/>`;
+    const ink=open?'#2c2f36':'#e6d9f2',fs=t.length>8?34:38;
+    const kn=KN[n],dy=kn?-14:0;
+    s+=`<text x="${cx}" y="${cy-14+dy}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="${ink}" opacity=".7">${n} dic</text>`;
+    s+=`<text x="${cx}" y="${cy+26+dy}" text-anchor="middle" font-family="Lora,serif" font-weight="600" font-size="${fs}" fill="${ink}">${t}</text>`;
+    if(kn)s+=`<text x="${cx}" y="${cy+50}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-style="italic" font-weight="600" font-size="26" fill="${ink}" opacity=".85">${kn}</text>`;
+    s+=`</g>`;
+    if(open)shown.add(n);
+  });
+  /* pietra di Gesu, chiave di volta, e stella */
+  const K=blob(500,252,118,84,24,0);
+  if(all){
+    s+=`<g class="drop"><path d="${blob(506,264,118,84,24,0)}" fill="#14081f" opacity=".35"/><path d="${K}" fill="url(#gold)"/><path d="${blob(494,242,96,52,54,0)}" fill="#fff1c4" opacity=".55"/>`;
+    s+=`<text x="500" y="238" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#4a2a10" opacity=".75">24 dic</text>`;
+    s+=`<text x="500" y="280" text-anchor="middle" font-family="Lora,serif" font-weight="600" font-size="46" fill="#4a2a10">Gesù</text></g>`;
+    s+=`<g class="twinkle"><path d="${STAR(500,86,70,22,8)}" fill="#ffd76a"/><path d="${STAR(500,86,36,12,8)}" fill="#fff4c9"/></g>`;
+  }else{
+    s+=`<path d="${K}" fill="rgba(255,255,255,.05)" stroke="#e6c97a" stroke-width="3" stroke-dasharray="12 9"/>`;
+    s+=`<text x="500" y="238" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#f6e3a8" opacity=".75">24 dic</text>`;
+    s+=`<text x="500" y="280" text-anchor="middle" font-family="Lora,serif" font-weight="600" font-size="44" fill="#f6e3a8" opacity=".85">Gesù</text>`;
+    s+=`<path d="${STAR(500,86,70,22,8)}" fill="rgba(255,240,200,.08)" stroke="#e6c97a" stroke-width="3" stroke-dasharray="8 6"/>`;
+  }
+  svg.innerHTML=s;
+}
+rng.addEventListener('input',()=>{if(+rng.value<Math.max(...shown,15))shown=new Set([...shown].filter(n=>n<=+rng.value));draw()});
+let timer=null;
+document.getElementById('play').addEventListener('click',()=>{clearInterval(timer);rng.value=15;shown=new Set();draw();timer=setInterval(()=>{if(+rng.value>=24){clearInterval(timer);return}rng.value=+rng.value+1;draw()},1100)});
+document.getElementById('all').addEventListener('click',()=>{clearInterval(timer);rng.value=24;draw()});
+draw();
+}
+</script>
+</body>
+</html>

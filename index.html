@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena di Natale 2026</title>
+<meta name="claude:search" content="Pagina della novena di Natale per una comunità parrocchiale, dal 16 al 24 dicembre. Un arco di nove pietre fa da menu e ogni pietra si apre la sera della sua data: toccandola si apre il giorno con l'audio, la Parola, la preghiera e un piccolo impegno da vivere a casa. Ogni giorno ha anche una sezione per i ragazzi con una vignetta da colorare e un quiz. Ha un pulsante per condividere ogni giorno su WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&family=Bangers&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, raccolto e caldo: una preghiera da tenere in tasca
+   IDEA l'arco di pietre del sussidio, costruito un giorno alla volta
+   PICTURE l'arco di nove pietre disegnato grande, che fa anche da menu
+   COLOUR viola dell'Avvento che sfuma nel bianco e oro del Natale; pietre bianco-oro, stella oro; pagina bianca per leggere
+   TYPE Lora per i titoli, Source Sans 3 per il testo
+   LAYOUT laptop: arco fisso a sinistra, giorno a destra; telefono: titolo, arco, giorno */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15111a);--ink:light-dark(#1c1622,#efe9f3);--soft:light-dark(#62586d,#b8aec2);--wine:light-dark(#43205f,#331849);--wine2:light-dark(#2f1646,#241035);--stone:#f3e7c6;--gold:#e9b949;--dawn:#fbf3dc;--line:light-dark(#e9e2ef,#2e2638);--panel:light-dark(#faf7fc,#1f1926)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:1;color:#fffaf0;padding:clamp(24px,4vw,44px) 0 4px;max-width:720px;margin:0 auto}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.brand img{width:84px;height:auto;flex:none;animation:logoIn 1s cubic-bezier(.2,.9,.3,1.2) both}
+.brand p{margin:0;font-size:15px;line-height:1.3;color:#e6dcf0}
+.brand b{color:#fff;font-size:17px;font-weight:700}
+.top h1{font-size:clamp(40px,6vw,62px);color:#fff;animation:rise .9s .15s both}
+.top .theme{font-family:Lora,Georgia,serif;font-size:clamp(17px,1.9vw,20px);line-height:1.35;color:#f6e3a8;margin:12px 0 0;animation:rise .9s .3s both}
+.top .sub{margin:8px 0 0;font-size:18px;color:#e6dcf0;animation:rise .9s .45s both}
+@keyframes logoIn{from{opacity:0;transform:scale(.7) rotate(-12deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+</style>
+
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr);max-width:none}
+.archcol{display:flex;flex-direction:column;background:var(--dawn)}
+.sky{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--wine2),var(--wine) 320px);color:#fffaf0;padding:0 max(5vw,16px) 22px}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars span{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;opacity:.15;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.85}}
+.sky>*:not(.stars){position:relative}
+.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.glow{animation:glowIn 2.4s ease-out both}
+.silon{animation:glowIn 2.4s ease-out both}
+@keyframes glowIn{from{opacity:0}}
+.starkey{transform-box:fill-box;transform-origin:center;animation:spin 6s ease-in-out infinite}
+@keyframes spin{50%{transform:scale(1.18) rotate(14deg)}}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dawn{flex:1;background:linear-gradient(180deg,var(--wine) 0,#7a5a9c 22px,#e8d9b4 70px,var(--dawn) 120px);color:#3a2450;padding:96px max(5vw,16px) 28px}
+.fig{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.fig>svg{display:block;width:100%;height:auto;aspect-ratio:1000/880;overflow:visible}
+.stoneg{cursor:pointer}
+.stoneg{cursor:pointer;outline:none}
+.stoneg:focus-visible .sp{stroke:var(--gold);stroke-width:4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px;color:#e6dcf0;margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:14px;font-size:14px;color:#e6dcf0}
+.sim[hidden]{display:none}
+.sim select{font:16px "Source Sans 3",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #9d85b8;background:var(--wine2);color:#fffaf0;min-height:44px}
+.how{max-width:620px;margin:0 auto;font-size:16.5px;color:#3f3150;line-height:1.6}
+.how h2{font-size:28px;color:#3a2450;margin-bottom:6px}
+.how p{margin:0 0 10px}
+@media(min-width:960px){
+ .main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+ .archcol{position:sticky;top:0;align-self:start;min-height:100svh}
+ .sky{padding-top:24px}
+}
+</style>
+<main class="main">
+<section class="archcol" aria-label="L'arco della novena">
+  <div class="sky">
+<div class="stars" id="stars" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><img src="data:image/webp;base64,UklGRqosAABXRUJQVlA4WAoAAAAQAAAAuAAArQAAQUxQSE0FAAABoIVtm3G3mqXYqhvbqW3btm3btm3bbZwitm2vFTtpMoe9Zv6Z72jv64qICUD/Ky7SNGhv5dJt2KSpU0e7jJ45afzwgX17uNhbG+vBRup043dIaFx6bnF5ZU1tXVl1TXVFqVxemJ+VFh/66YCtBCZaFhOuehVjsvnBX66cmdEWEiodF93+Ei5vwnTWJFyygEFr56Fv4xWY8kL/Ay7mHcV86/IysQwLs0We8nGIFrd0h3nKsaDroh64aPHI5GhcIxa+InSvLmdELq+zMCP/urtxZeBnBWZozHB+2H6qwGyN7yvmxOVszNyqJ+140OZbM2Zx5sPRzOsRjVmduYRt2ucKMLuzZ4gZ1jWoBbNcccOIWdZxmPX+Y5WZJN6citkvf2/HIOm1MszFiFnMkZ2rwJzMPcgYyc1qzM2MYUxRul2FOZrQjyGiW1WYqzHd2LG3FHPWT4UVhomYu3ekbDD4gfnb9MqIBcZemMshw4XX8Q/mdJiD0Cz+YG5H9hSW7B3muJ++oIaX8ax6qZDcUjHXfXWF4xqDOX9aMN2iMO8VawUi8cT8z1sljDElAMDJ/YWg7Y9B+EgIR5pgUDiTvvaxGIj++tSNbYRCzU7qvDEYA9Uom1ENB3lnutpEYEA+put4MyRyLGnSisCg/KxB0dQqWFTvp0fdGwPzjzY1znJoFDhQcwGD8wwtNnnw8KblIYanoisdxikAwR/pOIghWraCiq8gwX90KDBIhklhbwpG1MMEr6bgIQbqdwkxWTBUUu2Itc+FSpETsS0YqmV2xN6BBe8ipRYBlwBlQrZyuFTPJjSoES74qyqZ3RiwkR3JfIVMnAkRlUDIJJsS0YkAjTORtkmQaThExCIbMs3LiLjKIYO3EFlbD5oLROY0gOYWkT61oLlDZFMLaB4SOYFBe4/IGdjcJ3ICNg+JHIfNXSJHYXObyAnY3CJyFDY3iexpBs0lIuNqIVM3m0jnUsg0LCMysxwyTeuI2ORBpmIaEeNMyBQMIWKTBZlkayIq4ZCJsyeC3kEmzJzMMch80yZzEDLXEdmh9XCpmUbIOBcuWd0JiYLh4q1GCF0FS/N5RHpQKVQyOxNDP6DyHpGfCpVVFDiWwqR2FAWSIJjkOlOAjsDklzoNDrkgeYyodIdI2WA65jcDJLINHbrRADmFKL0Cj3gzWvrmg+MgovYNNLJM6OlTDAwvDXpkfrConY4oXlMGiqg2NCn7gOIMonp6FSASrOnSi4DD30OI8kP1YIgypk0/FAqVOxD10wuB8EKfPtFtGMSYIwG2j4JA9TIkyHM1AAiQCUPHg3+1O5BAjSO452cgFDQ9l3OpvZBwL9RxrXw9ErD6Z669UhUS6hDGMa+2SNhT0rkVYoKEfqKEUzE9keBlb+u4lD4IMVD9RQOHircjJip9aOGO/LSEDUjvfR1nsnbKECs17rRwJX82Yqjqm0aOlJ6UsARp3i3kRs45DcTYuUmciJgoQcwdkcCDuh9OiMXTIthXfF4DsdnSu55xGWsRs/VvFjEtajFi+ULfSmYVP7BGbNceHsgo/+ESxHzdzw0Myr1vjHjY+l4ma+r8x4oRJwf6VrOkPvGSKeKn7pboZlZUhW4wQ3xtey6snAGFvttmWiH+th1zK0losf0Qt21uxQuoMvBGb8RzhxPetYJozPBcqYl4b7jtTWpRA13F/m92WishCMo6OE049CO9gY4aRcqrQWIESrHTmY++8iYStcWKjMCH/QZ3kSF4SgynHPwalV76by1NJZGfns1xGO2khQAr7Wi/+tWXb+4e7u7u7t8+vn/34d2z05c26amj/7gGAFZQOCA2JwAAEHgAnQEquQCuAD4xFIdCoiELdt8CEAGCWMA0MTDbH+XXqeXS7Nyed1vWf+g9NDnrz8/6z1UeYB+tfTA/bv8gPgJ+r37H+73/wfVl/afUA/nv9q6yz9vPYG/Y/03f3W+Dr+t/9f9vvgK/aT/5dYB//+t36NfwDz992f0X8bf2l9TfyD5v+5/kv/df/L7v/973wvRv5L/hehn8b+zH3X+1/4j/Z/3T91fmD/MeDvya/iPyV+AX8b/k/9v/tX7Yf2v93vcz/rfx08LrbP8Z/tfUF9XPm/+L/tf+J/4f9/9Pr/Y9EPz//Gf4r7kPsB/kP9B/zH9x/dD++f//6K/3Phv/eP9r7AP83/sv/N/vP5mfSx/O/9n/Kf6/9wfbj+d/4H/p/5T/S/+j/WfYL/KP6V/tf77/l//b/lf///5fvh///u+/cb2gf29b7TUQhPFtXZwP9CE/mXuTLv30eka7vQmHg+TRzv2vVOlqrNzB7YGybb4hEUnGY48Jl6770CWlEh01Um4DLXA6xqGT4zj0k0g9JoocRDLzp7rwWSgiTd1WW/2c9VjfYr7bo/trm//o/RA8ZvxRIWJhzphbmVSnTPLm/7mBHxeuEP2DpA+J0Iud7oBHPa+Cipa1mghf8FliYBNip12x0/5jvKxkbAZP6+9M75nLg2nIuG9PHwOUwUyQcrRp7tHbjqmbJTGlnZ0HFRxdwX5bADOKjBEZApGK9TBIuoliccxo+eWqjKFlZKg026+9O8RWHER4gMdhP9+c273w7miYVrF7tbYDLgwC/NV2q69tLm1FbE03S4d4kQfBdu/GWI5TS3lTdWuRNiwn+9IybqQ3bqzUAvIs+XQD3IjfHD/+3b04P7P7L+E7gAEMpNVs/Nj/JQ+yePB7IsnY8IXXn57/rT75ejLKiZirqGLmry781Gxjte61MHhY//VnYyQDRy+DuWEmNq09bl4AbvpuOVeBgdVMFHc0K1OUNNBGB8FbbOZD/AFxfLtCrb2RN5m+JvK4W7ti7M+Up1rsplnq7RtGC2DDI0uV13/yfCp6zOHIqOo80yoGcJLnJXWDtyvpZCqKTRjwWfk9ItD2KqipCyqk1SbzA6E1/VU5DShPeEIVgqqjFpV4gUgkf6gCdt5y9l/dDZ4kpbkujR1Aa9/+f227sYPzq1f0oxsXOGv3llm8EzBTyUnU1rjaP/0bJ0MbXNOfNB0OsHOwe4et2N5qhy67ivcqDgMJ7qdk1ta+QXXy0dVWUQf6jYRvLCNJs4O0clDRvwiBtC4Z+e54SyLc5CojVdF/vJgAAP7/j7wE7/9NSglrdPpcMFb0xugbgXtFAkBO97Gmzojwt4QQLao6BmV9XjLo2CVXpyeBx/DGu7tqPcLsZ1LNe/YrVnqhGNdoYlvteeMzQ8fMelRDuyCWCIp1/sv8blCIYk+lhji8PBwZoiIoOgl32+MRJ25ELJsGebg1F8ectG1c2JFPte++e0gTrxBv9Ae3ScN5RWuqiARchpGzicRSictVzv4rDkMewJp9MQ9Qpg96ThIqJIz4Luy0479nM21/fPt8Kn9J1+tOcQ4wIYS2LgYH2iYGqhtXA4EwiRwNjtFTb3rnf7/zr1Q6YFaABG//e7PBDJi5Pv5H9Zu12Gy2M2E7WSEAwcHDVVK2LMOgYk0ms4v7hNk2kM9WlKBeG7t5L0Bl//+AB5V5biy/Jffeen99dzykZJpw9bZYra5+KDk4lLuBLgcW18hJhn0e29Co6t3KfMuY89yrgQ9laG0dh/OJ6kxB2Pn+6ClC4ZeU2bcbHzHEHCAlu/q+VhDQ7LYJg92uWBfgIqF+kBvMqugDn3W94rLDBg18rKUZklIbti4hwu1Tm0y/U4OJFem8c0gLBw/WkNtyAoFSsrUTkaN1q0XaoYhJIKkCY4cGRY/tbrQaiYNzRt781x/PO6oVOz32X2NF00Fc1YZeFvVRSn9pvGmAHPNk0FWO8NZarE2yfmqW2iPBYHxJMbuEWllS0omLjKzJi4N9SlOL9vQ8fn4ITNaIr5d3/srYn7lBJW+oILpz3mAs8qKPDUXvd7nd5UwTCxECseRvvgQ9axp5R62YUgwlf8OgkDUbEtJykihW9KQh2am9ZQCKg9mJAwQM8gEfo9NV9MjJzJb/XGe7H4QX2SOF/srowurCOmdnzsgYO8fn5OUg2G09QH/mYQe5CUav9pMwpiiWXtM0Zy3YQ+gIV6MoEBBlRneXYqYFdxx1yiWkzRIvfY6GjsVS+zHAWmD/2LqNkl5Y4oMcMir+GgZnJMrUTw8x1jiZLNDumD5FZSksZwhdaYGrxDqBNKvl13cXFA15sGPYo9DcDCNJ46QpZfgOoV9T0P+h3usmQJ0JkZZdIQ4UJmho66NCRTT2HW0BpACEJjJbHo77EOaui3e74xtGYafbiD7TtYb+TkHNSJx9CORIJZsfQVgNj1+qyG86fqotmZsPqEgXwtySqkFQXiEQ1qvIPRu2EUOjod74+EX0Yll/2kZPVk7Ck0zuDfIhhM8btf6jPSQ+179Pd1LwM/4uQZUKXiIfcor8lri7iTQog8DyZoMinfIuFRwa415ll3+8DeAMMC2tBHns9R3Cflz1YgyjXBuT7Mur4G02X8yLNYwMT8oFEVkco5CQ95X5+kq8776o2oNIHvx9ekqHW/+ssewMJ3yzBxOanGjbTGRLrE8iapQEvgF6mn+dAZscK5fnH6jytGZnOH6hQ3JUTOzDL4kvfz6UsvtMVoAgJ+c9GURumreg8ACClJEW/JvjKax7QJQ2A4w1V6ZqxbbWaJ5Lojyftr67oCTLeI1SpXBZIhZ3uwoq2k0hit1EJzqNhQRup2gIy86Qig1aQg3TlHE18rgviSFAXa/gv0vsMnPSLdaHaMKe2vzz6WIaXQ2b52WHcIqzuGh+tzD5tADdiCDCiTgt4Sotd8QwblNnIV0fWtqRwFQuaKs6ZWlaWXKo3fufv49iSu6aisDUmetSJKTiC+qGlooPqyK53jQwUP6H2AvOhSu/tnAMydUBUFjc61Y9wH8hPiOEap1H2mBF5TRjvPw08ssl55mu3cpO2MOtp35WxUCHTt1gbjR7k7V345hfd5OdXO2h/27nX7r6tvsjtHyvQJBX6/2Y+EdQoj3uE/dAP8JHhc7LQ5n3Lu/Y5TZYmhMhJA8GVssLRlxccb0ZjRG/NHsfFZQ+tMW59Sz5WWPIjxHCvM34a+e4J34GKW2mm5gJlkmK6IZXCqEclhfyHZUOSogrR5g28Sm4f7CBlm1iWagFOWd04sdhK3HijkUuVX4vs69d8gVzTIxtCr9DjmF9xA6A3paQF4j5n37oQgRpbRFoM2vrVr1/m6GjleexsF8MACZcxkKdJR+WqcWZTsQaGicOgvcGC5N30SEhQZ2wo9lIfDWug+E48g+oAJDvvcvhpfvcjgzoyrzJCUviZEX+PBZoXOz427F98TCFPr5hi3HFzx827x8crm3N9YbpyaAfg0gS5bi8VIWSPu5YIVQFnLPeimnqG0NbxLR9AtmwUgtW8BfHTq/8nRbbcNmwNnL05k4eMkZKg4c2E6T2Sgl4OTky2KhRDXMYLZot+WkPYrqqdhn752NOl0i7e/XOUdrDZ1qOU40IYMZvPMKiWFRvyvZk7cfh69f9W1KtgRbZjhpHpolzL0/Fg+gNf2bLGvSTuyBHglmzaZtGq91vMHwOzh9IrkC3WOtph+FHGM3zct/ximIpGPOs7ub6y1aKk6aHjyjAL+iXJhSU++uwV1S+xn/lXreFq6yvt3cDWFThntGiWJlzWkMtMkUZMMr9yXMd2zbG5aS0C7EQYpPFZsjW/IZr//bVGpSF1R+XqcIGZxuJ8WnaX10nJHpFsek0v8z3+cUga2Rjip0wA+uPe+HGBe9iVhqva+VXO1/GKYUOlkNTVOczHGmfwHN4lYX+hXe1ezg7KsDPIJbN3KDbWhWIeEtTC9ppro+2p7e2htD+WMmyRZvqmzV//ZGgXIm0LrvAiRlrr0ylgc29AzLLNR9z7ILw/clDgG8fnvTbOwumPNK3TLPJS+/hRez+501MjvUmhxwyX6j2bBQNiIY6Z2P0pWBcVJyjWyFroxlQP56eXkgVpbmW5RxPlaDVe+UDulyEpYa+b+FG/Ai0RuxLBas3WIlCt5QYLFOuAkgdlDRPgGxnaSGFwRGODwYJ3cAYXbm3P1YU19Gh8PSG7OtOzZ4fkF2TrPIdpBB/RY/YUWk/SvEmNycX9JURunVns8JwCTULv2Pf1WK+LkTXHJ/Y27Do7O9O/t3za43Tq5iEgFne6//Jlm7oorP+TNMPdrR3uqctrlf1TJZgXER5/XTJGQxAQRWX4y01uOhy9+rkBwSouKi8TFdtUQsTlznZ5G8dCAqJ1NQbUYjtriqLt+BKYZXWX7MsibKBQA41zmSIHsOVupzEumZ3ikrvjTdsBBh6DMVjX+YSTnkCB61jVGCOjPSQ6MEOo6L/Lx53WKTprTUhoRQtM3ntOoiPzl3Sp7MoU4REtBVQBVGoAba5Bw3KachZ7KYuuOXzUlo9w7h/Jk1oTcKSPM89upd4ORRkea3R/PskYPCxNVWYRRPuZ8Ie7KGt+b/IjH6svh8SrvMOYWlpOPsL+zO4gCALzzktPlJzgVVf81N+SMyCCkfnlfm3ud2wKlTugbQzOhrrSTUtJbX4DLCsG22/ngkW6Ek82F6uVtemE0ThUHj2rjnQbCHo1xgg3gGsBsdDkItxZ6pRiRKTz9nFTcF/wx97LP9PlkZKlr0qujBOwf8bYS19fEEjzZPBrLAS+DJlsXZqUcv6Hk8rRqjlu+N4PGCX2jsRMeFUVU7KABm+B2zLOFbBOqZeGyQLN6K281rd6G1ErSLP4kVO/yazzf3Frm/ft4YRg6w7YqeexncK7bbDL8GbiiippXfrdagvXEXUM12CXwf1jO3izBdXjwjTXgIaOTbdKMmtf9Em+n/d1Tk02u3+t7t+7NbTsEWFE03g3nkhahY5tVprti+zqiJmDlrCwL/oYqwtDKmBf+ZxoTJcfO6Vz1lCuiQ4uEd2nGEitBXEORqiNCXIcoKxJVD9wRRBBiM9iA+Bj7rxUkJe1AI40nNz+YF9ZT+AfWPf4/KwBSDDgwuAMVuMExIN+Z0IQrmDTdERhvX8fS/DHMq2fo8lHSslCyJ5wjgt/G440CNds7TyoW0J4UR1Vqz702Z4IrXUACmS5NIQtR8Qt6VClsj8uyZWFElCMzWqB7PCWwbBjF1BtjmK5t6QmArUb9bJ+7wU1be0u8RyfKaFr92zSFpcn4miklHx9VKWLxLSR9c+U8jSeL3WCq9iQEFrSDddB8w9hVVKN+2RIawkbqkPmgLGzlQYRMfEsnhggC2taQqoVjA7W8sDonWTTgjpfCu8lkfGkqdlqQ2DpfiLrkd1PXWRhzaI9p2T1AUeEtcYwW0Eu6yt0N5o2URR0k4wEyyeXx6WVdBYYjpH+MdlggPtG4cM10lS9NTjNh5Q3ynUfyRnkJKtgNCt6DSmkLpzAuiRm2iKWdC/pE1XPQNjMYDwjBIdSze2XdRbd4BXI1TnRlfxPFnWc/0r68WBaqjYt7hDj+oN8t5HNnlOIWPYXQPvWQka+XAiB+QqhDPmvIz8J6c/sO9Y1trV4LhcIZAr41iZ44l2pJoBjSScZUxuuuaPkroGa3qvwKCNM/yVHuSPe8WS3otly0TM/sbtLE9C7YktZmLpd/wz2/kRlGR2gftLE2/ePbMfC0zUs/HD/Jo4ujuPB2i+JT/qiTt3cejiKC4dHuI49vNbLMf90MbCwdrxrxzdnCgFXpUVs0p/8n4u3dRiy6wfwEPXSk+PhTfZvGVo1f+CXGojS7Z6GkyKgFxUbinsplMukckqZPQ8sYhgjagIwJhkG4wwYkj0abWh0GfOF/wYGhCs7srn0Hl7t4YOqb0ngw7DQOFsuoEukLyAE8Am5mtVzbLt4AqIeHX8eiSqTnAKd6wAfv4HE3cuNXC635iscjbP9zkl2/d/g9vdwYe+RuYLkpR0q80hl40ZF5NamyeznRAaruakdTq5f9R+rmIZCxCCu3OfJx3wxifJ7sXgYK0Jtz7tYi7CZRjvR0ObJWmLXYFCGYrtbupV8CrJ9q7AWBQNWrUohGH0kgsQbp7QQBXNAl+RiuOjBumST6rC+CCpo71Capgo0UI8anZv03+eDEi32sXd62+tAMmLh09klTJJ8oOVK7WdFXWXQW+F/PLcKme7JkYBwLXvdx8cInkkhN1Ndc94mGLd4dSC8vyXZAh4qmYNA2p59LNLuIWUbQ81tadW4fpqYevuMhLjTFFhvsJrLdls5+CcAGMRp1XfJlMTuvc5ZSsfA0FeJZTPpJN2MFThtuNhF/dAeDtSsNCMvNm7SZogA8Wh8975Hajd/L1ugLIYCSrKFE7YaN73AOtfM3MUUsKyJbZsteHUvVspd+iONDfvcK//+NOqs7yVB/vFDSfHzuXyK+PrHDR6ulWUMEagYqVphY3NzKYY2wBYZPI8d4ZqZ1qX3wkHppERwE+qayrN3GbQUMDJssVK1iPbTEE9uKeHK1wdSTV+M4+YwEisOorvYwZ9Ub8ErvQCZ2l4O0KJwDFU4sRVve0Q2zh+GAjE68r/88WrF1a6+T6azdOVhk1Qb6uuT3snvlh+Yvg6AUVF4joNR18pCI/zPgRlupLpiVSU8AAcTCRMxLSsgFmtjMgmjTwKgfUPznf7QGx1/EmRccfDTC9is/OWuakoBzQNqtWEm0xP7Ktr+TEDSy0APId/rymZltvVNccFsSP6hVNjqiEByEREiuygyQ/ab47ljrmnq5EoEx/+5SYqFbxOoN0HbUbAJRNzn35Jqpcb8MxcwPdZlfXSfXOKQT6HSyW1PpBFcMQeZt+6jeJOwTQGI47P3DyhgVLLA2M4WMT2xQvKpLB/VxsWXGJ5J1jpYkKmk38uF0Jgwu/1pddzcg5F+44Ymw0i21IW6qrm5dRvfT8vLEG+QqanKPy+jNOyCTtj4s8zizPrtpUG7fGbWY2Kt2C3weOtFL5beK/vCygrsWpx/6jhNS+qwmHC1nRrudz1iYpfcfMlM+Lh6zUJi0J6+VPunXvg4IaB/r/sJv9J9OhmHi+fB3nUlqzn73tFHOf2y3tir9reHON9O5i4aVTKAztjp6LnhHDXO8NeSr0rxb+EXR/9NQ2/E2beCKQbpN7fmN+Ir+Nyi9oV9/2N3llRB22sHhgWoUJCtLDR1S6ofTvO3I4iB2rqQKju44Ag2Z9/bp/WUttcQuYa5mHcVu8M8fA4cF5sjOwkV5lvZz3lHnLziBRgb+Fo1VEfbGu8nRoN4NkqwyGSxSf7EZ2kv1je8hK4vGWDHiKFyVOU31+W4YgwoUJmG2UcHxvl3ABvDYRMJ0kMCivw3rIXTRGrWrbNYU5qrXNSm3aZ6zcoj0Rr9oli3Dj1SgVbJ7aWuTtEvwnoqzOdJT9Dt+RnKKkdgUPLYLNpmRp73nWND31HTJG6VT6TlX6xUYDAboVTaK070/QDmBp9LeZ8RhlPwnJEFf9w06+ccnB2yroRaUILzv2X/RCgmGTl5bBPalLZWb5tesx0h4edjUsh6b0uPsoT5X6e/8Vkf37AiO+HSuQ1Npn5q9qCDpyPY0naBWPylfdI6H1m/nEFiPsoU6PxdJ2vcxVRBLsSXHNF5DG0zR+XRiMQ8t7DAU32E8pEgDv/kmqRDNiwix6yMD367FO7Y/YfwXOTH6v6NbIRX2l7TyAVYrx98lLJGhhMoW9AoGn+nfFJrqHqLnvgP34Jb/6SUa4n9COYKVwAmRXdto2gfmai3VlqRuGk+Hti5SYf8rjsbErMLncEtJiHNjv/pVaFcvOQaqV4Z53T5zePU+01PiJ9MYly5eNsGtbaV3342rFU9KpHqUbZbfmw5rdxbwfHat2xXrBFjO2g4IVNGTfqnGL5lLenEsYQgrmpI4nO5dmyLc+WjkawWXHt8cgkFxBSXDADDwxw4J+bma2GLUaB8BfBNfMdy3oTFD4bcNWqixIkhdH6EQxz46BoZZ4ZfLZXUXIwsRj2OrmFngDM6f/O6v08hqJkcACGBC9uq6ut37Yu5/5j6Ew38UpLbwAPJsZjLYFo/0OTpm/RUNO9GVGJ4yU+0hz1iizfuAxFBhk9zlOP2ktEFNsxoGsxsNISgz27gV41KdhH4Rx47Bg2eYvfca+SQyK0Y0go2XechTBDjpYQbBwB2rC0aL3wiSIrawubeYqB8YGwM7xQO0xn+OuHVV3mD/rxuG3Clx+3rmONQqYJOt12aME8AOXg/9VXLlgQvGaJyK/ps7DpmlDMjhZL0XDo2fXgkxUAPGwnTjZ31KEcRjQH5O1YCni0FzLtgmfj2feSd6yeKMq/2lwo9Q5b1U/Q1VMkf0C1QVPM17DQa1RB/dNkndU5pXyEndGqQBTbzGKLfyuWICh5cTGg94axl4HbYYbvN7F0LGbzbqGgit4Vbwa0DMxXVU3HkEqTdgtSQUnDGiBgPHnMpzzqM+0V0jLeYKvrGDE5cGD7G5OnKeAKmvdwbowT6M5ByS9Grw46ET1GBy66VnR5Stx5AezTF+9csr1u2a18P0e1fOLewJUtfsbjeXozfzAMahkDG4IuE44TPyi42MFHne9oZsc7O2eIU+tWkKhwk0E30cwH4SoOKvLqduOG+8By+ch+3NA3kxFDgfFlpyCEFFHzycWHxT5EYxhPP9Znx7PBkSKr56CL+Qan8/oVdPu/lG2+6Y0jzMPmtbDRP9Wj7Sz+r/Phgl2XP4TZ6vxg+dHB+OCIBR0FCZVwPhqxZJ1d1PLPx27i/Syr+lA3UzhstbE+15A2TMaEZgkFvnS4rfZfSvMlL5WsrmHg4cPiC+2SvUhxkBzy80k3E4Dwy7XlTQdWC0M0Oq+lhzT4oGnl//Qi/ieRUN+qK7zX6Dl2Ux4R2+4UaKDskQD/76K861zj8UIf5ot/0xp0Xji7uq7UZlNv7RHCuj1xiM6/eC59Tq3bILGmGGXMpbCBjBXSSNWokSOLz3JFsBWD6tAKV+tmjxcMYOyf8tlx+fnWVUL5QzFTUsknoK9Xd145JkJiAmpT83NvwssVAkaQPHXTW243/L9ClKrfi7hlOj9qnIgGMdZ4fZ7jd2Gm/lc6b5L9hklw3QM+zvaT2qG6YRf6gQdqtL+v9S4cW1JhGqIFMaU4RXf1krV0wDycYaliMNR5d7gNSaaueRyii3if6pUfhUdTCWZJgRsUNyDnyrY7lzfpy3CFiwkPK7wFFXhDdv0V5OeeGa6y1D+UPO7KwNmWzrX/y8bHg/kP6IMAjPP4hLTcxWSzqTh8Aweno66jmlPBmyn5JA5Mq+HlQMV0z+1KVBV1eBXI3Go+/mFtfn+uI5c/rG9rJzlYeOZhnaYYVcGobyYJYfNwtgfgI0ttsd4pwaehFsvOGeVzMiwOVCsNDd0AEtOJiBJKw6j3JOVpA9ljHsTr7GoopBiJpxwPwaDw5VHulpASa8Nus/zwvUlbQrD7JUYi51RTD6i9UNtdVyE6bbX/D7RXgO5dQhdDgYc0RWVkAbOY5x9w4+5mO/A/2jWcvPLS5G/WjuKzCCwZDxfpstpExaKCH7H2ah96BKLqOkBNFNbnL1pHw0Q5ZnX6fNa/ZHNQmTBqF6dpu1o/Zm0wNP8IJUW/GCg1lv5Q1prEy+G2aTKj/UARBB20oSg9wi670+to9kEjiHwVPDh73q8ZA9tf8xpy3vhECBCqWLPy8YplzN1cR/F1RAW+x54mnqNLc7TltOYhXDF6Hwb30abwzplZrFHneAgO6orVLOz5B4L1krm+JhRCtaphLbs5P7felK66rzwIQUHNZhoa8SZK1qfnq4nXN0ohHEF7e+LKsPj3/XwYT0LM2UH5f3vS7pvQaCDLa80CXjGXqdu+9p5tw9gLloj0smzzlglR4p/yYpe64iHCpLTNS/etDdYdtZfnGS/Vg21l1oQf+7k2znOxsWpgbxTzW5wvkuo/siTHzIeVnDHzMGjaR85H2lBOWqltmV3VZAk1cF8eh0Pn9C5lbK0+Te441BApCuaao65YUS2pGwRxUz0LK3l/51mRNGlrlLP9e7FyZY8WXFU3BWEgKRVy+L27XAGki8MoEM9Dr6fSkRlC+aCz/2ajw4pibDSNsu6HRetn7h75sAL6BdKupapxYOouLBWINbtnA6f6j4qQT1tgO3YIfZVG5DkpQd5vGTINhh7Sxt3dns0flXCU//D8Kgs9vEbjWK1u2FYiYNyV2GQ6JPICljkrPz9M9AGur1CM+rr3UQJbH+wy1cXb71fYz0VbgB73ftyvXW0wvI5fmHHd04QX4hYQG+IBjxXTDBUw2VbQ+95LQtRAwSNq4cPx3T8Fxrs5eGPxHhseuDcRAF8dl4grucNmDr0WR9kGQpcaWjAfq/bNFV+DI7Lo7CgSSjauZxkBV49x3+iskzHav13p/sTIIfgpqMhrr9TZe84UmD3Ovb1CU/vBxQKbTQqdsJIfifJDEYtiYOzt4KLqrZc8Pcffiin/bD8Yr/YIy+m09KK1vs2A3+Ln16ZilsOv5BF7KwLuHfKD2AjBg3B3T/tzyGiu1GqYLLi2uLT4hgrBCovCSdVrVFUNwYXaB34HhqKr3iT7aarSzYeNJNB3paGLgsDyoDf+uEv4fGGqZjmwAA6/c8POr+uwubLq+MaQ5DgI0PUhBBVbWwPScFBkODWdqZ8buD0BhNILvI4PfhOvQpucL8U2dJ3SwPVdLepZQS1FmhE+ykMGpuPIDaLpLpUs4oFqtKxJ2IOuHUyW3i36v25BSY+GTRIFz8SWcbRP3iO8KAzmRJjGTN2MGQdgEgNzCEmjQd81FktHaj3BL3PgM/ww3lrK2ZcZZXHHH4B+teop7Pn0U3Fz8onRnI4Y3KX01BtxO00iAMLmpMhQOm27mwiHONX8tYhdYv4jilW9TzbSu3sk9m9BBrvuD5TnVlmdgp4FHwKgOirTiORNkueJVj9zJv2riVYyDTEa7q1tfff/PdJR3ka9Pk0yjyMuZgu1oE7Q6yeoXEuGnH2VKeXMRnXTLAWJ47r8mo6apbYHUAm9m1wamgyNNw1UgCH8vef8MnklN7n/Ie7gqn+S7aENltlt//wqhSD4utLUaMrtb6nAS7vdaHU/6btDc+Drm2fbzbdgrZkvObzWpG1b2pHcbVJlIIhz8olcwXsosINs4diBBn5foC5STGgxY1NAmOwWIvfwrhDUCMckiB24TfQ5iOh1w1WZ723P5Z+yO94Ho+zt737czKpd6vheW6ZzQiJQJOLR7/ySmXvnJPjx71lc1KixgkoW5ilQjXjdrobfePOemtPNRVheWTwDMa+DrS26mBOP5ENb+Rss50xuzBa9WibAcG1BgXQjOdcDwHcCxgdCt8iZ8VT17MoY1EaRcNxcsnMgDDx+m561rp4Cm1XCC9jVTBcCPdww0Q0X33apbJX2uYv0aL92N1JobaqVdhVUaPudGY96HFYjhriw6Q3BaNs9+GfR1j2hprJnSs9GREi1V4KXkx0rGFzSw62vCubpuPCNGOgAWXZhCr1/JCzqLitXcYLbWoie5QrfKXzww7mTS9kOdhkSebOjUoui6neiK4vv5ZxpIOZ2AEs2WbrC7KvdIySM/39V84mrsce+zN8UWMmKVfyDoVMraJD6e0HGVMUA8VnKF2vwnpl7NSkHJqRKdcsK3r63+FBfCKQa4QMH8vG+0KfP2vyLM9P7gz4RqZaHZeJLZwCJPwYQKmRGuRltRcVWzNZmRndB5zzb6zumIU7nQmKZiLDQFX8ui+yYsbAAS6CuC2N2tQgOgst3tHEzdD+CF3J5Ztf9z9opcmSJUOJfS/b90BHmZf86jkSAmUQIr+Vn8eXukf5NoFNnaU6uEDoEe4nX4vxkW4Ft22HPz9GvfQ/Var6oO8ojHaCZAtyxljDe27SyXo06c0DXd3C2KjCCpfsOLZQq1nDGIjdkkcVFwnaUBw8Ennc05j82bkwIkwg3E+odJlysPbUk5MLi8PI+VQS4q0kxyd5MbY7cWPINIO1g34lgfhn+18ZrOcL9/oIO5Lk3AySUUg4aqAqDvsawoHrXgf08mWjfSG08ubnTIj1motR4gZc52Lk3M3i3GKe6K7SfQrFYF2lkWfkmQxGHIert3g1B57Z0LbqhSXRLazM+Z0eNiAx0wxAJrj4/TK47BOCrhv6yeWLrzEcsym3XIyJRSm5r4BnZip2FlTci460vMWcnvhyqO5kopO7HD6TpsnhgAFD6ZhGiYkNP13uLHsYX0nsQZB9SZ5ML6XKqeJWQI0RBbbT4UkuQZ2+3OWnKmDtUgcIJaBZqmMZVcO+UOMlcb7KAB6iZqvjJ3UoQXiHHsyGkHPH63edKdUEmQSGe1TMjsvO7CF5E+oU0TcjbE/NNdoEivpTrfuKlNwyktJEx91t2p+0YpopmJP8WXXHxNk5Rtm/cAMfXRmopT4nk3PXbvP7XhXLpcjsCMfMm+1QKfcTTME47ratkPEmtOVIx6206xPdLhGJOu2ij9MIhFz/3RAz/ZSxfZBAEyiLSUSwYN+OlEo+1F7BjX6q6cCucJasSVj5vvpfxfKeRYQP6ss6tv7jHqBrBuf4hiWEFk8a8suhUrzS/VGAJYA14N/BUtP0hSieyDeFcmXC2eb3l45aylezrsxyMNvVg5kP/eWQ62sY5fA47ZrA70jVasTlJ6n1TRjCIPeZhPZf3+yerWVotBEEO4vKaq9mbu6krTTS1pFMBenDrnKwjPzQt8qjdBLCrtvk3H9sVJrK73RWmtF8hgGLBl9p6HWR5+lcRHq0qH7EdK8yil0t1QhRmKkzCih1hABFhxN0ncN/V31dYm2eV/WjVieC1ve81BlgTRGEP1tmQ51+AbBmuN3yMBMaMNECifvuREcqUB4g7sruLWPD4j1qMd4Pvc0YPkixLhjE9MnZ8GKC5QLSf4DxFV52lHQdWgITlm6RSPVtAQKh8Nxd/t0W2kmWJADorcjR46PTxuQ1VS4VOMaiwAAS5vdwLAlXn3a8AeYVDKxEnHri1vpxuYMldls8i5pXVSmr9z+4MHRMvNFHu+VkPr7InngYaByzQQijsFSSgB1GjpozPVTnms5ktz1LotKAvwHsCZgcn7meu5MhCEHxv86OxvRwNuPTaif7xJvm0UfqoYO3kJFu5662kw9C1aVERTeCwdh/j/0xEQd6pvSkJCm50G2UAMTR+FkK4sNnzRTqZK9naTxOMyECS7oxRhtekx2C7ih6jYUPG8H458SGr2DCx1l8YNTgGe4FtYY3RGgYnuFryZZ9yaS/V9xZBNcUMX97WbP7KI/f7eZhRgvC+NtbpjAxOzGeTob0/5HDWuigI0nPo1QhloYBMytoOc6tyU2rx3c67A61cA/v/6v0TZH2LP/sAAAAA" alt="Logo dell'Unità pastorale SS. Salvatore S. Paolo" width="84" height="79"><p>Unità pastorale<br><b>SS. Salvatore - S. Paolo</b><br>Nicosia</p></div>
+  <h1>Fa’ come Dio, diventa uomo!</h1>
+  <p class="theme">Novena di Natale 2026, con riferimenti alla <i>Magnifica Humanitas</i> di papa Leone XIV</p>
+  <p class="sub">Dal 16 al 24 dicembre, ore 19:30<br>Chiesa di San Francesco di Paola</p>
+</header>
+  <div class="fig"><svg id="arch" role="group" aria-label="Arco di nove pietre, una per giorno"></svg></div>
+  <div class="sim" id="simbox" hidden><label for="simday">Anteprima per gli organizzatori, simula la data:</label>
+    <select id="simday"></select></div>
+  </div>
+  <div class="dawn">
+  <div class="how">
+    <h2>La novena</h2>
+    <p>Nove sere per prepararci al Natale, dal 16 al 24 dicembre. Ogni sera alle 19:30 ci ritroviamo nella chiesa di San Francesco di Paola e, nello stesso momento, su questa pagina si colora una nuova pietra della grotta.</p>
+    <p>Ogni pietra è un atteggiamento che Gesù ci insegna facendosi uomo come noi. Per ogni giorno trovi una storia da ascoltare, la Parola, una preghiera e un piccolo impegno da vivere in casa. Ci accompagnano alcune parole della <i>Magnifica Humanitas</i>, la lettera di papa Leone XIV sulla custodia della persona umana.</p>
+    <p>I ragazzi hanno anche una vignetta da colorare e un quiz a punti.</p>
+    <p>Vivere cercando, attendendo, interrogando, desiderando è il modo migliore, ma anche l’unico, per trovare Dio. Un Dio che scopriamo essere Lui a venirci incontro, a correrci dietro perché non sa stare senza di noi.</p>
+    <p>Il conto alla rovescia della novena di Natale è un bel esercizio che possiamo dedicarci, per scorgere la presenza di un Dio piccolo, semplice che ci viene incontro per stare con noi.</p>
+  </div>
+  </div>
+</section>
+
+<style>
+.card{padding:clamp(24px,4vw,48px) max(5vw,16px) 56px;max-width:720px;width:100%}
+.date{font-size:15px;color:var(--soft);font-weight:600;margin:0}
+.card h2{font-size:clamp(34px,4.4vw,48px);margin-top:4px}
+.kst{margin:10px 0 0;line-height:0}
+.kst svg{max-width:100%;height:auto;overflow:visible;animation:kstd .7s .1s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes kstd{from{opacity:0;transform:translateY(-24px) rotate(-4deg)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card h2{margin-top:8px}
+.card .tag{font-family:Lora,serif;font-style:italic;font-size:20px;color:var(--soft);margin:6px 0 0}
+.audio{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--wine);display:grid;place-items:center}
+.play svg{width:20px;height:20px;fill:#fff}
+.audio p{margin:0;font-size:15px;color:var(--soft);line-height:1.4}
+.audio b{color:var(--ink);font-size:16px}
+.sec{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.sec h3{font-size:22px;margin-bottom:8px}
+.ref{font-size:14px;font-weight:700;color:var(--soft)}
+.verse{font-family:Lora,serif;font-size:18px;line-height:1.6;white-space:pre-line;margin:6px 0 0}
+details{margin-top:14px;background:var(--panel);border-radius:12px;padding:4px 16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 14px;font-size:16px}
+.lit{margin:0;padding:0;list-style:none}
+.lit li{padding:6px 0 6px 18px;position:relative}
+.lit li::before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:2px;background:var(--wine);transform:rotate(45deg)}
+.lead{font-style:italic;color:var(--soft);margin:0 0 4px}
+.prayer{font-family:Lora,Georgia,serif;font-size:18px;line-height:1.75;margin:6px 0 0}
+.segno{background:linear-gradient(135deg,var(--wine),#5d3a80);color:#fffaf0;border-radius:14px;padding:14px 16px;margin-top:22px}
+.segno h3{color:#fff;font-size:18px}
+.segno p{margin:6px 0 0;font-size:16.5px}
+.mh blockquote{margin:8px 0 0;padding:4px 0 4px 16px;border-left:4px solid var(--gold);font-size:16.5px;line-height:1.65}
+.casa{border:2px solid var(--gold);border-radius:16px;padding:20px;margin-top:14px}
+.casa h3{font-size:22px}
+.casa p{margin:8px 0 0;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:default}
+.canto{font-size:15px;color:var(--soft);margin-top:18px}
+.kids{margin-top:14px;border:3px solid #22182c;border-radius:16px;padding:18px;background:#ffd166;color:#22182c;box-shadow:4px 4px 0 #22182c;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.kids h3{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;color:#43205f}
+.kids p{margin:2px 0 0;font-size:16px}
+.kbtn{background:#43205f;color:#fff;border:3px solid #22182c;box-shadow:3px 3px 0 #22182c}
+.kframe[hidden]{display:none!important}
+.kframe{display:block;width:100%;min-height:640px;border:3px solid #22182c;border-radius:14px;margin-top:14px;background:#fbf7ff}
+.card.in>*{animation:rise .6s both}
+.card.in>*:nth-child(2){animation-delay:.06s}.card.in>*:nth-child(3){animation-delay:.12s}.card.in>*:nth-child(4){animation-delay:.18s}.card.in>*:nth-child(n+5){animation-delay:.24s}
+.count{font-size:clamp(64px,10vw,96px)!important;color:var(--wine);line-height:1}
+.count small{font-size:.32em;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--ink);letter-spacing:0}
+.cal{list-style:none;padding:0;margin:20px 0 0}
+.cal li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.cal .d{font-family:Lora,serif;font-weight:600;font-size:20px;white-space:nowrap}
+.cal .w{color:var(--soft);font-size:15px}
+.cal b{font-size:18px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:9;transform:translate(-50%,30px);opacity:0;background:#241035;color:#fffaf0;padding:12px 18px;border-radius:999px;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<article class="card" id="card" aria-live="polite"></article>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.foot{background:var(--wine2);color:#e2d6ec;font-size:15px}
+.foot .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px}
+.foot b{color:#fff;display:block;font-family:Lora,serif;font-size:18px}
+.foot p{margin:4px 0 0}
+</style>
+<footer class="foot band">
+  <div class="in">
+    <div><b>In chiesa</b><p>La novena è alle 19:30 nella chiesa di San Francesco di Paola.</p></div>
+    <div><b>In casa</b><p>Ogni sera alle 19:30 su questa pagina si sblocca il nuovo giorno della novena, per viverla anche in casa.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+/* link da condividere: l'indirizzo della pagina stessa se è pubblicata su GitHub Pages o su un altro sito, altrimenti quello su claude.ai */
+const PAGE_URL=/github\.io$/.test(location.hostname)||/^https?:/.test(location.protocol)&&!/claude|usercontent/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/F3WetnDCxzugXVg9naHkgf';
+const D=[
+{n:16,ord:'I',t:'Umiltà',h:'Al centro c’è l’Incarnazione',s:'L’umiltà di Dio',ref:'Fil 2,5–11',
+v:'Abbiate in voi gli stessi sentimenti che furono in Cristo Gesù, il quale, pur essendo di natura divina, non considerò un tesoro geloso la sua uguaglianza con Dio; ma spogliò se stesso, assumendo la condizione di servo e divenendo simile agli uomini; apparso in forma umana, umiliò se stesso facendosi obbediente fino alla morte e alla morte di croce.\nPer questo Dio l’ha esaltato e gli ha dato il nome che è al di sopra di ogni altro nome; perché nel nome di Gesù ogni ginocchio si pieghi nei cieli, sulla terra e sotto terra; e ogni lingua proclami che Gesù Cristo è il Signore, a gloria di Dio Padre.',
+mh:'231',m:'Al centro sta il mistero dell’Incarnazione: il Verbo si è fatto carne e ha posto la sua tenda in mezzo a noi. La carne del Figlio, povera e vulnerabile, richiama la carne di tanti fratelli e sorelle spogliati della loro dignità e ridotti al silenzio; e attraverso questa vicinanza il dono della pace entra nel mondo in modo paradossale: come potere di diventare figli di Dio, che si risveglia quando ci lasciamo toccare dal pianto dei piccoli, dalla fragilità degli anziani, dal silenzio delle vittime, dalla fatica di quanti lottano contro il male che non vorrebbero compiere. In questa carne ferita e amata, il Padre ci mostra la vera umanità di una vita che si compie nell’apertura e nella comunione, fino a farci desiderare che la sua volontà si realizzi come in cielo così in terra.',
+l:['Vieni, Signore Gesù, a ridarci dignità filiale.','Vieni, Signore Gesù, a costruire la pace tra di noi.','Vieni, Signore Gesù, e aiutaci a tornare a dialogare.'],
+g:'Prima di posare la pietra, pensa a una persona e a un dono che riconosci in lei. Ringrazia Dio in silenzio per quel dono.',
+c:'Mi alleno a gioire per i doni che le persone intorno a me hanno.'},
+{n:17,ord:'II',t:'Fragilità',h:'La forza della debolezza',s:'Gli assurdi di Dio',ref:'2 Cor 12,9–10',
+v:'Ed egli mi ha detto: «Ti basta la mia grazia; la forza infatti si manifesta pienamente nella debolezza». Mi vanterò quindi ben volentieri delle mie debolezze, perché dimori in me la potenza di Cristo. Perciò mi compiaccio nelle mie debolezze, negli oltraggi, nelle difficoltà, nelle persecuzioni, nelle angosce sofferte per Cristo: infatti quando sono debole, è allora che sono forte.',
+mh:'232a',m:'Nelle promesse del transumanesimo e di alcune correnti postumaniste, che inseguono un’umanità potenziata e quasi disincarnata, riconosciamo un desiderio che ci riguarda: il bisogno di una vita più piena, meno esposta alla fragilità e alla sofferenza. L’Incarnazione apre però una via diversa. Mentre ideologie antiche e nuove spingono l’uomo al superamento tecnico del limite e a elevarsi sopra gli altri per affermare un dominio, il mistero del Figlio di Dio che entra nella nostra condizione racconta un movimento opposto: il Dio vivente scende nella nostra storia per liberarci da ogni schiavitù, prende su di sé la nostra debolezza e la trasforma in luogo di salvezza.',
+l:['Vieni, Signore Gesù, a schiarire le nostre confusioni.','Vieni, Signore Gesù, e insegnaci a non contare solo sulle nostre forze.','Vieni, Signore Gesù, e aiutaci a non nascondere le nostre fragilità.'],
+g:'Tieni la pietra tra le mani e affida a Gesù, in silenzio, una fragilità che fai fatica ad accettare. Poi posa la pietra.',
+c:'Provo a guardare le mie fragilità con gli occhi di Gesù.'},
+{n:18,ord:'III',t:'Ascolto',h:'Un cuore che si consegna',s:'La dignità dell’uomo',ref:'Sal 8,6–9',
+v:'Davvero l’hai fatto poco meno di un dio,\ndi gloria e di onore lo hai coronato.\nGli hai dato potere sulle opere delle tue mani,\ntutto hai posto sotto i suoi piedi:\ntutte le greggi e gli armenti\ne anche le bestie della campagna,\ngli uccelli del cielo e i pesci del mare,\nogni essere che percorre le vie dei mari.',
+mh:'233b',m:'La dignità che lo Spirito Santo scolpisce in ciascuno di noi si riconosce anche nella capacità di riflettere criticamente, di scegliere e di amare gratuitamente, di entrare in relazioni autentiche. Nessun sistema di calcolo, per quanto sofisticato, genera un cuore che si consegna, né una coscienza che discerne il bene. Anche quando le macchine eccellono nell’efficienza, il centro della storia rimane un volto umano che chiede di essere guardato.',
+l:['Vieni, Signore Gesù, ad aiutarci a riflettere criticamente.','Vieni, Signore Gesù, e insegnaci ad amare gratuitamente.','Vieni, Signore Gesù, e aiutaci a entrare in relazioni autentiche.'],
+g:'Prima di posare la pietra, fai un momento di silenzio. Pensa a una persona a cui oggi vuoi dare il tempo di parlare, guardandola e ascoltandola fino in fondo.',
+c:'Quando parli con qualcuno fissa il suo volto per non distrarti quando lo ascolti.'},
+{n:19,ord:'IV',t:'Ricomporre',h:'Frammenti raccolti',s:'Perché nulla vada perduto!',ref:'Ef 1,4–10',
+v:'In lui ci ha scelti prima della creazione del mondo, per essere santi e immacolati al suo cospetto nella carità, predestinandoci a essere suoi figli adottivi per opera di Gesù Cristo, secondo il beneplacito della sua volontà. E questo a lode e gloria della sua grazia, che ci ha dato nel suo Figlio diletto; nel quale abbiamo la redenzione mediante il suo sangue, la remissione dei peccati secondo la ricchezza della sua grazia. Egli l’ha abbondantemente riversata su di noi con ogni sapienza e intelligenza, poiché egli ci ha fatto conoscere il mistero della sua volontà, secondo quanto nella sua benevolenza aveva in lui prestabilito per realizzarlo nella pienezza dei tempi: il disegno cioè di ricapitolare in Cristo tutte le cose, quelle del cielo come quelle della terra.',
+mh:'233c',m:'Questo volto umano è la pienezza verso cui cammina la storia. È il mistero della ricapitolazione, la certezza che il Padre ha stabilito di ricondurre a Cristo, unico Capo, tutte le cose, quelle del cielo e quelle della terra (cfr Ef 1,10). In questo disegno, nulla di ciò che è autenticamente umano andrà perduto, ma tutto verrà purificato e riunito in Colui che raccoglie ogni frammento di vita, ogni lacrima e ogni autentica conquista umana per sottrarle al nulla e consegnarle, redente, al Padre.',
+l:['Vieni, Signore Gesù, a purificare la nostra vita.','Vieni, Signore Gesù, ad asciugare ogni lacrima.','Vieni, Signore Gesù, a mettere insieme i frammenti del nostro cuore.'],
+g:'Accosta la pietra alle altre. Affida a Gesù un frammento della tua storia che ti sembra difficile tenere insieme al resto.',
+c:'Dedica del tempo a fare sintesi della tua vita, delle tue scelte in modo da unificare tutte le tessere delle tue esperienze di vita.'},
+{n:20,ord:'V',t:'Custodia',h:'Magnifica umanità',s:'Collaboratori della creazione',ref:'Gn 2,8–9.15',
+v:'Poi il Signore Dio piantò un giardino in Eden, a oriente, e vi collocò l’uomo che aveva plasmato. Il Signore Dio fece germogliare dal suolo ogni sorta di alberi graditi alla vista e buoni da mangiare, e l’albero della vita in mezzo al giardino e l’albero della conoscenza del bene e del male. Il Signore Dio prese l’uomo e lo pose nel giardino di Eden, perché lo coltivasse e lo custodisse.',
+mh:'233a',m:'Per questo, come credente tra i credenti, invito a contemplare nel volto del Figlio una magnifica umanità che illumina anche il tempo dell’IA. In Cristo comprendiamo che l’uomo è chiamato a essere collaboratore nell’opera della creazione, anziché spettatore rassegnato di processi tecnologici che ne limitano la libertà e la responsabilità.',
+l:['Vieni, Signore Gesù, ad insegnarci a ben collaborare all\u2019opera della creazione.','Vieni, Signore Gesù, e aiutaci a non sciupare la nostra libertà.','Vieni, Signore Gesù, e aiutaci a sentire la responsabilità di essere generativi.'],
+g:'Mentre posi la pietra, scegli un luogo che abiti ogni giorno e pensa a un gesto concreto per prendertene cura.',
+c:'Scelgo di fare qualcosa per l’ambiente, per il quartiere, per un luogo che abito (scuola, lavoro, parrocchia) che possa migliorarlo e custodirlo per il futuro.'},
+{n:21,ord:'VI',t:'Comunione',h:'Uomini eucaristici',s:'Custodire l’unità',ref:'Gv 17,20–23',
+v:'Non prego solo per questi, ma anche per quelli che crederanno in me mediante la loro parola: perché tutti siano una sola cosa; come tu, Padre, sei in me e io in te, siano anch’essi in noi, perché il mondo creda che tu mi hai mandato. E la gloria che tu hai dato a me, io l’ho data a loro, perché siano una sola cosa come noi siamo una sola cosa. Io in loro e tu in me, perché siano perfetti nell’unità e il mondo conosca che tu mi hai mandato e che li hai amati come hai amato me.',
+mh:'234a',m:'La spiritualità di cui abbiamo bisogno è una spiritualità eucaristica, cioè una spiritualità dell’unità ecclesiale nell’amore. L’Incarnazione e la Pasqua rivelano Dio che entra nella nostra condizione umana e la trasfigura nel dono di sé. Questo dono rimane presente e operante nell’Eucaristia, nella quale il Signore si comunica e raduna la Chiesa, perché la sua offerta diventi principio di unità e sorgente di vita nuova. Da questa comunione nasce anche la solidarietà cristiana, poiché l’«unione con Cristo è allo stesso tempo unione con tutti gli altri ai quali Egli si dona».',
+l:['Vieni, Signore Gesù, a costruire l\u2019unità con il Padre e con i nostri fratelli.','Vieni, Signore Gesù, a donarci la tua presenza reale.','Vieni, Signore Gesù, ad insegnarci a essere solidali gli uni con gli altri.'],
+g:'Posa la pietra accanto alle altre. Pensa a chi sta attraversando una difficoltà e scegli che cosa puoi condividere con quella persona.',
+c:'Inizio a condividere con qualcuno a me vicino in difficoltà del mio tempo, delle mie risorse, dei miei beni, vivendo lo stile della solidarietà.'},
+{n:22,ord:'VII',t:'Servizio',h:'Inclusivi perché esclusivi',s:'Diventare uomini eucaristici',ref:'Gv 13,1–5.12–15',
+v:'(…) Li amò fino alla fine. Durante la cena, quando il diavolo aveva già messo in cuore a Giuda, figlio di Simone Iscariota, di tradirlo, Gesù, sapendo che il Padre gli aveva dato tutto nelle mani e che era venuto da Dio e a Dio ritornava, si alzò da tavola, depose le vesti, prese un asciugamano e se lo cinse attorno alla vita. Poi versò dell’acqua nel catino e cominciò a lavare i piedi dei discepoli e ad asciugarli con l’asciugamano di cui si era cinto. (…) Quando ebbe lavato loro i piedi, riprese le sue vesti, sedette di nuovo e disse loro: «Capite quello che ho fatto per voi? Voi mi chiamate il Maestro e il Signore, e dite bene, perché lo sono. Se dunque io, il Signore e il Maestro, ho lavato i piedi a voi, anche voi dovete lavare i piedi gli uni agli altri. Vi ho dato un esempio, infatti, perché anche voi facciate come io ho fatto a voi».',
+mh:'234b',m:'Come spiega Sant’Agostino ai nuovi cristiani della sua Chiesa, il pane e il vino sull’altare sono il sacramento dell’unità dei fedeli in Cristo: «Ciò che si vede ha un aspetto materiale, ciò che si intende produce un effetto spirituale. Se vuoi comprendere [il mistero] del corpo di Cristo, ascolta l’Apostolo che dice ai fedeli: Voi siete il corpo di Cristo e sue membra (1Cor 12,27). Se voi dunque siete il corpo e le membra di Cristo, sulla mensa del Signore è deposto il mistero di voi: ricevete il mistero di voi. A ciò che siete rispondete: Amen e rispondendo lo sottoscrivete. Ti si dice infatti: Il Corpo di Cristo, e tu rispondi: Amen. Sii membro del corpo di Cristo, perché sia veritiero il tuo Amen».',
+l:['Vieni, Signore Gesù, a farti toccare dalle nostre semplici e piccole mani.','Vieni, Signore Gesù, a rivelarci il mistero della nostra vocazione.','Vieni, Signore Gesù, a farci chiesa unita e gioiosa.'],
+g:'Invita qualcuno a posare la pietra con te. Pensa a una persona che nel tuo gruppo resta in disparte e a un modo per coinvolgerla.',
+c:'Vinco la mia apatia e noia giornaliera, decidendo di fare qualcosa per il gruppo di cui faccio parte, coinvolgendo qualcuno che resta in disparte.'},
+{n:23,ord:'VIII',t:'Meraviglia',h:'Oh, meraviglia!',s:'Salvati, perché amati',ref:'Lc 2,16–20',
+v:'Andarono dunque senz’indugio e trovarono Maria e Giuseppe e il bambino, che giaceva nella mangiatoia. E dopo averlo visto, riferirono ciò che del bambino era stato detto loro. Tutti quelli che udirono, si stupirono delle cose che i pastori dicevano. Maria, da parte sua, serbava tutte queste cose meditandole nel suo cuore. I pastori poi se ne tornarono, glorificando e lodando Dio per tutto quello che avevano udito e visto, com’era stato detto loro.',
+mh:'232c',m:'Il futuro dell’umanità trova così il suo criterio nella capacità di accogliere questo modo divino di farsi vicino, di condividere il peso del mondo, di trasformare dall’interno le relazioni. «O meraviglia […] l’uomo è Dio e questo Dio Uomo passa per tutti quei gradi, sopporta tutti quegli stati e li nobilita, li santifica, li deifica in se stesso!». Ciò che salva l’uomo è l’amore divino che scende fino al punto più fragile della sua storia e la rigenera dal profondo.',
+l:['Vieni, Signore Gesù, ad insegnarci la prossimità.','Vieni, Signore Gesù, a donarci la meraviglia del desiderio.','Vieni, Signore Gesù, ad insegnarci ad amare come tu ci ami.'],
+g:'Posa la pietra e fermati davanti al presepe. Resta un momento in silenzio davanti a Dio che sceglie di farsi bambino e di stare con noi.',
+c:'Mi fermo dinanzi al presepe a contemplare il mistero di un Dio fragile, piccolo, che si fa prendere in braccio da me, che si fida di me e decide di venire a stare proprio con me.'},
+{n:24,ord:'IX',t:'Gesù',h:'Un Dio bambino?',s:'Siamo degni di Dio!',ref:'Lc 2,8–12',
+v:'C’erano in quella regione alcuni pastori che vegliavano di notte facendo la guardia al loro gregge. Un angelo del Signore si presentò davanti a loro e la gloria del Signore li avvolse di luce. Essi furono presi da grande spavento, ma l’angelo disse loro: «Non temete, ecco vi annunzio una grande gioia, che sarà di tutto il popolo: oggi vi è nato nella città di Davide un salvatore, che è il Cristo Signore. Questo per voi il segno: troverete un bambino avvolto in fasce, che giace in una mangiatoia».',
+mh:'232b',m:'Non c’è un momento o una condizione dell’umano che non sia degno di Dio: «Secondo l’insegnamento della nostra fede, abbiamo e adoriamo, nei nostri misteri, un Dio che nasce nella mangiatoia, un Dio che vive e viaggia nella Giudea, un Dio che muore sulla croce, un Dio morto che giace nel sepolcro».',
+l:['Vieni, Signore Gesù, ad incoraggiarci nel credere nella nostra vita.','Vieni, Signore Gesù, a portare luce alle nostre zone d\u2019ombra.','Vieni, Signore Gesù, a rimanere per sempre con noi, in noi.'],
+g:'Colloca Gesù al centro dell’arco, come chiave di volta. Pensa a una persona sola o affaticata a cui puoi portare la gioia del Natale dedicandole del tempo.',
+c:'Mi preparo a celebrare il mistero del Natale, andando a trovare una persona sola, delusa, triste, annoiata, ammalata, segnata da una ingiustizia per abbracciarla e dedicarle del tempo riconoscendo nel suo volto il volto di Dio.'}
+];
+/* posizione nell'arco: si sale dalle due basi alternando i lati, il 24 al centro */
+/* sagome della Santa Famiglia con i bambini, ricavate dall'immagine del sussidio */
+const SIL='M664,239 L658,234 L645,233 L641,230 L640,198 L636,188 L625,177 L616,173 L606,173 L587,162 L575,162 L558,171 L541,169 L523,177 L490,146 L481,141 L478,136 L480,122 L490,110 L490,90 L497,76 L495,64 L490,56 L488,36 L472,22 L467,11 L459,5 L436,0 L402,0 L392,8 L376,13 L370,20 L368,28 L358,37 L355,43 L355,61 L352,72 L364,90 L360,112 L369,126 L370,138 L379,149 L379,155 L348,186 L343,187 L340,175 L339,138 L330,98 L315,77 L306,69 L284,63 L276,63 L251,74 L215,109 L191,164 L174,279 L172,278 L173,187 L170,185 L165,189 L159,189 L151,179 L150,167 L146,160 L137,157 L128,146 L111,146 L98,143 L86,150 L71,152 L62,165 L58,165 L51,170 L49,180 L40,192 L41,206 L37,215 L39,222 L47,230 L49,239 L52,242 L76,242 L90,253 L98,256 L102,260 L102,265 L87,277 L73,276 L58,286 L52,286 L46,281 L43,282 L35,298 L30,302 L21,299 L12,301 L18,316 L1,336 L2,339 L12,343 L7,367 L10,370 L20,367 L23,371 L22,387 L26,394 L36,393 L43,402 L57,404 L60,407 L60,412 L24,470 L24,475 L37,486 L38,494 L35,498 L21,497 L14,501 L1,520 L1,531 L6,537 L14,538 L23,543 L41,538 L48,544 L144,544 L154,541 L170,531 L184,534 L224,534 L231,540 L266,541 L275,531 L291,531 L300,523 L317,520 L331,513 L350,513 L358,521 L370,525 L402,525 L412,537 L447,536 L450,534 L448,522 L453,517 L465,524 L480,528 L507,527 L515,533 L551,534 L572,533 L576,529 L577,522 L588,516 L623,518 L626,515 L626,508 L610,453 L610,446 L620,434 L616,421 L616,411 L620,406 L628,404 L631,397 L616,345 L597,311 L597,305 L601,302 L610,302 L621,308 L630,307 L640,300 L645,291 L657,290 L664,286 L669,278 L669,270 L662,259 L665,249Z';
+const KIDS=[16,17,18,19,20,21,22,23,24];
+const POS={16:0,17:8,18:1,19:7,20:2,21:6,22:3,23:5,24:4};
+const WD={16:'Mercoledì',17:'Giovedì',18:'Venerdì',19:'Sabato',20:'Domenica',21:'Lunedì',22:'Martedì',23:'Mercoledì',24:'Giovedì'};
+const svg=document.getElementById('arch'),card=document.getElementById('card'),sel=document.getElementById('simday'),toast=document.getElementById('toast');
+/* ogni pietra si apre alle 19:30 della sua data, insieme alla novena in chiesa */
+const calcDay=()=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth();if(y<2026||(y===2026&&m<11))return 0;if(y>2026)return 31;return t.getHours()*60+t.getMinutes()>=1170?t.getDate():t.getDate()-1};
+let realDay=calcDay();
+const preview=location.hash==='#anteprima';
+let sim=null,cur=null;const shown=new Set();
+const upTo=()=>sim??realDay;
+const isOpen=n=>n<=upTo();
+if(preview){document.getElementById('simbox').hidden=false;
+  sel.innerHTML='<option value="">Data di oggi</option>'+D.map(d=>`<option value="${d.n}">${d.n} dicembre</option>`).join('');
+  sel.addEventListener('change',()=>{sim=sel.value?+sel.value:null;start()});}
+{const st=document.getElementById('stars');let q=7,h='';const r=()=>(q=q*16807%2147483647)/2147483647;
+ for(let i=0;i<46;i++)h+=`<span style="left:${(r()*100).toFixed(1)}%;top:${(r()*92).toFixed(1)}%;animation-delay:${(r()*4).toFixed(2)}s;transform:scale(${(0.6+r()*1.1).toFixed(2)})"></span>`;st.innerHTML=h;}
+let tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
+function sector(cx,by,r,R,a0,a1){
+  const p=(rad,a)=>`${(cx+rad*Math.cos(a)).toFixed(1)},${(by-rad*Math.sin(a)).toFixed(1)}`;
+  return `M${p(R,a0)} A${R},${R} 0 0 1 ${p(R,a1)} L${p(r,a1)} A${r},${r} 0 0 0 ${p(r,a0)}Z`;
+}
+/* grotta stilizzata: pietre grigie posate una sera alla volta, la pietra di Gesu come chiave di volta, la Santa Famiglia che si accende il 24 */
+/* parola del sussidio dei ragazzi, quando è diversa da quella dei giovani */
+const KN={17:'Fiducia',19:'Perdono',20:'Cura',21:'Unità',23:'Stupore'};
+const ST={16:[150,742,142,90,-4],17:[850,742,142,90,4],18:[168,560,138,88,3],19:[832,560,138,88,-3],20:[226,386,130,84,-5],21:[774,386,130,84,5],22:[300,222,122,80,-8],23:[700,222,122,80,8],24:[500,252,118,84,0]};
+function blob(cx,cy,rx,ry,seed,rot){
+  let q=seed*7919+17;const rnd=()=>((q=q*16807%2147483647)/2147483647);
+  const N=9,pts=[],c=Math.cos(rot*Math.PI/180),s=Math.sin(rot*Math.PI/180);
+  for(let i=0;i<N;i++){const t=i/N*Math.PI*2+rnd()*0.25,f=0.9+rnd()*0.16;
+    const x=rx*f*Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**0.55,y=ry*f*Math.sign(Math.sin(t))*Math.abs(Math.sin(t))**0.55;
+    pts.push([cx+x*c-y*s,cy+x*s+y*c]);}
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  let d='M'+m(pts[N-1],pts[0]).map(v=>v.toFixed(1)).join(',');
+  for(let i=0;i<N;i++){const p=pts[i],n=m(p,pts[(i+1)%N]);d+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${n[0].toFixed(1)},${n[1].toFixed(1)}`}
+  return d+'Z';
+}
+const STAR=(x,y,R,r,n)=>{let d='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,k=i%2?r:R;d+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+','+(y+k*Math.sin(a)).toFixed(1)}return d+'Z'};
+function people(on){
+  const C=(col)=>on?col:'rgba(255,248,230,.14)',L=on?'none':'rgba(255,248,230,.5)',sw=on?0:3;
+  const P=(d,col)=>`<path d="${d}" fill="${C(col)}" stroke="${L}" stroke-width="${sw}"/>`;
+  const O=(cx,cy,r,col)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C(col)}" stroke="${L}" stroke-width="${sw}"/>`;
+  let s='';
+  s+=P('M384,830 L478,830 L462,640 Q431,598 400,640 Z','#4f7fc4')+P('M392,650 Q394,578 431,576 Q468,578 470,650 L458,700 Q450,628 431,626 Q412,628 404,700 Z','#e9eef6')+O(431,612,26,'#efc6a2');
+  s+=P('M528,830 L628,830 L612,612 Q578,568 544,612 Z','#8a6a3c')+O(578,584,28,'#d9a77d')+P('M552,590 Q550,632 578,640 Q606,632 604,590 Q592,606 578,606 Q564,606 552,590 Z','#5a3a24')+P('M548,572 Q578,540 608,572 Q594,560 578,560 Q562,560 548,572 Z','#5a3a24');
+  s+=`<path d="M640,560 L648,830" stroke="${on?'#6b4a26':'rgba(255,248,230,.5)'}" stroke-width="9" stroke-linecap="round"/>`;
+  s+=P('M432,780 L568,780 L552,830 L448,830 Z','#a8743f')+P('M432,780 L446,762 L458,778 L472,760 L486,778 L500,760 L514,778 L528,760 L542,778 L556,762 L568,780 Z','#f2c14e');
+  if(on)s+=`<circle class="glow" cx="474" cy="746" r="26" fill="#f6d77e" opacity=".55"/>`;
+  s+=P('M470,756 Q500,732 540,748 Q548,762 520,768 Q490,772 470,756 Z','#fbf7ef')+O(474,746,15,'#efc6a2');
+  return s;
+}
+function draw(){
+  svg.setAttribute('viewBox','0 0 1000 880');
+  const up=upTo(),today=(realDay>=16&&realDay<=24&&sim==null)?realDay:sim,all=up>=24;
+  let s=`<defs><radialGradient id="cave" cx=".5" cy=".85" r=".75"><stop offset="0" stop-color="#ffe7a8" stop-opacity="${all?.95:.22}"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#f6d77e" stop-opacity=".45"/><stop offset="1" stop-color="#f6d77e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#e0a92e"/></linearGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdde1"/><stop offset="1" stop-color="#aeb1b8"/></linearGradient></defs>`;
+  if(all)s+=`<circle class="glow" cx="500" cy="470" r="560" fill="url(#halo)"/>`;
+  s+=`<ellipse cx="500" cy="846" rx="470" ry="20" fill="#000" opacity=".25"/>`;
+  s+=`<path d="M236,836 L236,520 Q236,262 500,250 Q764,262 764,520 L764,836 Z" fill="${all?'#8f939b':'rgba(255,255,255,.07)'}" stroke="rgba(255,255,255,.28)" stroke-width="3" ${all?'':'stroke-dasharray="10 8"'}/>`;
+  s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="#1c0d2c"/>`;
+  s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="url(#cave)"/>`;
+  s+=people(all);
+  let order=0;
+  D.forEach(d=>{
+    const n=d.n,[cx,cy,rx,ry,rot]=ST[n],open=isOpen(n),fresh=open&&!shown.has(n),on=n===cur,key=n===24;
+    s+=`<g class="stoneg${fresh?' drop':''}" style="${fresh?`animation-delay:${(order++*0.12).toFixed(2)}s`:''}" tabindex="0" role="button" data-n="${n}" aria-label="${n} dicembre, ${d.t}${open?'':', si apre il '+n+' dicembre'}">`;
+    if(open){
+      s+=`<path d="${blob(cx+6,cy+12,rx,ry,n,rot)}" fill="#14081f" opacity=".35"/>`;
+      s+=`<path class="sp" d="${blob(cx,cy,rx,ry,n,rot)}" fill="${key?'url(#gold)':'url(#rock)'}" stroke="${on?'#f5cf5c':'none'}" stroke-width="7"/>`;
+      s+=`<path d="${blob(cx-6,cy-10,rx*.82,ry*.62,n+30,rot)}" fill="${key?'#fff1c4':'#eceef1'}" opacity="${key?.55:.75}"/>`;
+    }else{
+      s+=`<path class="sp" d="${blob(cx,cy,rx,ry,n,rot)}" fill="rgba(255,255,255,.06)" stroke="${on?'#f5cf5c':(key?'#e6c97a':'rgba(230,215,245,.55)')}" stroke-width="3" stroke-dasharray="12 9"/>`;
+    }
+    if(n===today)s+=`<path class="pulse" d="${blob(cx,cy,rx+10,ry+10,n,rot)}" fill="none" stroke="#f6d77e" stroke-width="6"/>`;
+    const ink=open?(key?'#4a2a10':'#2c2f36'):(key?'#f6e3a8':'#e6d9f2'),fs=key?46:(d.t.length>8?34:38);
+    const kn=KN[n],dy=kn?-14:0;
+    s+=`<text x="${cx}" y="${cy-14+dy}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="${ink}" opacity=".7">${n} dic</text>`;
+    s+=`<text x="${cx}" y="${cy+26+dy}" text-anchor="middle" font-family="Lora,serif" font-weight="600" font-size="${fs}" fill="${ink}">${d.t}</text>`;
+    if(kn)s+=`<text x="${cx}" y="${cy+50}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-style="italic" font-weight="600" font-size="26" fill="${ink}" opacity=".85">${kn}</text>`;
+    s+=`</g>`;
+    if(open)shown.add(n);
+  });
+  if(all)s+=`<g class="starkey"><path d="${STAR(500,86,70,22,8)}" fill="#ffd76a"/><path d="${STAR(500,86,36,12,8)}" fill="#fff4c9"/></g>`;
+  else s+=`<path d="${STAR(500,86,70,22,8)}" fill="rgba(255,240,200,.08)" stroke="#e6c97a" stroke-width="3" stroke-dasharray="8 6"/>`;
+  svg.innerHTML=s;
+  svg.querySelectorAll('.stoneg').forEach(g=>{
+    const go=()=>{const n=+g.dataset.n;if(isOpen(n))open(n,true);else locked(n,g)};
+    g.addEventListener('click',go);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+}
+function locked(n,g){
+  say(`Questa pietra si posa ${WD[n]} ${n} dicembre alle 19:30`);
+  if(g){const p=g.querySelector('.sp');p.classList.remove('shake');void p.getBoundingClientRect();p.classList.add('shake')}
+}
+function anim(){card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
+function waiting(){
+  cur=null;
+  const n0=new Date(),t=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()),start16=new Date(2026,11,16);
+  const left=Math.max(0,Math.round((start16-t)/864e5));
+  card.innerHTML=`
+  <p class="date">Novena di Natale 2026</p>
+  <h2 class="count">${left===0?'Stasera':left} <small>${left===0?'alle 19:30':left===1?'giorno':'giorni'}</small></h2>
+  <p class="tag">${left===0?'si posa la prima pietra dell’arco':'alla prima pietra dell’arco'}</p>
+  <p>La novena comincia Mercoledì 16 dicembre alle 19:30 nella chiesa di San Francesco di Paola. Ogni sera alle 19:30, insieme alla novena in chiesa, si apre una pietra con la storia da ascoltare, la Parola, il segno e un gesto da vivere a casa.</p>
+  <ul class="cal">${D.map(d=>`<li><span class="d">${d.n} dic</span><span><b>${d.t}</b><br><span class="w">${WD[d.n]}, ${d.h}</span></span></li>`).join('')}</ul>`;
+  anim();draw();
+}
+/* piccola pietra con la parola chiave, nello stesso stile della grotta */
+function kstone(d){
+  const key=d.n===24,rx=Math.max(62,24+d.t.length*9.5),w=rx*2+16;
+  return `<div class="kst"><svg viewBox="${-rx-6} -40 ${w} 82" width="${w}" height="82" aria-hidden="true">
+    <defs><linearGradient id="kr${d.n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${key?'#ffe9a3':'#dcdde1'}"/><stop offset="1" stop-color="${key?'#e0a92e':'#aeb1b8'}"/></linearGradient></defs>
+    <path d="${blob(3,6,rx,30,d.n,-3)}" fill="#14081f" opacity=".25"/>
+    <path d="${blob(0,0,rx,30,d.n,-3)}" fill="url(#kr${d.n})"/>
+    <path d="${blob(-3,-5,rx*.82,30*.6,d.n+30,-3)}" fill="${key?'#fff1c4':'#eceef1'}" opacity=".7"/>
+    <text x="0" y="8" text-anchor="middle" font-family="Lora,serif" font-weight="600" font-size="24" fill="${key?'#4a2a10':'#2c2f36'}">${d.t}</text>
+  </svg><span class="vh">${d.t}</span></div>`;
+}
+function render(d){
+  const k=D.indexOf(d),prev=D[k-1],next=D[k+1];
+  const nextOpen=next&&isOpen(next.n);
+  const share=`Novena di Natale 2026, ${d.n} dicembre: ${d.t}.\n${d.c}`+(PAGE_URL?`\n${PAGE_URL}#giorno-${d.n}`:'');
+  card.innerHTML=`
+  <p class="date">${d.ord} giorno - ${WD[d.n]} ${d.n} dicembre</p>
+  ${kstone(d)}
+  <h2>${d.h}</h2>
+  <p class="tag">${d.s}</p>
+  <div class="audio"><div class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></div>
+    <p><b>La storia del giorno</b><br>Qui andrà l’audio di circa 2 minuti registrato da qualcuno della comunità.</p></div>
+  <section class="sec"><h3>Ascolto della Parola</h3><div class="ref">${d.ref}</div><p class="verse">${d.v}</p>
+</section>
+  <section class="sec mh"><h3>Dalla <i>Magnifica Humanitas</i></h3><div class="ref">Papa Leone XIV, n. ${d.mh}</div><blockquote>${d.m}</blockquote></section>
+  <section class="sec"><h3>Preghiera</h3><p class="prayer">${d.l.join('<br>')}</p><p>Padre nostro.</p></section>
+  <div class="segno"><h3>Un piccolo impegno</h3><p>${d.c}</p></div>
+  ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" title="Per i ragazzi" hidden></iframe>`:''}
+  <div class="acts">
+    <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
+    <button class="btn" data-go="${prev?prev.n:''}" ${prev?'':'disabled'}>Giorno prima</button>
+    <button class="btn" data-go="${next?next.n:''}" ${next?'':'disabled'}>${next&&!nextOpen?'Si apre '+WD[next.n]+' alle 19:30':'Giorno dopo'}</button>
+  </div>`;
+  card.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(!n)return;if(isOpen(n))open(n,true);else locked(n)}));
+  const kb=document.getElementById('kidsbtn');
+  if(kb)kb.addEventListener('click',()=>{const f=document.getElementById('kidsframe'),show=f.hidden;if(show&&!f.getAttribute('src'))f.setAttribute('src','bambini-'+cur+'.html');f.hidden=!show;kb.textContent=show?'Chiudi':'Apri';kb.setAttribute('aria-expanded',show);if(show)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),150)});
+  anim();
+}
+function open(n,scroll){
+  const d=D.find(x=>x.n===n);if(!d)return;
+  if(!isOpen(n)){locked(n);return}
+  cur=n;render(d);draw();
+  if(location.hash!=='#giorno-'+n)try{history.replaceState(null,'',(preview?'#anteprima':'#giorno-'+n))}catch(e){}
+  if(scroll&&window.innerWidth<960)card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function start(){
+  const up=upTo();
+  if(up<16){waiting();return}
+  const h=location.hash.match(/^#giorno-(\d+)$/),want=h?+h[1]:null;
+  if(want&&!isOpen(want))locked(want);
+  open(want&&isOpen(want)?want:Math.min(up,24));
+}
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#giorno-(\d+)$/);if(m&&+m[1]!==cur)open(+m[1])});
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+window.addEventListener('message',e=>{const f=document.getElementById('kidsframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.kidsH)f.style.height=(e.data.kidsH+6)+'px'});
+start();
+setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start();if(d>=16&&d<=24)say('Si è aperta la pietra di oggi')}}},30000);
+
+}
+</script>
+</body>
+</html>

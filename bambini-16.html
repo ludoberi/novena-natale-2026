@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vignetta da colorare</title>
+<meta name="claude:search" content="Vignetta da colorare per bambini, in stile fumetto, legata al primo giorno di una novena di Natale. Si sceglie un colore dalla tavolozza e si tocca il disegno per colorarlo; si scrive una parola nella nuvoletta. Sotto c'è un quiz sui testi del giorno e su come comportarsi, con un punteggio che si somma giorno dopo giorno. Somiglia a un libro da colorare digitale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday per bambini: allegro ma ordinato, come un albo a fumetti
+   IDEA una pagina di un albo da colorare, con vignetta, nuvoletta e scritte da fumetto
+   PICTURE la vignetta del 16 dicembre: un bambino si stupisce del disegno di un'amica
+   COLOUR viola della novena in testa, carta bianca con retino leggero, tavolozza vivace
+   TYPE Bangers per titoli e Wow, Comic Neue per il testo
+   LAYOUT telefono: titolo, vignetta, tavolozza; laptop: vignetta a sinistra, tavolozza e testo a destra */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ff,#1b1325);--ink:light-dark(#22182c,#f3ecf8);--soft:light-dark(#5f526b,#c3b6cf);--vio:#43205f;--line:light-dark(#e4d9ee,#3a2d48);--card:light-dark(#ffffff,#251b31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--vio) 9%,transparent) 1.2px,transparent 1.4px);background-size:14px 14px;color:var(--ink);font:17px/1.5 "Comic Neue","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--vio);color:#fffaf0;padding:22px max(5vw,16px) 26px;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+.top .in{max-width:1100px;margin:auto}
+.top h1{font-size:clamp(24px,3vw,30px);color:#ffd166;text-shadow:2px 2px 0 #22182c}
+.top .kt{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(38px,6vw,56px);line-height:1.05;letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 #22182c;margin:6px 0 0}
+.top .ks{font-size:19px;font-weight:700;margin:8px 0 0;max-width:34em}
+.top .kw{display:inline-block;background:#ffd166;color:#22182c;border:2px solid #22182c;border-radius:8px;padding:0 10px;margin-right:8px;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.03em;box-shadow:2px 2px 0 #22182c;transform:rotate(-2deg);animation:kwpop .6s .3s both}
+@keyframes kwpop{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+.top .kd{font-size:15px;font-weight:400;color:#e6dcf0;margin:4px 0 0}
+.top p{margin:4px 0 0;font-size:19px;font-weight:700}
+.top .how{font-weight:400;font-size:17px;color:#e6dcf0}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fffaf0;color:#22182c;border:3px solid #22182c;border-radius:999px;padding:4px 16px 4px 6px;font-weight:700;font-size:18px;box-shadow:3px 3px 0 #22182c}
+.badge svg{width:34px;height:34px}
+.badge.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.18) rotate(-3deg)}}
+</style>
+<header class="top"><div class="in">
+  <h1>Per i ragazzi</h1>
+  <p class="kt">Dio si fa piccolo per noi</p>
+  <p class="ks"><span class="kw">Umiltà</span> Gesù si fa piccolo e ci insegna a fare spazio agli altri.</p>
+  <p class="kd">Mercoledì 16 dicembre</p>
+  <p class="how">Scegli un colore, poi tocca il disegno per colorarlo.</p>
+  <div class="badge" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20,2 l5.3,11 12,1.7 -8.7,8.4 2.1,12 -10.7,-5.7 -10.7,5.7 2.1,-12 -8.7,-8.4 12,-1.7z" fill="#ffd166" stroke="#22182c" stroke-width="2.5" stroke-linejoin="round"/></svg><span>I tuoi punti: <b id="tot">0</b></span></div>
+</div></header>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(5vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}.side{position:sticky;top:16px}}
+.panel{position:relative;background:#fff;border:4px solid #22182c;border-radius:6px;box-shadow:6px 6px 0 #22182c;max-width:560px;width:100%;margin:0 auto}
+.panel svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.r{cursor:pointer;transition:fill .25s}
+.r:hover{stroke-width:4}
+.wow{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.wow.on{animation:wow 2.2s ease-out both}
+.wow svg{width:62%;height:auto}
+@keyframes wow{0%{opacity:0;transform:scale(.3) rotate(-14deg)}18%{opacity:1;transform:scale(1.08) rotate(4deg)}28%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0}}
+</style>
+<main class="wrap">
+<section>
+  <div class="panel">
+    <svg id="pic" viewBox="0 0 400 440" role="img" aria-label="Vignetta da colorare: un bambino guarda stupito il disegno di una stella fatto da un'amica, accanto a una finestra e a un albero di Natale">
+      <g id="regions" stroke="#22182c" stroke-width="3" stroke-linejoin="round" fill="#fff">
+        <rect class="r" data-n="muro" x="6" y="6" width="388" height="300"/>
+        <rect class="r" data-n="pavimento" x="6" y="306" width="388" height="128"/>
+        <rect class="r" data-n="cornice finestra" x="250" y="40" width="110" height="100" rx="4"/>
+        <rect class="r" data-n="cielo" x="260" y="50" width="90" height="80"/>
+        <path class="r" data-n="stella in cielo" d="M318,64 l4.7,9.5 10.5,1.5 -7.6,7.4 1.8,10.4 -9.4,-4.9 -9.4,4.9 1.8,-10.4 -7.6,-7.4 10.5,-1.5z"/>
+        <ellipse class="r" data-n="tappeto" cx="190" cy="398" rx="160" ry="24"/>
+        <path class="r" data-n="albero sotto" d="M356,196 L398,300 L314,300 Z"/>
+        <path class="r" data-n="albero sopra" d="M356,160 L390,240 L322,240 Z"/>
+        <rect class="r" data-n="tronco" x="348" y="300" width="16" height="22"/>
+        <circle class="r" data-n="pallina 1" cx="342" cy="226" r="6"/>
+        <circle class="r" data-n="pallina 2" cx="370" cy="212" r="6"/>
+        <circle class="r" data-n="pallina 3" cx="336" cy="282" r="6"/>
+        <circle class="r" data-n="pallina 4" cx="378" cy="276" r="6"/>
+        <path class="r" data-n="puntale" d="M356,140 l4.7,9.5 10.5,1.5 -7.6,7.4 1.8,10.4 -9.4,-4.9 -9.4,4.9 1.8,-10.4 -7.6,-7.4 10.5,-1.5z"/>
+        <!-- bambino che si stupisce -->
+        <rect class="r" data-n="gamba" x="90" y="330" width="18" height="58"/>
+        <rect class="r" data-n="gamba" x="114" y="330" width="18" height="58"/>
+        <ellipse class="r" data-n="scarpa" cx="97" cy="392" rx="15" ry="8"/>
+        <ellipse class="r" data-n="scarpa" cx="125" cy="392" rx="15" ry="8"/>
+        <path class="r" data-n="braccio" d="M84,256 L68,264 L44,208 L58,201 Z"/>
+        <path class="r" data-n="braccio" d="M136,256 L152,264 L176,208 L162,201 Z"/>
+        <path class="r" data-n="maglia" d="M80,250 L140,250 L150,336 L70,336 Z"/>
+        <circle class="r" data-n="mano" cx="50" cy="199" r="10"/>
+        <circle class="r" data-n="mano" cx="170" cy="199" r="10"/>
+        <circle class="r" data-n="viso" cx="110" cy="214" r="34"/>
+        <path class="r" data-n="capelli" d="M76,210 Q76,170 110,172 Q144,170 144,210 Q132,192 110,195 Q88,192 76,210Z"/>
+        <!-- bambina con il disegno -->
+        <rect class="r" data-n="gamba" x="244" y="330" width="18" height="58"/>
+        <rect class="r" data-n="gamba" x="268" y="330" width="18" height="58"/>
+        <ellipse class="r" data-n="scarpa" cx="251" cy="392" rx="15" ry="8"/>
+        <ellipse class="r" data-n="scarpa" cx="279" cy="392" rx="15" ry="8"/>
+        <path class="r" data-n="vestito" d="M234,250 L294,250 L308,336 L220,336 Z"/>
+        <path class="r" data-n="capelli" d="M226,216 Q222,168 264,170 Q306,168 302,216 L304,250 Q292,246 292,218 Q280,196 264,196 Q248,196 236,218 Q236,246 224,250 Z"/>
+        <circle class="r" data-n="viso" cx="264" cy="214" r="32"/>
+        <path class="r" data-n="braccio" d="M240,254 L226,252 L214,292 L196,302 L204,310 L226,298 Z"/>
+        <path class="r" data-n="braccio" d="M288,254 L302,252 L310,296 L264,308 L260,298 L296,288 Z"/>
+        <rect class="r" data-n="foglio" x="196" y="262" width="62" height="70" rx="2" transform="rotate(-6 227 297)"/>
+        <path class="r" data-n="stella disegnata" d="M227,278 l5.3,10.7 11.8,1.7 -8.5,8.3 2,11.8 -10.6,-5.6 -10.6,5.6 2,-11.8 -8.5,-8.3 11.8,-1.7z"/>
+        <circle class="r" data-n="mano" cx="200" cy="300" r="9"/>
+        <circle class="r" data-n="mano" cx="258" cy="300" r="9"/>
+      </g>
+      <g stroke="#22182c" stroke-width="3" stroke-linecap="round" fill="none" pointer-events="none">
+        <line x1="305" y1="50" x2="305" y2="130"/><line x1="260" y1="90" x2="350" y2="90"/>
+        <circle cx="99" cy="212" r="3.5" fill="#22182c" stroke="none"/><circle cx="121" cy="212" r="3.5" fill="#22182c" stroke="none"/>
+        <ellipse cx="110" cy="232" rx="6" ry="8" fill="#22182c" stroke="none"/>
+        <path d="M94,201 q5,-5 10,0 M116,201 q5,-5 10,0"/>
+        <circle cx="254" cy="212" r="3.5" fill="#22182c" stroke="none"/><circle cx="274" cy="212" r="3.5" fill="#22182c" stroke="none"/>
+        <path d="M254,226 Q264,236 274,226"/>
+        <path d="M178,246 l-10,-10 M190,238 l-4,-14 M168,260 l-14,-4" stroke-width="3.5"/>
+        <path d="M248,272 l8,-8 M256,282 l10,-3" stroke-width="3"/>
+      </g>
+      <g pointer-events="none">
+        <path d="M84,110 L118,110 L96,166 Z" fill="#fff" stroke="#22182c" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="124" cy="68" rx="108" ry="48" fill="#fff" stroke="#22182c" stroke-width="3"/>
+        <path d="M88,108 L114,108" stroke="#fff" stroke-width="5"/>
+        <text id="say" x="124" y="77" text-anchor="middle" font-family="Comic Neue,Trebuchet MS,sans-serif" font-weight="700" font-size="26" fill="#22182c"></text>
+        <text id="sayhint" x="124" y="74" text-anchor="middle" font-family="Comic Neue,Trebuchet MS,sans-serif" font-size="16" fill="#9b8fa8">scrivi qui sotto…</text>
+      </g>
+    </svg>
+    <div class="wow" id="wow" aria-hidden="true"><svg viewBox="0 0 300 200"><path d="M150,8 L176,52 L228,30 L214,80 L290,92 L224,122 L262,176 L196,156 L168,196 L146,152 L90,190 L100,138 L18,140 L74,104 L24,58 L98,66 L110,14 L134,52Z" fill="#ffd166" stroke="#22182c" stroke-width="6" stroke-linejoin="round"/><text x="150" y="122" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#e63946" stroke="#22182c" stroke-width="2">WOW!</text></svg></div>
+  </div>
+</section>
+
+<style>
+.side{display:grid;gap:18px}
+.box{background:var(--card);border:3px solid #22182c;border-radius:6px;padding:16px;box-shadow:4px 4px 0 #22182c}
+.box h2{font-size:26px;color:var(--vio)}
+:root[data-theme=dark] .box h2{color:#ffd166}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .box h2{color:#ffd166}}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:10px;margin-top:10px}
+.sw{width:100%;aspect-ratio:1;min-height:48px;border-radius:50%;border:3px solid #22182c;cursor:pointer;position:relative;transition:transform .15s}
+.sw[aria-pressed=true]{transform:scale(1.15);box-shadow:0 0 0 4px var(--card),0 0 0 7px #ffd166}
+.sw.gomma{background:#fff;background-image:linear-gradient(135deg,transparent 45%,#e63946 45%,#e63946 55%,transparent 55%)}
+.sw:focus-visible{outline:3px solid #4cc9f0;outline-offset:3px}
+.cur{margin:10px 0 0;font-size:16px;color:var(--soft)}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;font:700 18px "Comic Neue",sans-serif;padding:10px 12px;border:3px solid #22182c;border-radius:6px;min-height:48px;background:#fff;color:#22182c}
+input[type=text]:focus-visible{outline:3px solid #4cc9f0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{font:700 17px "Comic Neue",sans-serif;min-height:46px;padding:8px 18px;border:3px solid #22182c;border-radius:999px;background:#ffd166;color:#22182c;cursor:pointer;box-shadow:3px 3px 0 #22182c}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #22182c}
+.btn:focus-visible{outline:3px solid #4cc9f0;outline-offset:2px}
+.prog{height:16px;border:3px solid #22182c;border-radius:999px;background:var(--card);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ffd166 0 10px,#f4a261 10px 20px);transition:width .3s}
+.story p{margin:8px 0 0}
+.gesto{margin:14px 0 0;font-weight:700;font-size:19px;line-height:1.5}
+.gesto .lab{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.03em;color:#e63946;margin-right:6px}
+.gesto .hl{background:linear-gradient(#ffd166,#ffd166) no-repeat 0 88%/0% 55%;color:inherit;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:hl 1.4s .5s ease-out forwards}
+@keyframes hl{to{background-size:100% 55%}}
+.gesto .spark{display:inline-block;animation:spark 1.6s 1.8s ease-in-out 3}
+@keyframes spark{50%{transform:scale(1.35) rotate(15deg)}}
+:root[data-theme=dark] .gesto .hl{color:#22182c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gesto .hl{color:#22182c}}
+
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+</style>
+<aside class="side">
+  <div class="box">
+    <h2>Scegli il colore</h2>
+    <div class="pal" id="pal" role="group" aria-label="Tavolozza dei colori"></div>
+    <p class="cur" id="cur"></p>
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <p class="cur" id="count"></p>
+  </div>
+  <div class="box">
+    <label for="txt">Cosa dice il bambino nella nuvoletta?</label>
+    <input type="text" id="txt" maxlength="16" placeholder="Per esempio: Che brava!" autocomplete="off">
+    <div class="btns" style="margin-top:12px">
+      <button class="btn alt" id="undo" type="button">Annulla</button>
+      <button class="btn alt" id="reset" type="button">Ricomincia</button>
+    </div>
+  </div>
+  <div class="box story">
+    <h2>La storia di oggi</h2>
+    <p>Ognuno di noi ha un dono speciale: c'è chi disegna, chi canta, chi fa ridere, chi aiuta. Gesù si è fatto piccolo per stare vicino a tutti.</p>
+    <p class="gesto"><span class="lab">Il tuo gesto <span class="spark" aria-hidden="true">★</span></span> <span class="hl">Faccio un complimento sincero a un amico o a un familiare per qualcosa che sa fare bene.</span></p>
+  </div>
+</aside>
+</main>
+
+<style>
+.quiz{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+.quiz>h2{font-size:clamp(34px,5vw,46px);color:var(--vio);margin-bottom:4px}
+:root[data-theme=dark] .quiz>h2{color:#ffd166}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .quiz>h2{color:#ffd166}}
+.quiz>p{margin:0 0 16px;color:var(--soft)}
+.gosp{margin-bottom:18px}
+.gosp .ref{font-weight:700;color:var(--soft)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.q h3{font-size:19px;margin:0;font-family:"Comic Neue",sans-serif;font-weight:700;line-height:1.3}
+.q .src{display:inline-block;font-size:14px;font-weight:700;background:#ffd166;color:#22182c;border:2px solid #22182c;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{font:700 17px "Comic Neue",sans-serif;text-align:left;min-height:48px;padding:10px 14px;border:3px solid #22182c;border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt:focus-visible{outline:3px solid #4cc9f0;outline-offset:2px}
+.opt.ok{background:#52b788;color:#fff}
+.opt.no{background:#e63946;color:#fff;animation:shake .4s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:10px 0 0;font-weight:700;min-height:1.5em}
+.fb .pts{font-family:Bangers,Impact,sans-serif;font-size:24px;color:#e63946;letter-spacing:.03em}
+.why{margin:6px 0 0;font-size:16px}
+.sum{margin-top:18px;text-align:center;font-family:Bangers,Impact,sans-serif;font-size:30px;color:var(--vio)}
+:root[data-theme=dark] .sum{color:#ffd166}
+</style>
+<section class="quiz" aria-labelledby="qt">
+  <h2 id="qt">Il quiz del giorno</h2>
+  <p>10 punti al primo colpo, 5 al secondo. I punti si sommano giorno dopo giorno!</p>
+  <div class="box gosp">
+    <h2>Il Vangelo di oggi</h2>
+    <p class="ref">Luca 7,19-23</p>
+    <p>Giovanni il Battista manda due amici da Gesù a chiedergli se è proprio lui quello che tutti aspettano. Gesù non risponde con un sì o un no: dice di guardare quello che succede, perché i ciechi tornano a vedere, chi non camminava cammina, e ai poveri arriva la bella notizia.</p>
+  </div>
+  <div class="qs" id="qs"></div>
+  <p class="sum" id="sum"></p>
+</section>
+
+<script>
+{
+const COLS=[['rosso','#e63946'],['arancione','#f4a261'],['giallo','#ffd166'],['verde','#52b788'],['verde scuro','#2d6a4f'],['azzurro','#4cc9f0'],['blu','#3a56d4'],['viola','#7b2cbf'],['rosa','#ff8fab'],['marrone','#8d5a3b'],['pelle chiara','#f6d1b1'],['pelle scura','#a8705a'],['grigio','#9aa0a6'],['nero','#2b2b2b'],['gomma','#ffffff']];
+const KEY='novena-bambini-16';
+const regs=[...document.querySelectorAll('#regions .r')];
+const pal=document.getElementById('pal'),cur=document.getElementById('cur'),bar=document.getElementById('bar'),count=document.getElementById('count');
+const txt=document.getElementById('txt'),say=document.getElementById('say'),hint=document.getElementById('sayhint'),wow=document.getElementById('wow');
+let pick=0,fills={},hist=[],done=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');fills=s.f||{};txt.value=s.t||'';done=!!s.d}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({f:fills,t:txt.value,d:done}))}catch(e){}};
+pal.innerHTML=COLS.map(([n,c],i)=>`<button type="button" class="sw${n==='gomma'?' gomma':''}" style="${n==='gomma'?'':'background:'+c}" data-i="${i}" aria-label="${n}" aria-pressed="${i===0}"></button>`).join('');
+function choose(i){pick=i;pal.querySelectorAll('.sw').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));cur.textContent=COLS[i][0]==='gomma'?'Hai scelto la gomma: tocca per cancellare':'Hai scelto il '+COLS[i][0]}
+pal.addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)choose(+b.dataset.i)});
+function paint(){
+  let n=0;regs.forEach((r,i)=>{const c=fills[i];r.setAttribute('fill',c||'#fff');if(c&&c!=='#ffffff')n++});
+  bar.style.width=(n/regs.length*100)+'%';
+  count.textContent=n===regs.length?'Vignetta completata!':`Hai colorato ${n} parti su ${regs.length}`;
+  if(n===regs.length&&!done){done=true;wow.classList.remove('on');void wow.offsetWidth;wow.classList.add('on');save()}
+  if(n<regs.length)done=false;
+}
+function words(){const v=txt.value.trim();say.textContent=v;say.setAttribute('font-size',v.length>11?20:26);hint.style.display=v?'none':''}
+regs.forEach((r,i)=>{r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label','Colora '+r.dataset.n);
+  const go=()=>{const c=COLS[pick][1],old=fills[i]||null;if(old===c)return;hist.push([i,old]);if(hist.length>200)hist.shift();if(c==='#ffffff')delete fills[i];else fills[i]=c;paint();save()};
+  r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+document.getElementById('undo').addEventListener('click',()=>{const h=hist.pop();if(!h)return;if(h[1])fills[h[0]]=h[1];else delete fills[h[0]];paint();save()});
+let armed=false,at;const rb=document.getElementById('reset');
+rb.addEventListener('click',()=>{if(!armed){armed=true;rb.textContent='Sicuro? Tocca ancora';clearTimeout(at);at=setTimeout(()=>{armed=false;rb.textContent='Ricomincia'},3000);return}
+  armed=false;rb.textContent='Ricomincia';hist=[];fills={};txt.value='';done=false;words();paint();save()});
+txt.addEventListener('input',()=>{words();save()});
+choose(0);words();paint();
+
+/* quiz: i punti di tutti i giorni restano salvati sul telefono */
+const DAY='16',PK='novena-punti';
+const Q=[
+ {src:'La Parola',q:'San Paolo scrive che Gesù, pur essendo Dio, ha scelto di farsi…',o:['Un re potente e famoso','Servo, piccolo e simile a noi','Un angelo nel cielo'],a:1,w:'Nella lettera ai Filippesi leggiamo che Gesù «spogliò se stesso, assumendo la condizione di servo». Dio si è fatto piccolo per stare con noi.'},
+ {src:'Il testo del giorno',q:'Quando Gesù si è fatto uomo, dove ha messo la sua «tenda»?',o:['In mezzo a noi','Lontano, in cielo','In un castello d\u2019oro'],a:0,w:'Gesù è venuto ad abitare in mezzo a noi, vicino a chi è piccolo, povero o in difficoltà.'},
+ {src:'Il Vangelo',q:'Chi manda due discepoli a chiedere a Gesù: «Sei tu colui che deve venire?»',o:['Pietro','Erode','Giovanni il Battista'],a:2,w:'È Giovanni il Battista. Gesù gli risponde raccontando il bene che sta facendo: i ciechi vedono e ai poveri arriva la buona notizia.'},
+ {src:'Con gli amici',q:'Il tuo amico ha fatto un disegno bellissimo. Cosa fai?',o:['Gli dico: «Che bravo!»','Dico che il mio è più bello','Faccio finta di non vederlo'],a:0,w:'Gioire per i doni degli altri ci rende felici due volte. È lo sguardo umile di Gesù, che si è fatto piccolo come noi.'},
+ {src:'A scuola',q:'Un compagno sbaglia a leggere davanti a tutti e qualcuno ride. Cosa fai?',o:['Rido anch\u2019io','Gli sorrido e lo incoraggio','Guardo da un\u2019altra parte'],a:1,w:'Gesù è venuto vicino a chi è piccolo e in difficoltà. Anche noi possiamo stare vicino a chi si sente in imbarazzo.'},
+ {src:'In famiglia',q:'La mamma è stanca e c\u2019è da apparecchiare la tavola. Cosa fai?',o:['Aspetto che lo faccia qualcun altro','Dico che tocca a mio fratello','Apparecchio io, anche se nessuno me lo chiede'],a:2,w:'San Paolo dice che Gesù si è fatto servo. Aiutare senza aspettare che ce lo chiedano è un modo di essere umili come lui.'}
+];
+let P={};try{P=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+const mine=P[DAY]||(P[DAY]={pts:{},tries:{}});
+const tot=document.getElementById('tot'),badge=document.querySelector('.badge'),qs=document.getElementById('qs'),sum=document.getElementById('sum');
+const total=()=>Object.values(P).reduce((t,d)=>t+Object.values(d.pts||{}).reduce((a,b)=>a+b,0),0);
+const store=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+function head(bump){tot.textContent=total();if(bump){badge.classList.remove('pop');void badge.offsetWidth;badge.classList.add('pop')}
+  const n=Object.keys(mine.pts).length,today=Object.values(mine.pts).reduce((a,b)=>a+b,0);
+  sum.textContent=n===Q.length?`Oggi hai fatto ${today} punti su ${Q.length*10}. Wow!`:''}
+qs.innerHTML=Q.map((x,i)=>`<div class="box q" data-i="${i}"><span class="src">${x.src}</span><h3>${x.q}</h3><div class="opts">${x.o.map((t,k)=>`<button type="button" class="opt" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><p class="why" hidden>${x.w}</p></div>`).join('');
+qs.querySelectorAll('.q').forEach(card=>{
+  const i=+card.dataset.i,x=Q[i],fb=card.querySelector('.fb'),why=card.querySelector('.why'),bs=[...card.querySelectorAll('.opt')];
+  const finish=pts=>{bs.forEach(b=>b.disabled=true);bs[x.a].classList.add('ok');why.hidden=false;fb.innerHTML=`Bravo! <span class="pts">+${pts}</span>`};
+  if(mine.pts[i]!=null)finish(mine.pts[i]);
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.k;
+    if(k===x.a){const pts=(mine.tries[i]||0)===0?10:5;mine.pts[i]=pts;store();finish(pts);head(true)}
+    else{mine.tries[i]=(mine.tries[i]||0)+1;store();b.classList.add('no');b.disabled=true;fb.textContent='Ci hai pensato bene? Prova un\u2019altra risposta.'}
+  }));
+});
+head(false);
+
+/* dentro la pagina della novena: comunica l'altezza alla pagina che la contiene */
+if(window.parent!==window){const post=()=>{try{window.parent.postMessage({kidsH:document.documentElement.scrollHeight},'*')}catch(e){}};const kro=new ResizeObserver(post);kro.observe(document.body);window.addEventListener('load',post);post()}
+}
+</script>
+</body>
+</html>
