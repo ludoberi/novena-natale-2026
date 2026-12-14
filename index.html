@@ -195,11 +195,21 @@ details p{margin:0 0 14px;font-size:16px}
 .cal .d{font-family:Lora,serif;font-weight:600;font-size:20px;white-space:nowrap}
 .cal .w{color:var(--soft);font-size:15px}
 .cal b{font-size:18px}
-.toast{position:fixed;left:50%;bottom:22px;z-index:9;transform:translate(-50%,30px);opacity:0;background:#241035;color:#fffaf0;padding:12px 18px;border-radius:999px;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:74px;z-index:9;transform:translate(-50%,30px);opacity:0;background:#241035;color:#fffaf0;padding:12px 18px;border-radius:999px;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.fab{position:fixed;bottom:16px;z-index:8;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,209,102,.55);background:rgba(36,16,53,.88);color:#ffd166;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .3s,transform .3s}
+.fab svg{width:20px;height:20px}
+.fab:focus-visible{outline:2px solid #ffd166;outline-offset:3px}
+#musbtn{left:16px}
+#musbtn.on{border-color:#ffd166}
+#topbtn{right:16px}
+#topbtn.hide{opacity:0;transform:translateY(16px);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <article class="card" id="card" aria-live="polite"></article>
 </main>
+<audio id="mus" preload="none"></audio>
+<button type="button" class="fab" id="musbtn" aria-label="Accendi la musica" aria-pressed="false" title="Musica"></button>
+<button type="button" class="fab hide" id="topbtn" aria-label="Torna su" title="Torna su"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 
 <style>
@@ -447,6 +457,37 @@ start();
 setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start();if(d>=16&&d<=24)say('È stata scoperta la parola di oggi')}}},30000);
 
 }
+
+/* musica di sottofondo: parte al primo tocco (i browser non la fanno partire da sola), i brani vanno in ciclo */
+(function(){
+  const BRANI=['musica/dal-tronco-di-jesse.mp3','musica/astro-del-ciel.mp3'],VOL=0.4;
+  const a=document.getElementById('mus'),b=document.getElementById('musbtn');
+  const SP='<path d="M11 5 6 9H2v6h4l5 4V5z"/>';
+  const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SP+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  const OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SP+'<path d="m23 9-6 6M17 9l6 6"/></svg>';
+  let i=0,want=true,armed=true,resume=false;
+  try{if(localStorage.getItem('novena-musica')==='off')want=false}catch(e){}
+  const store=v=>{try{localStorage.setItem('novena-musica',v)}catch(e){}};
+  function ui(){const on=!a.paused;b.innerHTML=on?ON:OFF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Spegni la musica':'Accendi la musica')}
+  function play(){if(!a.getAttribute('src'))a.src=BRANI[i];a.volume=VOL;return a.play()}
+  a.addEventListener('ended',()=>{i=(i+1)%BRANI.length;a.src=BRANI[i];a.volume=VOL;a.play().catch(()=>{})});
+  a.addEventListener('play',ui);a.addEventListener('pause',ui);
+  function disarm(){armed=false;['click','touchend','keydown'].forEach(t=>document.removeEventListener(t,first,true))}
+  function first(e){
+    if(!armed)return;
+    if(e.target.closest&&e.target.closest('#musbtn')){disarm();return}
+    if(!want){disarm();return}
+    play().then(disarm).catch(()=>{});
+  }
+  ['click','touchend','keydown'].forEach(t=>document.addEventListener(t,first,true));
+  b.addEventListener('click',()=>{disarm();if(a.paused){want=true;store('on');play().catch(()=>{})}else{want=false;store('off');a.pause()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paused){resume=true;a.pause()}}else if(resume){resume=false;a.play().catch(()=>{})}});
+  ui();
+  const t=document.getElementById('topbtn');
+  const chk=()=>t.classList.toggle('hide',window.scrollY<500);
+  window.addEventListener('scroll',chk,{passive:true});chk();
+  t.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+})();
 </script>
 </body>
 </html>

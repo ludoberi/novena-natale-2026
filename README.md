@@ -67,10 +67,13 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 | `index.html` | La pagina principale: grotta, presentazione, orari e i nove giorni con tutti i testi. |
 | `bambini-16.html` … `bambini-24.html` | La sezione «Per i ragazzi» di ogni giorno: vignetta, gesto, Vangelo, quiz. Si apre dentro la pagina principale. |
 | `grotta-stilizzata.html` | La grotta da sola, con un cursore che simula le sere dal 16 al 24 e un pulsante che mostra tutta la novena in pochi secondi. Serve per presentarla, per esempio proiettata in chiesa. |
+| `anteprima.jpg` | L’immagine che compare quando si condivide il link (vedi «L’anteprima del link»). |
+| `musica/dal-tronco-di-jesse.mp3` | Base di «Dal tronco di Jesse», versione breve (1:33). |
+| `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel» (3:59). |
 | `README.md` | Questo documento. |
 | `.gitignore` | Esclude dal repository i file di sistema (per esempio `.DS_Store`). |
 
-Non ci sono immagini separate: la grotta e le vignette sono disegnate direttamente nel codice, e il logo è incluso dentro `index.html`. I caratteri (Lora, Source Sans 3, Bangers, Comic Neue) vengono caricati da Google Fonts.
+La grotta e le vignette sono disegnate direttamente nel codice e il logo è incluso dentro `index.html`; l’unica immagine separata è `anteprima.jpg`. I caratteri (Lora, Source Sans 3, Bangers, Comic Neue) vengono caricati da Google Fonts.
 
 ## Come funziona
 
@@ -105,6 +108,17 @@ I colori delle vignette e i punti del quiz restano salvati **nel browser del tel
 - cancellando i dati del browser o usando la navigazione in incognito si perdono.
 
 Non c’è una classifica tra ragazzi e non si raccolgono nomi o dati personali.
+
+### La musica di sottofondo
+I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. I due brani della cartella `musica` vanno uno dopo l’altro, in ciclo, al 40% del volume.
+
+In basso ci sono due pulsanti tondi:
+- **a sinistra** il pulsante della musica (altoparlante): la accende e la spegne. Se qualcuno la spegne, la pagina se lo ricorda e alla visita successiva non la fa ripartire;
+- **a destra** il pulsante per tornare in cima alla pagina, che compare quando si scorre verso il basso.
+
+Quando si cambia app o si blocca il telefono la musica si ferma, e riprende quando si torna sulla pagina.
+
+Per cambiare i brani basta mettere i nuovi MP3 nella cartella `musica` e scrivere i loro nomi nella lista `const BRANI=[ … ]` in fondo a `index.html`. Nella stessa riga `VOL=0.4` è il volume (da 0 a 1).
 
 ### Il link del pulsante WhatsApp
 Il pulsante usa l’indirizzo della pagina stessa quando è pubblicata su GitHub Pages o su un altro sito, altrimenti quello di claude.ai.
@@ -263,7 +277,28 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Non inseriti. Uno spazio commenti dentro la pagina su claude.ai non funziona per chi non ha un account Claude. Alternative proposte e non ancora scelte: un modulo esterno (per esempio Microsoft Forms) con un pulsante «Lascia un pensiero»; un pulsante verso il WhatsApp della parrocchia; alcuni pensieri scelti pubblicati il giorno dopo.
 
 ### Musica di sottofondo
-- Non inserita. La partenza davvero automatica è bloccata da telefoni e browser: al massimo la musica può partire al primo tocco, con un pulsante per fermarla. Non si può usare l’audio di un video di YouTube, perché la registrazione è protetta. Strade possibili: una registrazione strumentale fatta dalla comunità, un brano con licenza libera, oppure un canto tradizionale antico registrato da voi.
+Quando parte:
+- ✅ **Al primo tocco sulla pagina**, con un pulsante tondo in basso a sinistra per spegnerla e riaccenderla.
+- Solo con un pulsante «Ascolta la musica», senza partenza al tocco.
+- Con un riquadro all’apertura: «Entra con la musica» oppure «Entra senza musica».
+- Partenza davvero automatica all’apertura del link: non possibile, perché telefoni e browser la bloccano.
+
+Quali brani:
+- ✅ **«Dal tronco di Jesse» e «Astro del ciel», uno dopo l’altro, in ciclo**.
+- «Dal tronco di Jesse» dal 16 al 23 e «Astro del ciel» la sera del 24.
+- Un solo brano in ciclo.
+
+Volume:
+- ✅ **40%**, come sottofondo mentre si legge e si prega (scelta provvisoria, da confermare).
+- Volume pieno, come nel file originale.
+
+Da dove vengono le basi:
+- ✅ **Per ora le due basi ricevute**, che sono pubblicate da altri (quella di «Astro del ciel» viene da un canale di karaoke). Mettendole su una pagina pubblica vengono ridistribuite: vanno sostituite appena possibile.
+- Una registrazione fatta dalla comunità (per esempio il coro). È la soluzione prevista per i prossimi giorni.
+- Un brano con licenza libera.
+
+Pulsante per tornare su:
+- ✅ **Aggiunto**, tondo e piccolo, in basso a destra, come quello della musica.
 
 ### Coinvolgere chi è a casa (idee proposte)
 - Il link portato di persona dai giovani, con due righe proprie.
@@ -303,11 +338,12 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - **Audio delle storie**: da registrare e inserire.
 - **Frase dei ragazzi del 23**: la frase del sussidio è un’istruzione («lasciamo libero il posto al centro dell’arco»).
 - **Anteprima**: decidere se togliere la tendina `#anteprima` dalla versione pubblica.
+- **Musica**: sostituire le due basi con una registrazione della comunità; confermare il volume.
 
 ## Diritti
 
 Il codice della pagina e i disegni (grotta e vignette) sono stati realizzati per questo progetto.
 
-I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo.
+I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo. Le basi musicali nella cartella `musica` non sono state realizzate per questo progetto e appartengono a chi le ha registrate.
 
 Per questo il repository non ha una licenza libera: prima di riusare i testi altrove, chiedere il permesso a chi ne detiene i diritti.
