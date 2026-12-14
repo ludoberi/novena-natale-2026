@@ -3,7 +3,7 @@
 Pagina web della Novena di Natale 2026 dell’Unità pastorale SS. Salvatore - S. Paolo di Nicosia, con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV. La novena si tiene dal 16 al 24 dicembre 2026 nella chiesa di San Francesco di Paola (sabato 19 nella chiesa di San Paolo). La pagina permette di viverla anche a casa: ogni giorno, all’ora della novena in chiesa, si scopre la parola di quel giorno.
 
 Indirizzi della pagina:
-- su GitHub Pages, dopo l’attivazione: https://ludoberi.github.io/novena-natale-2026/
+- su GitHub Pages (indirizzo da condividere): https://san-francesco-nicosia.github.io/Novena-2026/
 - su claude.ai: https://claude.ai/artifact/F3WetnDCxzugXVg9naHkgf
 
 ## Indice
@@ -116,9 +116,27 @@ Con GitHub Pages la pagina si apre da sola, **senza la barra di claude.ai** (que
 1. Il repository deve essere **pubblico** (GitHub Pages gratuito funziona con i repository pubblici).
 2. Vai in **Settings → Pages**.
 3. In «Build and deployment» scegli **Deploy from a branch**, poi il ramo `main` e la cartella `/ (root)`, e salva.
-4. Dopo uno o due minuti la pagina è online all’indirizzo indicato in quella schermata: `https://ludoberi.github.io/novena-natale-2026/`.
+4. Dopo uno o due minuti la pagina è online all’indirizzo indicato in quella schermata: `https://san-francesco-nicosia.github.io/Novena-2026/`.
+
+Nell’indirizzo maiuscole e minuscole contano: `Novena-2026` va scritto così, con la N maiuscola.
 
 Per provarla sul computer senza pubblicarla: apri un terminale nella cartella e scrivi `python3 -m http.server`, poi apri `http://localhost:8000` nel browser. Aprendo direttamente `index.html` con un doppio clic la sezione dei ragazzi potrebbe non caricarsi.
+
+## L’anteprima del link
+
+Quando si incolla il link su WhatsApp, Telegram o Facebook compare un riquadro con un’immagine, un titolo e una descrizione. Questi dati sono scritti in `index.html`, nelle righe `<meta property="og:…">` subito dopo `<title>` (si chiamano tag «Open Graph»).
+
+| Cosa | Valore |
+|---|---|
+| Immagine | `anteprima.jpg`, 1060×990 pixel, circa 100 KB |
+| Titolo | Fa’ come Dio, diventa uomo! Novena di Natale 2026 |
+| Descrizione | Dal 16 al 24 dicembre. Unità pastorale SS. Salvatore - S. Paolo, Nicosia. Ogni giorno si scopre una nuova parola. |
+| Indirizzo | https://san-francesco-nicosia.github.io/Novena-2026/ |
+
+Cose da sapere:
+- l’anteprima funziona solo con l’indirizzo di GitHub Pages, non con quello di claude.ai;
+- l’indirizzo dell’immagine deve essere completo, per questo nei tag c’è `https://san-francesco-nicosia.github.io/Novena-2026/anteprima.jpg`; se il repository cambia nome o account, vanno cambiati anche `og:url` e `og:image`;
+- WhatsApp conserva le anteprime per un po’: se il link era già stato condiviso prima dei tag, può mostrare ancora la versione vecchia. Per controllare l’anteprima si può usare il Sharing Debugger di Facebook (https://developers.facebook.com/tools/debug/), che legge gli stessi tag.
 
 ## Come modificare i contenuti
 
@@ -150,6 +168,16 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - ✅ **GitHub Pages**, per togliere la barra e l’avviso che claude.ai aggiunge alle pagine pubbliche e avere un indirizzo più corto.
 - Pagina con link condivisibile su claude.ai. È stata la prima pubblicazione: comoda da aggiornare, ma con la barra di claude.ai in alto.
 - WordPress su un sito della parrocchia. Scartata: non viene usato WordPress.
+
+### L’indirizzo della pagina
+- ✅ **Uno spazio GitHub dedicato, `san-francesco-nicosia`, con il repository `Novena-2026`**: indirizzo `https://san-francesco-nicosia.github.io/Novena-2026/`. Il nome richiama la chiesa e non dipende dall’account personale di nessuno.
+- Il repository sull’account personale (`ludoberi.github.io/novena-natale-2026`), eventualmente rinominato in `novena` per accorciarlo. Più rapido da preparare, ma legato a un account personale.
+- Un dominio proprio (per esempio un indirizzo della parrocchia). Indirizzo più corto, ma costa e va rinnovato ogni anno.
+- Un accorciatore come Bitly. Scartato perché la versione gratuita può mostrare pubblicità prima di aprire la pagina.
+
+### L’immagine dell’anteprima del link
+- ✅ **L’intestazione della pagina** (logo, «Fa’ come Dio, diventa uomo!», sottotitolo e date), fornita come `anteprima.jpg`. È quasi quadrata: WhatsApp la mostra bene, Facebook la ritaglia un po’ ai lati.
+- Un’immagine 1200×630 preparata apposta, con la grotta, il logo e il titolo. È il formato consigliato da Facebook e non viene ritagliata, ma andava creata da zero.
 
 ### Quando si aprono i giorni
 - ✅ **All’ora della novena in chiesa di ciascun giorno** (vedi la tabella sopra), secondo il volantino.
