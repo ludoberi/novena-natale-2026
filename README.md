@@ -89,7 +89,7 @@ Ogni giorno si apre **all’ora della novena in chiesa di quel giorno**:
 | Mercoledì 23 | 19:30 | San Francesco di Paola |
 | Giovedì 24 | 23:30 | San Francesco di Paola |
 
-Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con ora e chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio, per esempio «Questa pietra si posa Sabato 19 dicembre alle 18:00». Se la pagina è aperta all’ora della novena, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
+Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con ora e chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio, per esempio «Questa parola si apre Sabato 19 dicembre alle 18:00». Se la pagina è aperta all’ora della novena, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
 
 Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `const LUOGO={ … }`.
 

@@ -360,7 +360,7 @@ function draw(){
   });
 }
 function locked(n,g){
-  say(`Questa pietra si posa ${WD[n]} ${n} dicembre alle ${ORA[n]}`);
+  say(`Questa parola si apre ${WD[n]} ${n} dicembre alle ${ORA[n]}`);
   if(g){const p=g.querySelector('.sp');p.classList.remove('shake');void p.getBoundingClientRect();p.classList.add('shake')}
 }
 function anim(){card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
