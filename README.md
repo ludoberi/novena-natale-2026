@@ -70,6 +70,7 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 | `anteprima.jpg` | L’immagine che compare quando si condivide il link (vedi «L’anteprima del link»). |
 | `musica/dal-tronco-di-jesse.mp3` | Base di «Dal tronco di Jesse», versione breve (1:33). |
 | `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel» (3:59). |
+| `audio/` | Cartella per gli audio dei nove giorni (`giorno-16.mp3` … `giorno-24.mp3`), da aggiungere man mano. Le istruzioni sono in `audio/LEGGIMI.md`. |
 | `README.md` | Questo documento. |
 | `.gitignore` | Esclude dal repository i file di sistema (per esempio `.DS_Store`). |
 
