@@ -275,7 +275,6 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - **Audio delle storie**: da registrare e inserire.
 - **Frase dei ragazzi del 23**: la frase del sussidio è un’istruzione («lasciamo libero il posto al centro dell’arco»).
 - **Anteprima**: decidere se togliere la tendina `#anteprima` dalla versione pubblica.
-- **Presentazione**: nell’ultimo paragrafo «un bel esercizio» andrebbe scritto «un bell’esercizio», e «che possiamo dedicarci» andrebbe scritto «a cui possiamo dedicarci».
 
 ## Diritti
 
