@@ -1,8 +1,10 @@
 # Novena di Natale 2026: «Fa’ come Dio, diventa uomo!»
 
-Pagina web della Novena di Natale 2026 dell’Unità pastorale SS. Salvatore - S. Paolo di Nicosia. La novena si tiene dal 16 al 24 dicembre 2026, ogni sera alle 19:30, nella chiesa di San Francesco di Paola. La pagina permette di viverla anche a casa: ogni sera, alla stessa ora, si apre il giorno nuovo.
+Pagina web della Novena di Natale 2026 dell’Unità pastorale SS. Salvatore - S. Paolo di Nicosia, con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV. La novena si tiene dal 16 al 24 dicembre 2026 nella chiesa di San Francesco di Paola (sabato 19 nella chiesa di San Paolo). La pagina permette di viverla anche a casa: ogni giorno, all’ora della novena in chiesa, si scopre la parola di quel giorno.
 
-Pagina pubblicata: https://claude.ai/artifact/F3WetnDCxzugXVg9naHkgf
+Indirizzi della pagina:
+- su GitHub Pages, dopo l’attivazione: https://ludoberi.github.io/novena-natale-2026/
+- su claude.ai: https://claude.ai/artifact/F3WetnDCxzugXVg9naHkgf
 
 ## Indice
 
@@ -24,45 +26,45 @@ La novena segue due sussidi della Conferenza Episcopale Pugliese:
 - **per i giovani**: «In Gesù Cristo magnifica umanità siamo», della Commissione Regionale di Pastorale Sociale e del Lavoro;
 - **per bambini e ragazzi**: «In Gesù Cristo, una meravigliosa umanità», della Commissione regionale per la dottrina della fede, l’annuncio e la catechesi.
 
-Entrambi accompagnano i nove giorni con brani della *Magnifica Humanitas*, la prima enciclica di papa Leone XIV, sulla custodia della persona umana.
+Entrambi accompagnano i nove giorni con brani della "Magnifica Humanitas", la prima enciclica di Papa Leone XIV, sulla custodia della persona umana.
 
-Il segno della novena è una **grotta fatta di pietre**. Ogni sera si posa una pietra, e ogni pietra è un atteggiamento che Gesù ci insegna facendosi uomo: umiltà, fiducia, ascolto e così via. Il 24 dicembre si posa in cima la pietra di Gesù e la grotta è completa.
+Il segno della novena è una **grotta fatta di pietre**. Ogni sera si posa una pietra, e ogni pietra è un atteggiamento che Gesù ci insegna facendosi uomo: umiltà, fragilità, ascolto e così via. Il 24 dicembre si posa in cima la pietra di Gesù e la grotta è completa.
 
-La pagina porta questo segno nelle case. In chiesa si posa la pietra, e nello stesso momento, alle 19:30, sulla pagina si colora la stessa pietra.
+La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello stesso momento, all’ora della novena, sulla pagina si colora la stessa pietra.
 
 ## Cosa trova chi apre la pagina
 
 **In alto**
 - Logo e nome dell’Unità pastorale.
-- Titolo «Fa’ come Dio, diventa uomo!» e riferimento alla *Magnifica Humanitas*.
-- Date, ora e luogo della novena.
-- **La grotta**: nove pietre grigie con la data e la parola del giorno. Quando la parola dei due sussidi è diversa, sotto c’è anche quella dei ragazzi in corsivo (per esempio *Fragilità* e *Fiducia*). In cima c’è la pietra di Gesù, sopra la stella, dentro Maria, Giuseppe e Gesù nella mangiatoia.
-- **Presentazione** della novena.
+- Titolo «Fa’ come Dio, diventa uomo!», sotto «Novena di Natale 2026 con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV» e «Dal 16 al 24 dicembre».
+- **La grotta**: nove pietre grigie con la data e la parola del sussidio dei giovani. Quando la parola del sussidio dei ragazzi è diversa, compare sotto in un’etichetta gialla (per esempio Fragilità e *Fiducia*). In cima c’è la pietra di Gesù, dorata, sopra la stella, dentro Maria, Giuseppe e Gesù nella mangiatoia.
+- **La Novena**: la presentazione.
+- **Ci incontriamo**: giorni, orari e chiese.
 
 **Ogni giorno**, toccando la sua pietra:
 1. la data («I giorno - Mercoledì 16 dicembre»);
 2. una piccola pietra con la parola chiave;
-3. il titolo grande e il sottotitolo del sussidio dei giovani;
+3. il titolo grande e il sottotitolo;
 4. lo spazio per **l’audio** di una storia della comunità (per ora vuoto);
 5. **la Parola** del giorno, per intero;
-6. il brano della **Magnifica Humanitas**, sempre visibile;
+6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
 9. il riquadro **Per i ragazzi** (vedi sotto);
 10. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
 
 **Per i ragazzi** (pensato fino ai 10 anni circa), dentro ogni giorno:
-- il titolo e la frase della pietra dal sussidio dei ragazzi, con la parola chiave evidenziata;
+- il titolo e la frase della pietra dal sussidio dei ragazzi, con la parola chiave in un’etichetta gialla;
 - una **vignetta da colorare** toccando il disegno, con una nuvoletta in cui scrivere;
-- la storia di oggi e **il gesto** del sussidio dei ragazzi, evidenziato;
-- un riassunto semplice del **Vangelo del giorno**;
+- la storia di oggi e **il gesto** del sussidio dei ragazzi, in grassetto ed evidenziato;
+- un riassunto semplice del **Vangelo**;
 - un **quiz a punti** di 6 domande: 3 sui testi del giorno e 3 su come comportarsi. I punti si sommano giorno dopo giorno.
 
 ## I file del progetto
 
 | File | Cosa contiene |
 |---|---|
-| `index.html` | La pagina principale: grotta, presentazione, i nove giorni con tutti i testi. |
+| `index.html` | La pagina principale: grotta, presentazione, orari e i nove giorni con tutti i testi. |
 | `bambini-16.html` … `bambini-24.html` | La sezione «Per i ragazzi» di ogni giorno: vignetta, gesto, Vangelo, quiz. Si apre dentro la pagina principale. |
 | `grotta-stilizzata.html` | La grotta da sola, con un cursore che simula le sere dal 16 al 24 e un pulsante che mostra tutta la novena in pochi secondi. Serve per presentarla, per esempio proiettata in chiesa. |
 | `README.md` | Questo documento. |
@@ -72,8 +74,24 @@ Non ci sono immagini separate: la grotta e le vignette sono disegnate direttamen
 
 ## Come funziona
 
-### L’apertura dei giorni alle 19:30
-Ogni giorno si apre **alle 19:30 della sua data**, insieme alla novena in chiesa. Prima del 16 dicembre la pagina mostra un conto alla rovescia e il calendario dei nove temi. Se qualcuno tocca una pietra ancora chiusa, compare un messaggio con il giorno e l’ora in cui si aprirà. Se la pagina è aperta alle 19:30, la pietra nuova si apre da sola.
+### L’apertura dei giorni
+Ogni giorno si apre **all’ora della novena in chiesa di quel giorno**:
+
+| Giorno | Ora | Chiesa |
+|---|---|---|
+| Mercoledì 16 | 19:30 | San Francesco di Paola |
+| Giovedì 17 | 19:30 | San Francesco di Paola |
+| Venerdì 18 | 19:30 | San Francesco di Paola |
+| Sabato 19 | 18:00 | San Paolo |
+| Domenica 20 | 18:00 | San Francesco di Paola |
+| Lunedì 21 | 19:30 | San Francesco di Paola |
+| Martedì 22 | 19:30 | San Francesco di Paola |
+| Mercoledì 23 | 19:30 | San Francesco di Paola |
+| Giovedì 24 | 23:30 | San Francesco di Paola |
+
+Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con ora e chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio, per esempio «Questa pietra si posa Sabato 19 dicembre alle 18:00». Se la pagina è aperta all’ora della novena, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
+
+Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `const LUOGO={ … }`.
 
 L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può aprire prima i giorni: per una novena è un limite accettabile.
 
@@ -93,13 +111,12 @@ Il pulsante usa l’indirizzo della pagina stessa quando è pubblicata su GitHub
 
 ## Come pubblicarla su GitHub Pages
 
-GitHub Pages dà alla pagina un indirizzo più corto, del tipo `nomeutente.github.io/novena-natale-2026`, comodo da condividere e da mettere in un QR code.
+Con GitHub Pages la pagina si apre da sola, **senza la barra di claude.ai** (quella con «Accedi» e l’avviso «Il contenuto è generato dagli utenti e non verificato»), e ha un indirizzo più corto, comodo da condividere e da mettere in un QR code.
 
-1. Crea su GitHub un repository nuovo, per esempio `novena-natale-2026`, **pubblico** (GitHub Pages gratuito funziona con i repository pubblici).
-2. Carica tutti i file di questa cartella nella radice del repository.
-3. Vai in **Settings → Pages**.
-4. In «Build and deployment» scegli **Deploy from a branch**, poi il ramo `main` e la cartella `/ (root)`, e salva.
-5. Dopo uno o due minuti la pagina è online all’indirizzo indicato in quella schermata.
+1. Il repository deve essere **pubblico** (GitHub Pages gratuito funziona con i repository pubblici).
+2. Vai in **Settings → Pages**.
+3. In «Build and deployment» scegli **Deploy from a branch**, poi il ramo `main` e la cartella `/ (root)`, e salva.
+4. Dopo uno o due minuti la pagina è online all’indirizzo indicato in quella schermata: `https://ludoberi.github.io/novena-natale-2026/`.
 
 Per provarla sul computer senza pubblicarla: apri un terminale nella cartella e scrivi `python3 -m http.server`, poi apri `http://localhost:8000` nel browser. Aprendo direttamente `index.html` con un doppio clic la sezione dei ragazzi potrebbe non caricarsi.
 
@@ -115,8 +132,8 @@ Per provarla sul computer senza pubblicarla: apri un terminale nella cartella e 
 | `h` | Titolo grande |
 | `s` | Sottotitolo |
 | `ref`, `v` | Riferimento e testo della Parola |
-| `mh`, `m` | Numero e testo della *Magnifica Humanitas* |
-| `l` | Le tre invocazioni della preghiera, già scritte per intero |
+| `mh`, `m` | Numero e testo della "Magnifica Humanitas" |
+| `l` | Le tre invocazioni della preghiera, scritte per intero |
 | `c` | Il piccolo impegno |
 
 **La parola dei ragazzi sulle pietre** è nella lista `const KN={ … }` di `index.html`.
@@ -127,34 +144,45 @@ Per provarla sul computer senza pubblicarla: apri un terminale nella cartella e 
 
 ## Le scelte fatte e le alternative
 
-Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in **grassetto** e segnata con ✅.
+Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è segnata con ✅.
 
 ### Dove pubblicare la pagina
-- ✅ **Pagina con link condivisibile su claude.ai.** Pronta subito, si aggiorna in un attimo.
+- ✅ **GitHub Pages**, per togliere la barra e l’avviso che claude.ai aggiunge alle pagine pubbliche e avere un indirizzo più corto.
+- Pagina con link condivisibile su claude.ai. È stata la prima pubblicazione: comoda da aggiornare, ma con la barra di claude.ai in alto.
 - WordPress su un sito della parrocchia. Scartata: non viene usato WordPress.
-- GitHub Pages. Possibile in futuro con questo repository: dà un indirizzo più corto e non dipende da claude.ai.
 
-### Come si aprono i giorni
-- ✅ **Uno alla volta, alle 19:30 di ogni giorno**, insieme alla novena in chiesa.
-- Uno alla volta a mezzanotte (o «ogni mattina»). Era la prima versione, poi cambiata per allinearla alla chiesa.
+### Quando si aprono i giorni
+- ✅ **All’ora della novena in chiesa di ciascun giorno** (vedi la tabella sopra), secondo il volantino.
+- Ogni giorno alle 19:30. Seconda versione, prima che arrivassero gli orari definitivi.
+- A mezzanotte («ogni mattina»). Prima versione.
 - Tutti visibili da subito. Permette di prepararsi, ma toglie l’attesa.
+
+### La presentazione
+- ✅ **Testo scritto da Ludovica**, intitolato «La Novena», seguito dalla sezione «Ci incontriamo» con giorni, orari e chiese.
+- Prima versione scritta da Claude, con «Ascolta, Prega, Vivi».
 
 ### La Parola
 - ✅ **Testo completo, come nel sussidio.**
 - Solo un versetto con il riferimento. Più leggero da leggere sul telefono.
 
 ### Il segno e l’impegno
-- ✅ **Un solo riquadro, «Un piccolo impegno»**, con l’impegno «A casa» del sussidio dei giovani.
+- ✅ **Un solo riquadro, «Un piccolo impegno»**, con l’impegno «A casa» del sussidio dei giovani, in un riquadro compatto.
 - Due riquadri separati, «Il segno» (il gesto in chiesa con la pietra) e «A casa». Era la prima versione.
 
 ### La preghiera
-- ✅ **Frasi complete, una per riga** («Vieni, Signore Gesù, a ridarci dignità filiale.»), scritte per intero nel codice. Si leggono bene anche da soli o in famiglia, e le parole restano quelle che si dicono in chiesa. Nell’unire «Vieni, Signore Gesù, a…» alle invocazioni sono stati corretti alcuni errori («ad amare», «e aiutaci a…»).
+- ✅ **Frasi complete, una per riga, riviste da Ludovica giorno per giorno** («Vieni, Signore Gesù, e aiutaci a dare dignità a ogni uomo.»). Si leggono bene anche da soli o in famiglia.
+- Le invocazioni del sussidio unite a «Vieni, Signore Gesù, a…», con alcune correzioni grammaticali. Versione precedente.
 - Forma litanica («Vieni, Signore Gesù, a…» seguito dall’elenco). Ha bisogno di qualcuno che guida e di altri che rispondono.
 - Una preghiera in prosa scritta da zero. Scartata perché si sarebbe allontanata dal sussidio.
 
-### La *Magnifica Humanitas*
-- ✅ **Sempre visibile**, come citazione con la linea dorata.
+### I titoli dei giorni
+- ✅ **Titoli e sottotitoli del sussidio dei giovani, con alcune modifiche di Ludovica**: II giorno «La forza nella debolezza» / «Forti insieme a Gesù»; III giorno «Un cuore che sa amare» / «Quanto siamo preziosi per Dio»; VIII giorno «Che meraviglia!».
+- I titoli del sussidio senza modifiche.
+
+### La "Magnifica Humanitas"
+- ✅ **Sempre visibile**, come citazione con la linea dorata, e scritta **tra virgolette** in tutta la pagina.
 - Nascosta, visibile solo con un clic. Era la prima versione.
+- Titolo in corsivo invece che tra virgolette. Versione precedente.
 
 ### La grotta in alto
 - ✅ **Grotta stilizzata e moderna disegnata da zero**, con pietre grigie, la pietra di Gesù dorata in cima, la stella, e dentro solo **Maria, Gesù e Giuseppe**.
@@ -166,7 +194,8 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 - Pietra di Gesù: ✅ **pietra dorata**. In alternativa c’era il cuore dorato, come nel sussidio dei ragazzi.
 
 ### I nomi sulle pietre
-- ✅ **Tutte e due le parole**: quella del sussidio dei giovani e, sotto in corsivo, quella dei ragazzi quando è diversa.
+- ✅ **Tutte e due le parole**: quella del sussidio dei giovani e, sotto, quella dei ragazzi quando è diversa, in un’etichetta gialla come il riquadro «Per i ragazzi».
+- La parola dei ragazzi in corsivo grigio. Versione precedente.
 - Solo le parole dei giovani (Fragilità, Ricomporre, Custodia, Comunione, Meraviglia).
 - Solo le parole dei ragazzi (Fiducia, Perdono, Cura, Unità, Stupore).
 
@@ -177,7 +206,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 - Parola chiave piccola in grigio sopra il titolo.
 
 ### Il titolo della pagina
-- ✅ **«Fa’ come Dio, diventa uomo!»**, con sotto «Novena di Natale 2026, con riferimenti alla *Magnifica Humanitas* di papa Leone XIV».
+- ✅ **«Fa’ come Dio, diventa uomo!»**, con sotto «Novena di Natale 2026 con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV».
 - «In Gesù Cristo magnifica umanità siamo», il titolo del sussidio dei giovani. Era il titolo iniziale.
 - Altre proposte considerate: «In Gesù Cristo, una meravigliosa umanità»; «Gesù si fa uomo, noi diventiamo più umani»; «Una pietra al giorno, fino a Gesù»; «Costruiamo insieme la grotta di Betlemme»; «Il Natale che bussa alla tua porta»; «Nove sere per fare spazio a Gesù».
 
@@ -185,19 +214,25 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 - Nome: ✅ **«Per i ragazzi»**. Prima era «Per i bambini».
 - Età: ✅ **fino a 10 anni**.
 - Stile: ✅ **fumetto, ispirato al linguaggio dell’iniziativa ACR 2026-2027 «Wow, che tratto!»**, con disegni originali e senza logo né personaggi dell’ACR.
+- Intestazione: ✅ **titolo grande del sussidio dei ragazzi, parola chiave in un’etichetta gialla con la frase della pietra, data piccola**.
 - Colorare: ✅ **toccando le zone del disegno**. In alternativa c’era il disegno libero con il dito, scomodo su uno schermo piccolo.
 - Il gesto: ✅ **quello del sussidio dei ragazzi** («Impegno per casa»), in grassetto ed evidenziato. Prima era un gesto scritto apposta.
 - Quiz: ✅ **6 domande, 3 sui testi e 3 sugli atteggiamenti**. In alternativa solo domande sui testi, oppure solo sugli atteggiamenti.
 - Punti: ✅ **10 al primo tentativo, 5 al secondo, punteggio personale salvato sul telefono**. Una classifica tra ragazzi è stata scartata: avrebbe richiesto dati condivisi e la gestione dei nomi di minori.
 - Traguardo finale (un attestato con il punteggio il 24): proposto, non scelto.
-- Vangelo del giorno: ✅ **un riassunto semplice**, perché si possa rispondere anche senza essere stati a messa.
+
+### Il Vangelo nella sezione dei ragazzi
+- ✅ **Dal 16 al 23 il Vangelo della messa del giorno; il 24 lo stesso brano della pagina dei giovani** (Lc 2,8-12), con un riassunto semplice.
+- Il Vangelo della messa del mattino anche il 24 (Lc 1,67-79). Versione precedente: la novena del 24 è alle 23:30, prima della messa della notte.
+- La stessa Parola del sussidio per tutti i giorni, come nel sussidio dei ragazzi.
+- Aggiungere il Vangelo del giorno anche nella pagina dei giovani.
 
 ### Le date
 - ✅ **Giorno della settimana con l’iniziale maiuscola** («Mercoledì 16 dicembre»), in tutta la pagina.
 - Minuscola, come vorrebbe l’uso italiano dentro una frase.
 
 ### Commenti dei lettori
-- Non inseriti. Uno spazio commenti dentro la pagina non funziona per chi non ha un account Claude. Alternative proposte e non ancora scelte: un modulo esterno (per esempio Microsoft Forms) con un pulsante «Lascia un pensiero»; un pulsante verso il WhatsApp della parrocchia; alcuni pensieri scelti pubblicati il giorno dopo.
+- Non inseriti. Uno spazio commenti dentro la pagina su claude.ai non funziona per chi non ha un account Claude. Alternative proposte e non ancora scelte: un modulo esterno (per esempio Microsoft Forms) con un pulsante «Lascia un pensiero»; un pulsante verso il WhatsApp della parrocchia; alcuni pensieri scelti pubblicati il giorno dopo.
 
 ### Musica di sottofondo
 - Non inserita. La partenza davvero automatica è bloccata da telefoni e browser: al massimo la musica può partire al primo tocco, con un pulsante per fermarla. Non si può usare l’audio di un video di YouTube, perché la registrazione è protetta. Strade possibili: una registrazione strumentale fatta dalla comunità, un brano con licenza libera, oppure un canto tradizionale antico registrato da voi.
@@ -210,9 +245,12 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 
 ## Fonti dei testi
 
-- **Parola, titoli, sottotitoli, brani della *Magnifica Humanitas*, invocazioni e impegni dei giorni**: sussidio dei giovani «In Gesù Cristo magnifica umanità siamo».
+- **Parola, brani della "Magnifica Humanitas" e impegni dei giorni**: sussidio dei giovani «In Gesù Cristo magnifica umanità siamo».
+- **Titoli e sottotitoli**: sussidio dei giovani, con le modifiche di Ludovica indicate sopra.
+- **Preghiere**: invocazioni del sussidio dei giovani, riviste e riscritte da Ludovica.
+- **Presentazione**: scritta da Ludovica.
 - **Titoli, frasi delle pietre, parole e gesti della sezione ragazzi**: sussidio dei ragazzi «In Gesù Cristo, una meravigliosa umanità».
-- **Vangeli del giorno** (sezione ragazzi), controllati sul calendario liturgico 2026:
+- **Vangeli** (sezione ragazzi), controllati sul calendario liturgico 2026:
 
 | Data | Vangelo |
 |---|---|
@@ -224,19 +262,18 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 | Lun 21 dicembre | Lc 1,39-45 |
 | Mar 22 dicembre | Lc 1,46-56 |
 | Mer 23 dicembre | Lc 1,57-66 |
-| Gio 24 dicembre | Lc 1,67-79 (messa del mattino) |
+| Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
-**Testi scritti per questa pagina** e da far rileggere al parroco:
+**Testi scritti da Claude per questa pagina**, da far rileggere al parroco:
 - le storie della sezione ragazzi;
 - i riassunti dei Vangeli;
 - le 54 domande del quiz con le spiegazioni;
-- la prima parte della presentazione.
+- la frase della pietra del 24 nella sezione ragazzi («È la pietra più importante: tiene insieme tutte le altre, come tiene insieme anche la nostra vita»), che sostituisce «È la nostra pietra d’angolo».
 
 ## Cose ancora aperte
 
 - **Audio delle storie**: da registrare e inserire.
-- **Vangelo del 24**: se alle 19:30 si celebra la messa della Vigilia di Natale, il Vangelo è diverso da quello del mattino.
-- **Frasi dei ragazzi del 23 e del 24**: il 23 la frase del sussidio è un’istruzione («lasciamo libero il posto al centro dell’arco»); il 24 è stato usato il sottotitolo «è la nostra pietra d’angolo».
+- **Frase dei ragazzi del 23**: la frase del sussidio è un’istruzione («lasciamo libero il posto al centro dell’arco»).
 - **Anteprima**: decidere se togliere la tendina `#anteprima` dalla versione pubblica.
 - **Presentazione**: nell’ultimo paragrafo «un bel esercizio» andrebbe scritto «un bell’esercizio», e «che possiamo dedicarci» andrebbe scritto «a cui possiamo dedicarci».
 
@@ -244,6 +281,6 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è in 
 
 Il codice della pagina e i disegni (grotta e vignette) sono stati realizzati per questo progetto.
 
-I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della *Magnifica Humanitas* appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo.
+I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo.
 
 Per questo il repository non ha una licenza libera: prima di riusare i testi altrove, chiedere il permesso a chi ne detiene i diritti.
