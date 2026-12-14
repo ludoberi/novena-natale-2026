@@ -458,9 +458,9 @@ setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start
 
 }
 
-/* musica di sottofondo: parte al primo tocco (i browser non la fanno partire da sola), i brani vanno in ciclo */
+/* musica di sottofondo: parte al primo tocco (i browser non la fanno partire da sola) e ricomincia quando finisce */
 (function(){
-  const BRANI=['musica/dal-tronco-di-jesse.mp3','musica/astro-del-ciel.mp3'],VOL=0.4;
+  const BRANI=['musica/astro-del-ciel.mp3'],VOL=0.4;
   const a=document.getElementById('mus'),b=document.getElementById('musbtn');
   const SP='<path d="M11 5 6 9H2v6h4l5 4V5z"/>';
   const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SP+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';

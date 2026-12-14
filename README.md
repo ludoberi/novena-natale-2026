@@ -68,7 +68,6 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 | `bambini-16.html` … `bambini-24.html` | La sezione «Per i ragazzi» di ogni giorno: vignetta, gesto, Vangelo, quiz. Si apre dentro la pagina principale. |
 | `grotta-stilizzata.html` | La grotta da sola, con un cursore che simula le sere dal 16 al 24 e un pulsante che mostra tutta la novena in pochi secondi. Serve per presentarla, per esempio proiettata in chiesa. |
 | `anteprima.jpg` | L’immagine che compare quando si condivide il link (vedi «L’anteprima del link»). |
-| `musica/dal-tronco-di-jesse.mp3` | Base di «Dal tronco di Jesse», versione breve (1:33). |
 | `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel» (3:59). |
 | `audio/` | Cartella per gli audio dei nove giorni (`giorno-16.mp3` … `giorno-24.mp3`), da aggiungere man mano. Le istruzioni sono in `audio/LEGGIMI.md`. |
 | `README.md` | Questo documento. |
@@ -111,7 +110,7 @@ I colori delle vignette e i punti del quiz restano salvati **nel browser del tel
 Non c’è una classifica tra ragazzi e non si raccolgono nomi o dati personali.
 
 ### La musica di sottofondo
-I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. I due brani della cartella `musica` vanno uno dopo l’altro, in ciclo, al 40% del volume.
+I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. Suona la base strumentale di «Astro del ciel» (cartella `musica`), che ricomincia quando finisce, al 40% del volume.
 
 In basso ci sono due pulsanti tondi:
 - **a sinistra** il pulsante della musica (altoparlante): la accende e la spegne. Se qualcuno la spegne, la pagina se lo ricorda e alla visita successiva non la fa ripartire;
@@ -285,16 +284,16 @@ Quando parte:
 - Partenza davvero automatica all’apertura del link: non possibile, perché telefoni e browser la bloccano.
 
 Quali brani:
-- ✅ **«Dal tronco di Jesse» e «Astro del ciel», uno dopo l’altro, in ciclo**.
+- ✅ **Solo «Astro del ciel», in ciclo**.
+- «Dal tronco di Jesse» e «Astro del ciel», uno dopo l’altro, in ciclo. È stata la prima versione; «Dal tronco di Jesse» è stato poi tolto.
 - «Dal tronco di Jesse» dal 16 al 23 e «Astro del ciel» la sera del 24.
-- Un solo brano in ciclo.
 
 Volume:
 - ✅ **40%**, come sottofondo mentre si legge e si prega (scelta provvisoria, da confermare).
 - Volume pieno, come nel file originale.
 
 Da dove vengono le basi:
-- ✅ **Per ora le due basi ricevute**, che sono pubblicate da altri (quella di «Astro del ciel» viene da un canale di karaoke). Mettendole su una pagina pubblica vengono ridistribuite: vanno sostituite appena possibile.
+- ✅ **Per ora la base ricevuta**, che è pubblicata da altri (viene da un canale di karaoke). Mettendola su una pagina pubblica viene ridistribuita: va sostituita appena possibile.
 - Una registrazione fatta dalla comunità (per esempio il coro). È la soluzione prevista per i prossimi giorni.
 - Un brano con licenza libera.
 
@@ -339,12 +338,12 @@ Pulsante per tornare su:
 - **Audio delle storie**: da registrare e inserire.
 - **Frase dei ragazzi del 23**: la frase del sussidio è un’istruzione («lasciamo libero il posto al centro dell’arco»).
 - **Anteprima**: decidere se togliere la tendina `#anteprima` dalla versione pubblica.
-- **Musica**: sostituire le due basi con una registrazione della comunità; confermare il volume.
+- **Musica**: sostituire la base di «Astro del ciel» con una registrazione della comunità; confermare il volume.
 
 ## Diritti
 
 Il codice della pagina e i disegni (grotta e vignette) sono stati realizzati per questo progetto.
 
-I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo. Le basi musicali nella cartella `musica` non sono state realizzate per questo progetto e appartengono a chi le ha registrate.
+I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo. La base musicale nella cartella `musica` non è stata realizzata per questo progetto e appartiene a chi l’ha registrata.
 
 Per questo il repository non ha una licenza libera: prima di riusare i testi altrove, chiedere il permesso a chi ne detiene i diritti.
