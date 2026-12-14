@@ -22,7 +22,7 @@ Indirizzi della pagina:
 
 La novena segue due sussidi della Conferenza Episcopale Pugliese:
 
-- **per i giovani**: «In Gesù Cristo magnifica umanità siamo», della Commissione Regionale di Pastorale Sociale e del Lavoro;
+- **per i giovani e gli adulti**: «In Gesù Cristo magnifica umanità siamo», della Commissione Regionale di Pastorale Sociale e del Lavoro;
 - **per bambini e ragazzi**: «In Gesù Cristo, una meravigliosa umanità», della Commissione regionale per la dottrina della fede, l’annuncio e la catechesi.
 
 Entrambi accompagnano i nove giorni con brani della "Magnifica Humanitas", la prima enciclica di Papa Leone XIV, sulla custodia della persona umana.
