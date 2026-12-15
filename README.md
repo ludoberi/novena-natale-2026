@@ -49,8 +49,15 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
-9. il riquadro **Per i ragazzi** (vedi sotto);
-10. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
+9. il riquadro **Per giovani e adolescenti** (vedi sotto);
+10. il riquadro **Per i ragazzi** (vedi sotto);
+11. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
+
+**Per giovani e adolescenti**, dentro ogni giorno, si apre con il pulsante «Apri» e ha quattro parti:
+- **la domanda** del giorno, con uno spazio per scrivere la risposta (10 punti quando si salva);
+- **disegna la parola**: uno spazio per disegnare col dito una scena che racconta la parola del giorno, con otto colori, tratto sottile o spesso, gomma, «Cancella tutto», «Ho finito» (10 punti) e «Salva o condividi», che salva l’immagine o la manda per esempio su WhatsApp;
+- **Tabù**: spiegare a voce la parola del giorno senza usare tre parole vietate; con «Fatto!» si prendono 10 punti;
+- **la parola nascosta**: cinque indizi, mostrati uno alla volta, nascondono una parola legata al tema del giorno. Si prendono 50 punti indovinando con il primo indizio, poi 40, 30, 20 e 10. Ogni risposta sbagliata mostra l’indizio successivo; dopo il quinto si può chiedere la soluzione, senza punti.
 
 **Per i ragazzi** (pensato fino ai 10 anni circa), dentro ogni giorno:
 - il titolo e la frase della pietra dal sussidio dei ragazzi, con la parola chiave in un’etichetta gialla;
@@ -107,6 +114,8 @@ I colori delle vignette e i punti del quiz restano salvati **nel browser del tel
 - cancellando i dati del browser o usando la navigazione in incognito si perdono.
 
 Non c’è una classifica tra ragazzi e non si raccolgono nomi o dati personali.
+
+Allo stesso modo restano sul telefono le risposte, i disegni e i punti del riquadro «Per giovani e adolescenti». Questi punti sono separati da quelli del quiz dei ragazzi e si sommano sui nove giorni.
 
 ### La musica di sottofondo
 I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. Suona la base strumentale di «Astro del ciel» (cartella `musica`), che ricomincia quando finisce, al 40% del volume.
@@ -167,6 +176,8 @@ Cose da sapere:
 | `l` | Le tre invocazioni della preghiera, scritte per intero |
 | `c` | Il piccolo impegno |
 
+**Il riquadro per giovani e adolescenti** è in `index.html`, nella lista `const G={ … }`. Per ogni giorno: `q` è la domanda, `tb` le tre parole vietate del Tabù, `w` la parola nascosta (la prima è quella mostrata come soluzione, le altre sono forme accettate, per esempio il plurale), `i` i cinque indizi, dal più difficile al più facile. Maiuscole, accenti e articoli («la», «il»…) non contano quando si controlla la risposta.
+
 **La parola dei ragazzi sulle pietre** è nella lista `const KN={ … }` di `index.html`.
 
 **La sezione dei ragazzi** è in `bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
@@ -211,6 +222,16 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 ### Il Vangelo nella sezione dei ragazzi
 - ✅ **Dal 16 al 23 il Vangelo della messa del giorno; il 24 lo stesso brano della pagina dei giovani e degli adulti** (Lc 2,8-12), con un riassunto semplice.
 
+### Il riquadro per giovani e adolescenti
+- Posizione: ✅ **dopo «Un piccolo impegno»**, prima di «Per i ragazzi». In alternativa subito dopo la "Magnifica Humanitas".
+- Per chi: ✅ **giovani e adolescenti**, con il titolo «Per giovani e adolescenti». Le altre proposte erano un riquadro per tutti (adulti, giovani e adolescenti) chiamato «Mettiti in gioco» o «Per pensare e giocare».
+- Contenuto: ✅ **domanda, disegno, Tabù e parola nascosta, tutti ogni giorno**. Idee proposte e non scelte: una sfida del giorno, un testimone giovane (per esempio Carlo Acutis o Pier Giorgio Frassati), la "Magnifica Humanitas" spiegata in parole semplici, un audio di un giovane della comunità; e la possibilità di proporre una sola attività diversa ogni sera.
+- Disegno: ✅ **sul telefono**, col dito. In alternativa su carta, da portare in chiesa la sera del 24.
+- Gioco delle parole: ✅ **Tabù** (spiegare la parola senza tre parole vietate). In alternativa: scrivere una frase che contenga tre parole date.
+- Parola nascosta: ✅ **indizi uno alla volta, 50, 40, 30, 20, 10 punti**. In alternativa tutti e cinque gli indizi subito e tre tentativi (30, 20, 10). Il gioco si ispira alla «ghigliottina» televisiva, ma nella pagina si chiama «La parola nascosta». La soluzione non è la parola del giorno, che è già scritta sulla pietra e nel titolo.
+- Punti per domanda, disegno e Tabù: ✅ **10 ciascuno, per averlo fatto**. In alternativa nessun punto.
+- Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
+
 ### Musica di sottofondo
 Quando parte:
 - ✅ **Al primo tocco sulla pagina**, con un pulsante tondo in basso a sinistra per spegnerla e riaccenderla.
@@ -226,6 +247,7 @@ Pulsante per tornare su:
 - **Titoli e sottotitoli**: sussidio dei giovani, con le modifiche di Ludovica indicate sopra.
 - **Preghiere**: invocazioni del sussidio dei giovani, riviste e riscritte da Ludovica.
 - **Presentazione**: scritta da Ludovica.
+- **Riquadro per giovani e adolescenti** (domande, parole vietate del Tabù, parole nascoste e indizi): scritti da Claude, da rivedere.
 - **Titoli, frasi delle pietre, parole e gesti della sezione ragazzi**: sussidio dei ragazzi «In Gesù Cristo, una meravigliosa umanità».
 - **Vangeli** (sezione ragazzi), controllati sul calendario liturgico 2026:
 
@@ -243,6 +265,7 @@ Pulsante per tornare su:
 
 ## Cose ancora aperte
 - **Audio delle storie**: da registrare e inserire.
+- **Per giovani e adolescenti**: rivedere le domande, le parole del Tabù e le parole nascoste con i loro indizi.
 
 ## Diritti
 
