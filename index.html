@@ -90,6 +90,10 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .how h2{font-size:28px;color:#3a2450;margin-bottom:6px}
 .how p{margin:0 0 10px}
 .cal2{margin-top:22px}
+#presmore[hidden],#calist[hidden],.tonight[hidden],.morebtn[hidden]{display:none}
+.how .morebtn{margin-top:6px;background:#fffaf0;border:2px solid #3a2450;color:#3a2450}
+.tonight{font-size:17px;padding:10px 14px;border-radius:12px;background:#fffaf0;border:1px solid rgba(58,36,80,.25)}
+.tonight b{color:#3a2450}
 .cal2 ul{list-style:none;margin:0;padding:0}
 .cal2 li{display:grid;grid-template-columns:8.2em 5.6em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgba(58,36,80,.18);font-size:16px}
 .cal2 li span:first-child{font-weight:700;color:#3a2450}
@@ -117,17 +121,21 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
     <select id="simday"></select></div>
   </div>
   <div class="dawn">
-  <div class="how">
+  <div class="how" id="pres">
     <h2>La Novena</h2>
     <p>Nove parole per prepararci al Natale, una per ogni giorno, per assumere quegli atteggiamenti che Gesù ci insegna facendosi uomo.</p>
+    <div id="presmore">
     <p>Ci lasciamo raggiungere da una storia, dalla Parola, da una preghiera e da un piccolo impegno da vivere in casa. Ci accompagnano alcune parole della "Magnifica Humanitas", la lettera di Papa Leone XIV sulla custodia della persona umana.</p>
     <p>C’è anche una proposta particolare per i ragazzi, gli adolescenti e i giovani, che scopriranno giorno dopo giorno.</p>
     <p>Vivere cercando, attendendo, interrogando, desiderando è il modo migliore, ma anche l’unico, per trovare Dio. Un Dio che scopriamo essere Lui a venirci incontro, a correrci dietro perché non sa stare senza di noi.</p>
     <p>Il conto alla rovescia della novena di Natale è un bell’esercizio a cui possiamo dedicarci, per scorgere la presenza di un Dio piccolo, semplice, che ci viene incontro per stare con noi.</p>
+    </div>
+    <button type="button" class="btn morebtn" id="presbtn" aria-controls="presmore" aria-expanded="true" hidden>Scopri di più</button>
   </div>
-  <div class="how cal2">
+  <div class="how cal2" id="cal">
     <h2>Ci incontriamo</h2>
-    <ul>
+    <p class="tonight" id="tonight" hidden></p>
+    <ul id="calist">
       <li><span>Mercoledì 16</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
       <li><span>Giovedì 17</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
       <li><span>Venerdì 18</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
@@ -138,6 +146,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
       <li><span>Mercoledì 23</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
       <li><span>Giovedì 24</span><span>ore 23:30</span><span>Chiesa di S. Francesco di Paola</span></li>
     </ul>
+    <button type="button" class="btn morebtn" id="calbtn" aria-controls="calist" aria-expanded="true" hidden>Orari della Novena</button>
   </div>
   </div>
 </section>
@@ -468,7 +477,17 @@ function open(n,scroll){
   if(location.hash!=='#giorno-'+n)try{history.replaceState(null,'',(preview?'#anteprima':'#giorno-'+n))}catch(e){}
   if(scroll&&window.innerWidth<960)card.scrollIntoView({behavior:'smooth',block:'start'});
 }
+/* dal 16 dicembre la presentazione e gli orari si chiudono: restano la prima frase, la riga di stasera e i pulsanti per aprire il resto */
+function compactIntro(){
+  const on=upTo()>=16,pm=document.getElementById('presmore'),pb=document.getElementById('presbtn'),cl=document.getElementById('calist'),cb=document.getElementById('calbtn'),tn=document.getElementById('tonight');
+  pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più';cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
+  const t=new Date(),oggi=sim??((t.getFullYear()===2026&&t.getMonth()===11)?t.getDate():0);
+  if(on&&ORA[oggi]){tn.hidden=false;tn.innerHTML=`<b>Stasera</b> ore ${ORA[oggi]}, ${LUOGO[oggi]}`}else tn.hidden=true;
+}
+document.getElementById('presbtn').addEventListener('click',e=>{const m=document.getElementById('presmore'),o=m.hidden;m.hidden=!o;e.currentTarget.textContent=o?'Mostra meno':'Scopri di più';e.currentTarget.setAttribute('aria-expanded',o)});
+document.getElementById('calbtn').addEventListener('click',e=>{const m=document.getElementById('calist'),o=m.hidden;m.hidden=!o;e.currentTarget.textContent=o?'Nascondi gli orari':'Orari della Novena';e.currentTarget.setAttribute('aria-expanded',o)});
 function start(){
+  compactIntro();
   const up=upTo();
   if(up<16){waiting();return}
   const h=location.hash.match(/^#giorno-(\d+)$/),want=h?+h[1]:null;

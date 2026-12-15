@@ -106,6 +106,11 @@ Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `co
 
 L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può aprire prima i giorni: per una novena è un limite accettabile.
 
+### Presentazione e orari dal 16 dicembre
+Fino al 15 dicembre «La Novena» e «Ci incontriamo» sono aperte per intero. Dal 16 dicembre, per lasciare spazio alla parola del giorno:
+- di «La Novena» resta la prima frase, con il pulsante **«Scopri di più»** che apre il resto (e poi diventa «Mostra meno»);
+- di «Ci incontriamo» resta la riga di stasera, per esempio «Stasera ore 18:00, Chiesa di S. Paolo», con il pulsante **«Orari della Novena»** che apre l’elenco completo.
+
 ### L’anteprima per gli organizzatori
 Aggiungendo `#anteprima` alla fine del link compare una tendina che simula le date e permette di vedere tutti i giorni in anticipo. Con la pagina pubblica, chiunque abbia questo link può usarla.
 
@@ -237,6 +242,9 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Titoli delle quattro parti: ✅ **nessun titolo**, ogni parte si apre con la sua prima frase e ha in alto a destra un’etichetta con i punti. Prima c’erano «La domanda», «Disegna la parola», «Tabù» e «La parola nascosta»; erano state proposte anche altre combinazioni, per esempio «E tu?», «Disegnalo tu», «Parole vietate», «Indovina la parola».
 - Punti per domanda, disegno e Tabù: ✅ **10 ciascuno, per averlo fatto**. In alternativa nessun punto.
 - Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
+
+### Presentazione e orari dal 16 dicembre
+- ✅ **Chiusi dietro un pulsante, con la prima frase e la riga di stasera sempre visibili.** In alternativa: tutto aperto come prima del 16, oppure gli orari chiusi del tutto, senza la riga di stasera.
 
 ### Musica di sottofondo
 Mentre suona la storia del giorno:
