@@ -108,7 +108,7 @@ L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può apri
 
 ### Presentazione e orari dal 16 dicembre
 Fino al 15 dicembre «La Novena» e «Ci incontriamo» sono aperte per intero. Dal 16 dicembre, per lasciare spazio alla parola del giorno:
-- di «La Novena» resta la prima frase, seguita dal link sottolineato **«Scopri di più…»** che apre il resto (e poi diventa «Mostra meno»);
+- il titolo «La Novena» diventa **«Insieme verso il Natale»**, come nella locandina, e resta la prima frase, seguita dal link sottolineato **«Scopri di più…»** che apre il resto (e poi diventa «Mostra meno»);
 - al posto di «Ci incontriamo» resta solo il pulsante **«Orari della Novena»**, che apre il titolo e l’elenco completo (e poi diventa «Nascondi gli orari»).
 
 ### L’anteprima per gli organizzatori

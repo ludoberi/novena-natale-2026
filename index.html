@@ -124,7 +124,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
   </div>
   <div class="dawn">
   <div class="how" id="pres">
-    <h2>La Novena</h2>
+    <h2 id="presh">La Novena</h2>
     <p>Nove parole per prepararci al Natale, una per ogni giorno, per assumere quegli atteggiamenti che Gesù ci insegna facendosi uomo.</p>
     <div id="presmore">
     <p>Ci lasciamo raggiungere da una storia, dalla Parola, da una preghiera e da un piccolo impegno da vivere in casa. Ci accompagnano alcune parole della "Magnifica Humanitas", la lettera di Papa Leone XIV sulla custodia della persona umana.</p>
@@ -482,7 +482,7 @@ function open(n,scroll){
 /* dal 16 dicembre la presentazione e gli orari si chiudono: restano la prima frase, la riga di stasera e i pulsanti per aprire il resto */
 function compactIntro(){
   const on=upTo()>=16,pm=document.getElementById('presmore'),pb=document.getElementById('presbtn'),cl=document.getElementById('calist'),cb=document.getElementById('calbtn'),tn=document.getElementById('tonight');
-  pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più…';document.getElementById('calh').hidden=on;cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
+  pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più…';document.getElementById('presh').textContent=on?'Insieme verso il Natale':'La Novena';document.getElementById('calh').hidden=on;cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
   const t=new Date(),oggi=sim??((t.getFullYear()===2026&&t.getMonth()===11)?t.getDate():0);
   tn.hidden=true;
 }
