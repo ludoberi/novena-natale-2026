@@ -521,8 +521,9 @@ function yesc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
   const dopo=e=>{if(e.target===a||e.target.tagName!=='AUDIO')return;const fine=e.type==='ended';if(!voce&&!fine)return;voce=false;if(want){disarm();play().catch(()=>{})}};
   document.addEventListener('pause',dopo,true);document.addEventListener('ended',dopo,true);
   document.addEventListener('voce-fine',()=>{if(voce){voce=false;if(want)a.play().catch(()=>{})}});
-  try{if(localStorage.getItem('novena-musica')==='off')want=false}catch(e){}
-  const store=v=>{try{localStorage.setItem('novena-musica',v)}catch(e){}};
+  /* la scelta «musica spenta» vale solo finché la pagina resta aperta (sessionStorage); si cancella la vecchia scelta salvata per sempre */
+  try{localStorage.removeItem('novena-musica');if(sessionStorage.getItem('novena-musica')==='off')want=false}catch(e){}
+  const store=v=>{try{sessionStorage.setItem('novena-musica',v)}catch(e){}};
   function ui(){const on=!a.paused;b.innerHTML=on?ON:OFF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Spegni la musica':'Accendi la musica')}
   function play(){if(!a.getAttribute('src'))a.src=BRANI[i];a.volume=VOL;return a.play()}
   a.addEventListener('ended',()=>{i=(i+1)%BRANI.length;a.src=BRANI[i];a.volume=VOL;a.play().catch(()=>{})});

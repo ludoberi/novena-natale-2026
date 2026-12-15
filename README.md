@@ -125,7 +125,7 @@ I punti si vedono nell’intestazione di ciascun riquadro, anche prima di aprirl
 I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. Suona la base strumentale di «Astro del ciel» (cartella `musica`), che ricomincia quando finisce, al 40% del volume.
 
 In basso ci sono due pulsanti tondi:
-- **a sinistra** il pulsante della musica (altoparlante): la accende e la spegne. Se qualcuno la spegne, la pagina se lo ricorda e alla visita successiva non la fa ripartire;
+- **a sinistra** il pulsante della musica (altoparlante): la accende e la spegne. Se qualcuno la spegne, resta spenta finché la pagina rimane aperta, anche cambiando giorno o ricaricando; riaprendo il link un’altra volta, la musica riparte al primo tocco. (Prima la scelta restava salvata per sempre sul telefono, e chi l’aveva spenta una volta non la sentiva più.);
 - **a destra** il pulsante per tornare in cima alla pagina, che compare quando si scorre verso il basso.
 
 Quando si cambia app o si blocca il telefono la musica si ferma, e riprende quando si torna sulla pagina.
