@@ -448,8 +448,8 @@ function render(d){
   ${kstone(d)}
   <h2>${d.h}</h2>
   <p class="tag">${d.s}</p>
-  <div class="audio" id="storia" hidden><button class="play" id="sbtn" type="button" aria-label="Ascolta la storia del giorno"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg></button>
-    <div class="ainfo"><p><b>La storia del giorno</b></p><input type="range" id="sseek" min="0" max="100" step="0.1" value="0" aria-label="Posizione nell’audio"><p class="atime"><span id="scur">0:00</span> / <span id="sdur">0:00</span></p></div>
+  <div class="audio" id="storia" hidden><button class="play" id="sbtn" type="button" aria-label="Ascolta una voce della Comunità"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg></button>
+    <div class="ainfo"><p><b>Una voce della Comunità</b></p><input type="range" id="sseek" min="0" max="100" step="0.1" value="0" aria-label="Posizione nell’audio"><p class="atime"><span id="scur">0:00</span> / <span id="sdur">0:00</span></p></div>
     <audio id="saud" preload="metadata" src="audio/giorno-${d.n}.mp3"></audio></div>
   <section class="sec"><h3>Ascolto della Parola</h3><div class="ref">${d.ref}</div><p class="verse">${d.v}</p>
 </section>
@@ -502,7 +502,7 @@ window.addEventListener('message',e=>{const f=document.getElementById('kidsframe
 start();
 setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start();if(d>=16&&d<=24)say('È stata scoperta la parola di oggi')}}},30000);
 
-/* audio della storia del giorno: audio/giorno-NN.mp3; il riquadro compare solo se il file esiste */
+/* audio «Una voce della Comunità»: audio/giorno-NN.mp3; il riquadro compare solo se il file esiste */
 function initStory(){
   const box=document.getElementById('storia'),a=document.getElementById('saud');if(!box||!a)return;
   const b=document.getElementById('sbtn'),sk=document.getElementById('sseek'),fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -510,7 +510,7 @@ function initStory(){
   a.addEventListener('loadedmetadata',()=>{box.hidden=false;document.getElementById('sdur').textContent=fmt(a.duration)});
   a.addEventListener('error',()=>{box.hidden=true});
   a.addEventListener('timeupdate',()=>{document.getElementById('scur').textContent=fmt(a.currentTime);if(a.duration)sk.value=a.currentTime/a.duration*100});
-  const ui=()=>{const on=!a.paused;b.innerHTML=on?PAUSE:PLAY;b.setAttribute('aria-label',on?'Metti in pausa la storia':'Ascolta la storia del giorno')};
+  const ui=()=>{const on=!a.paused;b.innerHTML=on?PAUSE:PLAY;b.setAttribute('aria-label',on?'Metti in pausa l’audio':'Ascolta una voce della Comunità')};
   a.addEventListener('play',ui);a.addEventListener('pause',ui);a.addEventListener('ended',()=>{a.currentTime=0;ui()});
   b.addEventListener('click',()=>{if(a.paused)a.play().catch(()=>{});else a.pause()});
   sk.addEventListener('input',()=>{if(a.duration)a.currentTime=sk.value/100*a.duration});

@@ -44,7 +44,7 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 1. la data («I giorno - Mercoledì 16 dicembre»);
 2. una piccola pietra con la parola chiave;
 3. il titolo grande e il sottotitolo;
-4. **l’audio** della storia del giorno, registrato da qualcuno della comunità, con il pulsante play/pausa, la barra per andare avanti o indietro e la durata. Il riquadro compare solo nei giorni in cui l’audio c’è;
+4. **«Una voce della Comunità»**, l’audio registrato da qualcuno della comunità, con il pulsante play/pausa, la barra per andare avanti o indietro e la durata. Il riquadro compare solo nei giorni in cui l’audio c’è;
 5. **la Parola** del giorno, per intero;
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
@@ -191,7 +191,7 @@ Cose da sapere:
 
 **La sezione dei ragazzi** è in `bambini/bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
 
-**L’audio delle storie** va nella cartella `audio`, con il nome `giorno-16.mp3` … `giorno-24.mp3`. Non serve toccare il codice: la pagina cerca da sola il file del giorno e mostra il riquadro solo se lo trova. Se il file manca, il riquadro non si vede. Gli audio ricevuti in altri formati (per esempio .ogg o .mpeg da WhatsApp) vanno convertiti in MP3: quelli del 16 e del 20 sono stati convertiti in MP3 mono a 96 kbps, con il volume uniformato.
+**Gli audio di «Una voce della Comunità»** vanno nella cartella `audio`, con il nome `giorno-16.mp3` … `giorno-24.mp3`. Non serve toccare il codice: la pagina cerca da sola il file del giorno e mostra il riquadro solo se lo trova. Se il file manca, il riquadro non si vede. Gli audio ricevuti in altri formati (per esempio .ogg o .mpeg da WhatsApp) vanno convertiti in MP3: quelli del 16 e del 20 sono stati convertiti in MP3 mono a 96 kbps, con il volume uniformato.
 
 ## Le scelte fatte e le alternative
 
@@ -246,10 +246,13 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 ### Presentazione e orari dal 16 dicembre
 - ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, Chiesa di…». In alternativa: tutto aperto come prima del 16.
 
+### Il titolo del riquadro audio
+- ✅ **«Una voce della Comunità»**, perché a parlare è una persona della parrocchia. Prima era «La storia del giorno». Le altre proposte: «La testimonianza del giorno», oppure «Ascolta» seguito dal nome di chi parla (solo con il suo consenso).
+
 ### Musica di sottofondo
-Mentre suona la storia del giorno:
-- ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa la storia o si cambia giorno). Alla fine della storia la musica parte anche se prima non suonava. Se qualcuno aveva spento la musica con il pulsante, resta spenta.
-- La musica si abbassa durante la storia. Scartata: su iPhone il volume spesso non si può cambiare dalla pagina.
+Mentre suona l’audio di «Una voce della Comunità»:
+- ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa l’audio o si cambia giorno). Alla fine dell’audio la musica parte anche se prima non suonava. Se qualcuno aveva spento la musica con il pulsante, resta spenta.
+- La musica si abbassa durante l’audio. Scartata: su iPhone il volume spesso non si può cambiare dalla pagina.
 - La musica si ferma e non riparte.
 
 Quando parte:
@@ -283,7 +286,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio delle storie**: inseriti il 16 (Cristina) e il 20 (Clelia); mancano 17, 18, 19, 21, 22, 23 e 24.
+- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina) e il 20 (Clelia); mancano 17, 18, 19, 21, 22, 23 e 24.
 - **Per gli adolescenti e i giovani**: rivedere le domande, le parole del Tabù e le parole nascoste con i loro indizi.
 
 ## Diritti
