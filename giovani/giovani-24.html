@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per giovani e adolescenti, 24 dicembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&family=Bangers&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15111a);--ink:light-dark(#1c1622,#efe9f3);--soft:light-dark(#62586d,#b8aec2);--wine:light-dark(#43205f,#331849);--wine2:light-dark(#2f1646,#241035);--stone:#f3e7c6;--gold:#e9b949;--dawn:#fbf3dc;--line:light-dark(#e9e2ef,#2e2638);--panel:light-dark(#faf7fc,#1f1926)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--panel);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h4{font-family:Lora,Georgia,serif;font-weight:600}
+.yhead{padding:14px 16px 0}
+.yhead .kt{font-family:Bangers,Impact,sans-serif;font-size:28px;letter-spacing:.02em;color:var(--wine);margin:0}
+.yhead .kd{margin:0;color:var(--soft);font-size:15px}
+.ybody{padding:0 16px 18px}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme:dark){.yhead .kt{color:var(--gold)}}
+.ybody{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:6px 16px 18px;background:var(--panel)}
+.ybody[hidden],.yp [hidden]{display:none!important}
+.yp{padding:14px 0;border-bottom:1px solid var(--line)}
+.yp:last-child{border-bottom:0}
+.yp h4{font-size:19px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.yp h4 small{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);white-space:nowrap}
+.yp h4 small.ok{color:#2e8b57}
+.yp p{margin:4px 0 8px}
+.yq{font-size:18px;font-style:italic}
+.yp textarea,.yp input[type=text]{width:100%;box-sizing:border-box;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.yp textarea{min-height:84px;resize:vertical}
+.yrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.ymsg{font-weight:600;margin-top:8px;min-height:1.2em}
+.ycv{display:block;width:100%;aspect-ratio:4/3;background:#fff;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:crosshair}
+.ycol{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.ycol.on{outline:3px solid var(--gold);outline-offset:2px}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:15px}
+.btn.on{background:var(--wine);color:#fff}
+.tabu{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.tabu span{padding:6px 12px;border-radius:999px;border:2px solid #c0392b;color:#c0392b;font-weight:600;text-decoration:line-through}
+.tword{font-weight:700;color:var(--wine)}
+@media (prefers-color-scheme:dark){.tword{color:var(--gold)}}
+.clues{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+.clues li{padding:6px 12px;border-radius:10px;background:var(--wine);color:#fff;font-weight:600}
+.clues li.no{background:transparent;color:var(--soft);border:1px dashed var(--line);font-weight:400}
+.ysol{font-size:20px;font-weight:700;color:var(--wine)}
+.ybody{border:0;margin:0;border-radius:0;background:transparent;padding:0 16px 18px}
+</style>
+</head>
+<body>
+<div class="yhead"><p class="kt">Gesù</p><p class="kd">Giovedì 24 dicembre · I tuoi punti: <b id="ytot">0</b></p></div>
+<div class="ybody" id="ybody">
+    <div class="yp"><h4>La domanda <small id="yqs">10 punti</small></h4><p class="yq">Se Gesù nascesse oggi nella tua città, dove pensi che lo troveresti?</p>
+      <label class="sr" for="yans">La tua risposta</label><textarea id="yans" placeholder="Scrivi qui la tua risposta. Resta solo sul tuo telefono."></textarea>
+      <div class="yrow"><button class="btn sm" id="yqsave" type="button">Salva la risposta</button></div><p class="ymsg" id="yqm" role="status"></p></div>
+    <div class="yp"><h4>Disegna la parola <small id="yds">10 punti</small></h4><p>Disegna una scena che per te racconta la parola <span class="tword">Gesù</span>.</p>
+      <canvas class="ycv" id="ycv" width="800" height="600" aria-label="Spazio per disegnare"></canvas>
+      <div class="yrow" id="ycols"></div>
+      <div class="yrow"><button class="btn sm" id="ythin" type="button">Sottile</button><button class="btn sm on" id="ythick" type="button">Spesso</button><button class="btn sm" id="yrub" type="button">Gomma</button><button class="btn sm" id="yclr" type="button">Cancella tutto</button></div>
+      <div class="yrow"><button class="btn sm" id="ydone" type="button">Ho finito</button><button class="btn sm" id="yshare" type="button">Salva o condividi</button></div><p class="ymsg" id="ydm" role="status"></p></div>
+    <div class="yp"><h4>Tabù <small id="yts">10 punti</small></h4><p>Se dovessi spiegare a qualcuno la parola <span class="tword">Gesù</span> senza usarla e senza usare queste tre parole, che cosa scriveresti?</p>
+      <div class="tabu"><span>Natale</span><span>bambino</span><span>Dio</span></div>
+      <label class="sr" for="ytx">La tua spiegazione</label><textarea id="ytx" placeholder="Scrivi qui la tua spiegazione."></textarea>
+      <div class="yrow"><button class="btn sm" id="ytdone" type="button">Fatto!</button></div><p class="ymsg" id="ytm" role="status"></p></div>
+    <div class="yp"><h4>La parola nascosta <small id="yws">fino a 50 punti</small></h4><p>Cinque indizi nascondono una parola legata a <span class="tword">Gesù</span>. Si parte con due indizi: meno indizi ti servono, più punti prendi.</p>
+      <ul class="clues" id="yclues"></ul>
+      <label class="sr" for="yguess">La tua risposta</label><input type="text" id="yguess" autocomplete="off" autocapitalize="off" placeholder="Scrivi la parola">
+      <div class="yrow"><button class="btn sm" id="ytry" type="button">Prova</button><button class="btn sm" id="ymore" type="button">Un altro indizio</button><button class="btn sm" id="ygive" type="button" hidden>Mostra la soluzione</button></div><p class="ymsg" id="ywm" role="status"></p></div>
+  
+</div>
+<script>
+const d={n:24,t:"Gesù"};
+const g={"q": "Se Gesù nascesse oggi nella tua città, dove pensi che lo troveresti?", "tb": ["Natale", "bambino", "Dio"], "w": ["emmanuele", "emanuele"], "i": ["Nome", "Profezia", "Isaia", "Vergine", "Dio con noi"]};
+const YPTS=[50,50,40,30,20];
+/* la domanda e le parole vietate si leggono da g, così basta modificarle lì */
+document.querySelector('.yq').textContent=g.q;document.querySelector('.tabu').innerHTML=g.tb.map(w=>'<span>'+yesc(w)+'</span>').join('');
+function yload(){try{return JSON.parse(localStorage.getItem('novena-giovani'))||{}}catch(e){return {}}}
+function ysave(o){try{localStorage.setItem('novena-giovani',JSON.stringify(o))}catch(e){}}
+function ytot(o){let t=0;for(const k in o){const x=o[k];t+=(x.qp?10:0)+(x.dp?10:0)+(x.tp?10:0)+(x.wp||0)}return t}
+function yesc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* altezza e punti mandati alla pagina principale */
+function tell(){try{parent.postMessage({giovaniH:document.documentElement.scrollHeight},'*')}catch(e){}}
+function initY(d){
+  const n=d.n,$=id=>document.getElementById(id);
+  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z ]/g,' ').replace(/^ *(il|lo|la|l|i|gli|le|un|uno|una) +/,'').replace(/ +/g,' ').trim();
+  let all=yload();const st=()=>{all=yload();return all[n]||(all[n]={})};
+  const put=f=>{const o=st();f(o);all[n]=o;ysave(all);const t=$('ytot');if(t)t.textContent=ytot(all);tell()};
+  {const t=$('ytot');if(t)t.textContent=ytot(all)}
+  const mark=(id,txt)=>{const e=$(id);e.textContent=txt;e.classList.add('ok')};
+  /* 1. domanda */
+  const o0=st();if(o0.a)$('yans').value=o0.a;if(o0.qp)mark('yqs','+10 fatto');
+  $('yqsave').addEventListener('click',()=>{const v=$('yans').value.trim();if(v.length<3){$('yqm').textContent='Scrivi qualcosa prima di salvare.';return}
+    let first=false;put(o=>{o.a=v;if(!o.qp){o.qp=1;first=true}});mark('yqs','+10 fatto');$('yqm').textContent=first?'Salvata! +10 punti':'Risposta aggiornata.'});
+  /* 2. disegno */
+  const cv=$('ycv'),cx=cv.getContext('2d');let col='#22182c',size=10,rub=false,drawing=false,lx=0,ly=0,touched=false,tsave;
+  const blank=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)};blank();
+  if(o0.img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,cv.width,cv.height);im.src=o0.img;touched=true}
+  if(o0.dp)mark('yds','+10 fatto');
+  const COLS=['#22182c','#43205f','#c0392b','#e67e22','#e9b949','#2e8b57','#2471a3','#8e5b3a'];
+  $('ycols').innerHTML=COLS.map((c,i)=>`<button type="button" class="ycol${i?'':' on'}" style="background:${c}" data-c="${c}" aria-label="Colore ${i+1}"></button>`).join('');
+  $('ycols').querySelectorAll('.ycol').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;rub=false;$('yrub').classList.remove('on');$('ycols').querySelectorAll('.ycol').forEach(x=>x.classList.toggle('on',x===b))}));
+  $('ythin').addEventListener('click',()=>{size=4;$('ythin').classList.add('on');$('ythick').classList.remove('on')});
+  $('ythick').addEventListener('click',()=>{size=10;$('ythick').classList.add('on');$('ythin').classList.remove('on')});
+  $('yrub').addEventListener('click',()=>{rub=!rub;$('yrub').classList.toggle('on',rub)});
+  const keep=()=>{clearTimeout(tsave);tsave=setTimeout(()=>{try{const u=cv.toDataURL('image/jpeg',0.75);put(o=>{o.img=u})}catch(e){}},400)};
+  $('yclr').addEventListener('click',()=>{blank();touched=false;put(o=>{delete o.img})});
+  const pos=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;[lx,ly]=pos(e);cx.fillStyle=rub?'#fff':col;cx.beginPath();cx.arc(lx,ly,(rub?size*2.5:size)/2,0,7);cx.fill();touched=true});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=pos(e);cx.strokeStyle=rub?'#fff':col;cx.lineWidth=rub?size*2.5:size;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke();lx=x;ly=y});
+  const end=()=>{if(drawing){drawing=false;keep()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  $('ydone').addEventListener('click',()=>{if(!touched){$('ydm').textContent='Prima fai il tuo disegno.';return}let first=false;keep();put(o=>{if(!o.dp){o.dp=1;first=true}});mark('yds','+10 fatto');$('ydm').textContent=first?'Bellissimo! +10 punti':'Disegno salvato sul telefono.'});
+  $('yshare').addEventListener('click',()=>{cv.toBlob(async b=>{if(!b)return;const name='disegno-'+n+'-dicembre.png';const f=new File([b],name,{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Il mio disegno: '+d.t});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('ydm').textContent='Immagine salvata.'},'image/png')});
+  /* 3. tabù */
+  if(o0.tp)mark('yts','+10 fatto');if(o0.tx)$('ytx').value=o0.tx;
+  $('ytdone').addEventListener('click',()=>{const v=$('ytx').value.trim();if(v.length<3){$('ytm').textContent='Scrivi prima la tua spiegazione.';return}
+    const nv=' '+norm(v)+' ',ban=[d.t,...g.tb].filter(w=>nv.includes(' '+norm(w)+' '));
+    if(ban.length){$('ytm').textContent='Tabù! Hai usato: '+ban.join(', ')+'. Prova a dirlo in un altro modo.';return}
+    let first=false;put(o=>{o.tx=v;if(!o.tp){o.tp=1;first=true}});mark('yts','+10 fatto');$('ytm').textContent=first?'Bravo! +10 punti':'Spiegazione aggiornata.'});
+  /* 4. parola nascosta */
+  const sol=g.w.map(norm);
+  function draw(){const o=st(),k=Math.max(2,o.wn||2),done=o.wd;
+    $('yclues').innerHTML=g.i.map((c,j)=>j<k||done?`<li>${yesc(c)}</li>`:`<li class="no">indizio ${j+1}</li>`).join('');
+    if(done){$('yguess').hidden=true;$('ytry').hidden=true;$('ymore').hidden=true;$('ygive').hidden=true;
+      $('ywm').innerHTML=(o.wp?'Esatto! ':'')+`La parola era <span class="ysol">${yesc(g.w[0].toUpperCase())}</span>`+(o.wp?`: +${o.wp} punti`:'');
+      if(o.wp)mark('yws','+'+o.wp+' fatto');else $('yws').textContent='0 punti';return}
+    $('yws').textContent='vale '+YPTS[k-1]+' punti';$('ymore').hidden=k>=5;$('ygive').hidden=k<5}
+  $('ymore').addEventListener('click',()=>{put(o=>{o.wn=Math.min(5,Math.max(2,o.wn||2)+1)});$('ywm').textContent='';draw()});
+  const tryIt=()=>{const v=norm($('yguess').value);if(!v)return;const o=st(),k=Math.max(2,o.wn||2);
+    if(sol.includes(v)){const pts=YPTS[k-1];put(x=>{x.wd=1;x.wp=pts});$('yguess').value='';draw();return}
+    $('yguess').value='';if(k<5){put(x=>{x.wn=k+1});draw();$('ywm').textContent='No, non è questa. Ecco un altro indizio.'}else{$('ywm').textContent='No, non è questa. Riprova!'}};
+  $('ytry').addEventListener('click',tryIt);$('yguess').addEventListener('keydown',e=>{if(e.key==='Enter')tryIt()});
+  $('ygive').addEventListener('click',()=>{put(x=>{x.wd=1;x.wp=0});draw()});
+  draw();
+}
+initY(d);
+new ResizeObserver(tell).observe(document.body);window.addEventListener('load',tell);tell();
+</script>
+</body>
+</html>

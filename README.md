@@ -71,7 +71,8 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 | File | Cosa contiene |
 |---|---|
 | `index.html` | La pagina principale: grotta, presentazione, orari e i nove giorni con tutti i testi. |
-| `bambini-16.html` … `bambini-24.html` | La sezione «Per i ragazzi» di ogni giorno: vignetta, gesto, Vangelo, quiz. Si apre dentro la pagina principale. |
+| `bambini/` | Cartella con `bambini-16.html` … `bambini-24.html`: la sezione «Per i ragazzi» di ogni giorno (vignetta, gesto, Vangelo, quiz). Si apre dentro la pagina principale. |
+| `giovani/` | Cartella con `giovani-16.html` … `giovani-24.html`: la sezione «Per giovani e adolescenti» di ogni giorno (domanda, disegno, Tabù, parola nascosta). Si apre dentro la pagina principale. |
 | `grotta-stilizzata.html` | La grotta da sola, con un cursore che simula le sere dal 16 al 24 e un pulsante che mostra tutta la novena in pochi secondi. Serve per presentarla, per esempio proiettata in chiesa. |
 | `anteprima.jpg` | L’immagine che compare quando si condivide il link (vedi «L’anteprima del link»). |
 | `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel» (3:59). |
@@ -178,11 +179,11 @@ Cose da sapere:
 | `l` | Le tre invocazioni della preghiera, scritte per intero |
 | `c` | Il piccolo impegno |
 
-**Il riquadro per giovani e adolescenti** è in `index.html`, nella lista `const G={ … }`. Per ogni giorno: `q` è la domanda, `tb` le tre parole vietate del Tabù, `w` la parola nascosta (la prima è quella mostrata come soluzione, le altre sono forme accettate, per esempio il plurale), `i` i cinque indizi, dal più difficile al più facile. Maiuscole, accenti e articoli («la», «il»…) non contano quando si controlla la risposta.
+**La sezione per giovani e adolescenti** è in `giovani/giovani-NN.html`. I testi del giorno sono in una sola riga, `const g={ … }`, verso la fine del file: `q` è la domanda, `tb` le tre parole vietate del Tabù, `w` la parola nascosta (la prima è quella mostrata come soluzione, le altre sono forme accettate, per esempio il plurale), `i` i cinque indizi, dal più difficile al più facile. Maiuscole, accenti e articoli («la», «il»…) non contano quando si controlla la risposta.
 
 **La parola dei ragazzi sulle pietre** è nella lista `const KN={ … }` di `index.html`.
 
-**La sezione dei ragazzi** è in `bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
+**La sezione dei ragazzi** è in `bambini/bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
 
 **L’audio delle storie** non c’è ancora. Quando ci saranno i file MP3, basta aggiungerli alla cartella e sostituire nel codice il riquadro «La storia del giorno» con un lettore audio.
 
@@ -225,6 +226,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - ✅ **Dal 16 al 23 il Vangelo della messa del giorno; il 24 lo stesso brano della pagina dei giovani e degli adulti** (Lc 2,8-12), con un riassunto semplice.
 
 ### Il riquadro per giovani e adolescenti
+- File: ✅ **nove pagine, `giovani/giovani-16.html` … `giovani-24.html`**, che si aprono dentro il riquadro come quelle dei ragazzi (che ora sono nella cartella `bambini/`). In alternativa un solo file `giovani/giovani.js` con i testi dei nove giorni; prima ancora tutto era dentro `index.html`.
 - Posizione: ✅ **dopo «Un piccolo impegno»**, prima di «Per i ragazzi». In alternativa subito dopo la "Magnifica Humanitas".
 - Per chi: ✅ **giovani e adolescenti**, con il titolo «Per giovani e adolescenti». Le altre proposte erano un riquadro per tutti (adulti, giovani e adolescenti) chiamato «Mettiti in gioco» o «Per pensare e giocare».
 - Contenuto: ✅ **domanda, disegno, Tabù e parola nascosta, tutti ogni giorno**. Idee proposte e non scelte: una sfida del giorno, un testimone giovane (per esempio Carlo Acutis o Pier Giorgio Frassati), la "Magnifica Humanitas" spiegata in parole semplici, un audio di un giovane della comunità; e la possibilità di proporre una sola attività diversa ogni sera.
