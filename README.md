@@ -102,7 +102,7 @@ Ogni giorno si apre **all’ora della novena in chiesa di quel giorno**:
 
 Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con ora e chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio, per esempio «Questa parola si apre Sabato 19 dicembre alle 18:00». Se la pagina è aperta all’ora della novena, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
 
-Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `const LUOGO={ … }`.
+Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `const LUOGO={ … }`. I nomi delle chiese sono scritti «chiesa di S. Francesco di Paola» e «chiesa di S. Paolo», con la minuscola.
 
 L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può aprire prima i giorni: per una novena è un limite accettabile.
 
@@ -244,7 +244,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
 
 ### Presentazione e orari dal 16 dicembre
-- ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, Chiesa di…». In alternativa: tutto aperto come prima del 16.
+- ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, chiesa di…». In alternativa: tutto aperto come prima del 16.
 
 ### Il titolo del riquadro audio
 - ✅ **«Una voce della Comunità»**, perché a parlare è una persona della parrocchia. Prima era «La storia del giorno». Le altre proposte: «La testimonianza del giorno», oppure «Ascolta» seguito dal nome di chi parla (solo con il suo consenso).

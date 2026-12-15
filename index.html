@@ -138,15 +138,15 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
     <h2 id="calh">Ci incontriamo</h2>
     <p class="tonight" id="tonight" hidden></p>
     <ul id="calist">
-      <li><span>Mercoledì 16</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Giovedì 17</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Venerdì 18</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Sabato 19</span><span>ore 18:00</span><span>Chiesa di S. Paolo</span></li>
-      <li><span>Domenica 20</span><span>ore 18:00</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Lunedì 21</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Martedì 22</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Mercoledì 23</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
-      <li><span>Giovedì 24</span><span>ore 23:30</span><span>Chiesa di S. Francesco di Paola</span></li>
+      <li><span>Mercoledì 16</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Giovedì 17</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Venerdì 18</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Sabato 19</span><span>ore 18:00</span><span>chiesa di S. Paolo</span></li>
+      <li><span>Domenica 20</span><span>ore 18:00</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Lunedì 21</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Martedì 22</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Mercoledì 23</span><span>ore 19:30</span><span>chiesa di S. Francesco di Paola</span></li>
+      <li><span>Giovedì 24</span><span>ore 23:30</span><span>chiesa di S. Francesco di Paola</span></li>
     </ul>
     <button type="button" class="btn morebtn" id="calbtn" aria-controls="calist" aria-expanded="true" hidden>Orari della Novena</button>
   </div>
@@ -323,7 +323,7 @@ const WD={16:'Mercoledì',17:'Giovedì',18:'Venerdì',19:'Sabato',20:'Domenica',
 const svg=document.getElementById('arch'),card=document.getElementById('card'),sel=document.getElementById('simday'),toast=document.getElementById('toast');
 /* ogni pietra si apre all'ora della novena in chiesa di quel giorno */
 const ORA={16:'19:30',17:'19:30',18:'19:30',19:'18:00',20:'18:00',21:'19:30',22:'19:30',23:'19:30',24:'23:30'};
-const LUOGO={16:'Chiesa di S. Francesco di Paola',17:'Chiesa di S. Francesco di Paola',18:'Chiesa di S. Francesco di Paola',19:'Chiesa di S. Paolo',20:'Chiesa di S. Francesco di Paola',21:'Chiesa di S. Francesco di Paola',22:'Chiesa di S. Francesco di Paola',23:'Chiesa di S. Francesco di Paola',24:'Chiesa di S. Francesco di Paola'};
+const LUOGO={16:'chiesa di S. Francesco di Paola',17:'chiesa di S. Francesco di Paola',18:'chiesa di S. Francesco di Paola',19:'chiesa di S. Paolo',20:'chiesa di S. Francesco di Paola',21:'chiesa di S. Francesco di Paola',22:'chiesa di S. Francesco di Paola',23:'chiesa di S. Francesco di Paola',24:'chiesa di S. Francesco di Paola'};
 const calcDay=()=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth();if(y<2026||(y===2026&&m<11))return 0;if(y>2026||t.getDate()>=25)return 31;for(let n=24;n>=16;n--){const [h,mi]=ORA[n].split(':').map(Number);if(t>=new Date(2026,11,n,h,mi))return n}return 0};
 let realDay=calcDay();
 const preview=location.hash==='#anteprima';
