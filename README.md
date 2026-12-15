@@ -117,6 +117,8 @@ Non c’è una classifica tra ragazzi e non si raccolgono nomi o dati personali.
 
 Allo stesso modo restano sul telefono le risposte, i disegni e i punti del riquadro «Per giovani e adolescenti». Questi punti sono separati da quelli del quiz dei ragazzi e si sommano sui nove giorni.
 
+I punti si vedono nell’intestazione di ciascun riquadro, anche prima di aprirlo: «I tuoi punti» nel riquadro dei ragazzi (somma dei quiz di tutti i giorni) e in quello per giovani e adolescenti. Si aggiornano subito, mentre si gioca.
+
 ### La musica di sottofondo
 I telefoni e i browser non lasciano partire la musica appena si apre un link, quindi parte **al primo tocco sulla pagina**. Suona la base strumentale di «Astro del ciel» (cartella `musica`), che ricomincia quando finisce, al 40% del volume.
 

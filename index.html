@@ -182,7 +182,7 @@ details p{margin:0 0 14px;font-size:16px}
 .canto{font-size:15px;color:var(--soft);margin-top:18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .yb{margin-top:14px;border-radius:16px;padding:18px;background:linear-gradient(135deg,#1d2b4a,#2f1646);color:#fffaf0;border:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
-.yb h3{color:#fff;font-size:22px}
+.yb h3{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;color:#fff}
 .yb p{margin:2px 0 0;font-size:16px}
 .yb .ypts{color:var(--gold);font-weight:600}
 .ybtn{background:var(--gold);color:#22182c;border:0}
@@ -215,6 +215,7 @@ details p{margin:0 0 14px;font-size:16px}
 .kids{margin-top:14px;border:3px solid #22182c;border-radius:16px;padding:18px;background:#ffd166;color:#22182c;box-shadow:4px 4px 0 #22182c;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
 .kids h3{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;color:#43205f}
 .kids p{margin:2px 0 0;font-size:16px}
+.kids .kpts{font-weight:700;color:#43205f}
 .kbtn{background:#43205f;color:#fff;border:3px solid #22182c;box-shadow:3px 3px 0 #22182c}
 .kframe[hidden]{display:none!important}
 .kframe{display:block;width:100%;min-height:640px;border:3px solid #22182c;border-radius:14px;margin-top:14px;background:#fbf7ff}
@@ -472,7 +473,7 @@ function render(d){
   <section class="sec"><h3>Preghiera</h3><p class="prayer">${d.l.join('<br>')}</p><p>Padre nostro.</p></section>
   <div class="segno"><h3>Un piccolo impegno</h3><p>${d.c}</p></div>
   ${G[d.n]?ybox(d):''}
-  ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" title="Per i ragazzi" hidden></iframe>`:''}
+  ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p><p class="kpts">I tuoi punti: <span id="kpts">0</span></p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" title="Per i ragazzi" hidden></iframe>`:''}
   <div class="acts">
     <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
     <button class="btn" data-go="${prev?prev.n:''}" ${prev?'':'disabled'}>Giorno prima</button>
@@ -480,6 +481,7 @@ function render(d){
   </div>`;
   card.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(!n)return;if(isOpen(n))open(n,true);else locked(n)}));
   if(G[d.n])initY(d);
+  updPts();
   const kb=document.getElementById('kidsbtn');
   if(kb)kb.addEventListener('click',()=>{const f=document.getElementById('kidsframe'),show=f.hidden;if(show&&!f.getAttribute('src'))f.setAttribute('src','bambini-'+cur+'.html');f.hidden=!show;kb.textContent=show?'Chiudi':'Apri';kb.setAttribute('aria-expanded',show);if(show)setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),150)});
   anim();
@@ -500,10 +502,14 @@ function start(){
 }
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#giorno-(\d+)$/);if(m&&+m[1]!==cur)open(+m[1])});
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
-window.addEventListener('message',e=>{const f=document.getElementById('kidsframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.kidsH)f.style.height=(e.data.kidsH+6)+'px'});
+window.addEventListener('message',e=>{const f=document.getElementById('kidsframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.kidsH)f.style.height=(e.data.kidsH+6)+'px';if(f&&e.source===f.contentWindow)updPts()});
 start();
 setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start();if(d>=16&&d<=24)say('È stata scoperta la parola di oggi')}}},30000);
 
+/* punti mostrati nei riquadri: quiz dei ragazzi (novena-punti) e giovani (novena-giovani), sommati su tutti i giorni */
+function updPts(){const k=document.getElementById('kpts');if(k){let t=0;try{const P=JSON.parse(localStorage.getItem('novena-punti')||'{}');for(const d in P)for(const v of Object.values(P[d].pts||{}))t+=v}catch(e){}k.textContent=t}
+  const y=document.getElementById('ytot');if(y)y.textContent=ytot(yload())}
+window.addEventListener('storage',e=>{if(!e.key||e.key==='novena-punti'||e.key==='novena-giovani')updPts()});
 /* ===== Per giovani e adolescenti ===== */
 
 function yload(){try{return JSON.parse(localStorage.getItem('novena-giovani'))||{}}catch(e){return {}}}
