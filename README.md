@@ -74,8 +74,9 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 | `bambini/` | Cartella con `bambini-16.html` … `bambini-24.html`: la sezione «Per i ragazzi» di ogni giorno (vignetta, gesto, Vangelo, quiz). Si apre dentro la pagina principale. |
 | `giovani/` | Cartella con `giovani-16.html` … `giovani-24.html`: la sezione «Per gli adolescenti e i giovani» di ogni giorno (domanda, disegno, Tabù, parola nascosta). Si apre dentro la pagina principale. |
 | `grotta-stilizzata.html` | La grotta da sola, con un cursore che simula le sere dal 16 al 24 e un pulsante che mostra tutta la novena in pochi secondi. Serve per presentarla, per esempio proiettata in chiesa. |
+| `favicon.png`, `apple-touch-icon.png` | Il logo dell’Unità pastorale come icona: piccola nella scheda del browser (48×48) e grande quando si aggiunge la pagina alla schermata Home del telefono (180×180, su fondo crema). Sono collegate in tutte le pagine. |
 | `anteprima.jpg` | L’immagine che compare quando si condivide il link (vedi «L’anteprima del link»). |
-| `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel» (3:59). |
+| `musica/astro-del-ciel.mp3` | Base strumentale di «Astro del ciel», accorciata a 3:54: tolti i primi 2,5 secondi e gli ultimi 3, che erano silenzio, così parte subito e ricomincia senza pause. |
 | `audio/` | Cartella per gli audio dei nove giorni (`giorno-16.mp3` … `giorno-24.mp3`), da aggiungere man mano. Le istruzioni sono in `audio/LEGGIMI.md`. |
 | `README.md` | Questo documento. |
 | `.gitignore` | Esclude dal repository i file di sistema (per esempio `.DS_Store`). |
@@ -239,7 +240,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 
 ### Musica di sottofondo
 Mentre suona la storia del giorno:
-- ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa la storia o si cambia giorno). Se qualcuno aveva spento la musica, resta spenta.
+- ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa la storia o si cambia giorno). Alla fine della storia la musica parte anche se prima non suonava. Se qualcuno aveva spento la musica con il pulsante, resta spenta.
 - La musica si abbassa durante la storia. Scartata: su iPhone il volume spesso non si può cambiare dalla pagina.
 - La musica si ferma e non riparte.
 

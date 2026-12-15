@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Novena di Natale 2026</title>
 <meta name="description" content="Dal 16 al 24 dicembre. Unità pastorale SS. Salvatore - S. Paolo, Nicosia. Ogni giorno si scopre una nuova parola.">
 <meta property="og:type" content="website">
@@ -230,6 +232,7 @@ details p{margin:0 0 14px;font-size:16px}
 .foot .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px}
 .foot b{color:#fff;display:block;font-family:Lora,serif;font-size:18px}
 .foot p{margin:4px 0 0}
+.foot .in{padding-bottom:76px}
 </style>
 <footer class="foot band">
   <div class="in">
@@ -514,7 +517,8 @@ function yesc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
   const OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SP+'<path d="m23 9-6 6M17 9l6 6"/></svg>';
   let i=0,want=true,armed=true,resume=false,voce=false;
   document.addEventListener('play',e=>{if(e.target!==a&&e.target.tagName==='AUDIO'&&!a.paused){voce=true;a.pause()}},true);
-  const dopo=e=>{if(e.target!==a&&e.target.tagName==='AUDIO'&&voce){voce=false;if(want)a.play().catch(()=>{})}};
+  /* alla fine della storia la musica parte comunque, se non è stata spenta con il pulsante */
+  const dopo=e=>{if(e.target===a||e.target.tagName!=='AUDIO')return;const fine=e.type==='ended';if(!voce&&!fine)return;voce=false;if(want){disarm();play().catch(()=>{})}};
   document.addEventListener('pause',dopo,true);document.addEventListener('ended',dopo,true);
   document.addEventListener('voce-fine',()=>{if(voce){voce=false;if(want)a.play().catch(()=>{})}});
   try{if(localStorage.getItem('novena-musica')==='off')want=false}catch(e){}
