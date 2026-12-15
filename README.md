@@ -44,7 +44,7 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 1. la data («I giorno - Mercoledì 16 dicembre»);
 2. una piccola pietra con la parola chiave;
 3. il titolo grande e il sottotitolo;
-4. lo spazio per **l’audio** di una storia della comunità (per ora vuoto);
+4. **l’audio** della storia del giorno, registrato da qualcuno della comunità, con il pulsante play/pausa, la barra per andare avanti o indietro e la durata. Il riquadro compare solo nei giorni in cui l’audio c’è;
 5. **la Parola** del giorno, per intero;
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
@@ -185,7 +185,7 @@ Cose da sapere:
 
 **La sezione dei ragazzi** è in `bambini/bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
 
-**L’audio delle storie** non c’è ancora. Quando ci saranno i file MP3, basta aggiungerli alla cartella e sostituire nel codice il riquadro «La storia del giorno» con un lettore audio.
+**L’audio delle storie** va nella cartella `audio`, con il nome `giorno-16.mp3` … `giorno-24.mp3`. Non serve toccare il codice: la pagina cerca da sola il file del giorno e mostra il riquadro solo se lo trova. Se il file manca, il riquadro non si vede. Gli audio ricevuti in altri formati (per esempio .ogg o .mpeg da WhatsApp) vanno convertiti in MP3: quelli del 16 e del 20 sono stati convertiti in MP3 mono a 96 kbps, con il volume uniformato.
 
 ## Le scelte fatte e le alternative
 
@@ -233,10 +233,16 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Disegno: ✅ **sul telefono**, col dito. In alternativa su carta, da portare in chiesa la sera del 24.
 - Gioco delle parole: ✅ **Tabù scritto** (scrivere come si spiegherebbe la parola senza usarla e senza tre parole vietate, con controllo automatico). Prima versione: Tabù a voce, con il solo pulsante «Fatto!». In alternativa: scrivere una frase che contenga tre parole date.
 - Parola nascosta: ✅ **si parte con due indizi scoperti, poi uno alla volta: 50, 40, 30, 20 punti**. Prima versione: si partiva da un indizio (50, 40, 30, 20, 10). In alternativa tutti e cinque gli indizi subito e tre tentativi (30, 20, 10). Il gioco si ispira alla «ghigliottina» televisiva, ma nella pagina si chiama «La parola nascosta». La soluzione non è la parola del giorno, che è già scritta sulla pietra e nel titolo.
+- Titoli delle quattro parti: ✅ **nessun titolo**, ogni parte si apre con la sua prima frase e ha in alto a destra un’etichetta con i punti. Prima c’erano «La domanda», «Disegna la parola», «Tabù» e «La parola nascosta»; erano state proposte anche altre combinazioni, per esempio «E tu?», «Disegnalo tu», «Parole vietate», «Indovina la parola».
 - Punti per domanda, disegno e Tabù: ✅ **10 ciascuno, per averlo fatto**. In alternativa nessun punto.
 - Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
 
 ### Musica di sottofondo
+Mentre suona la storia del giorno:
+- ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa la storia o si cambia giorno). Se qualcuno aveva spento la musica, resta spenta.
+- La musica si abbassa durante la storia. Scartata: su iPhone il volume spesso non si può cambiare dalla pagina.
+- La musica si ferma e non riparte.
+
 Quando parte:
 - ✅ **Al primo tocco sulla pagina**, con un pulsante tondo in basso a sinistra per spegnerla e riaccenderla.
 
@@ -268,7 +274,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio delle storie**: da registrare e inserire.
+- **Audio delle storie**: inseriti il 16 (Cristina) e il 20 (Clelia); mancano 17, 18, 19, 21, 22, 23 e 24.
 - **Per gli adolescenti e i giovani**: rivedere le domande, le parole del Tabù e le parole nascoste con i loro indizi.
 
 ## Diritti

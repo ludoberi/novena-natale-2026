@@ -6,7 +6,7 @@
 <title>Per gli adolescenti e i giovani, 21 dicembre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&family=Bangers&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&family=Comic+Neue:wght@400;700&family=Bangers&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15111a);--ink:light-dark(#1c1622,#efe9f3);--soft:light-dark(#62586d,#b8aec2);--wine:light-dark(#43205f,#331849);--wine2:light-dark(#2f1646,#241035);--stone:#f3e7c6;--gold:#e9b949;--dawn:#fbf3dc;--line:light-dark(#e9e2ef,#2e2638);--panel:light-dark(#faf7fc,#1f1926)}
 *{box-sizing:border-box}
@@ -27,6 +27,17 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 .yp h4{font-size:19px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .yp h4 small{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);white-space:nowrap}
 .yp h4 small.ok{color:#2e8b57}
+.top{background:#43205f;color:#fffaf0;padding:22px 16px 30px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);font-family:"Comic Neue","Trebuchet MS",sans-serif}
+.top h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0;font-size:clamp(24px,3vw,30px);color:#ffd166;text-shadow:2px 2px 0 #22182c}
+.top .kt{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 #22182c;margin:6px 0 0}
+.top .ks{font-size:18px;font-weight:700;line-height:1.5;margin:10px 0 0;max-width:36em}
+.top .kw{display:inline-block;background:#ffd166;color:#22182c;border:2px solid #22182c;border-radius:8px;padding:0 10px;margin-right:8px;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.03em;box-shadow:2px 2px 0 #22182c;transform:rotate(-2deg)}
+.top .kd{font-size:15px;color:#e6dcf0;margin:6px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fffaf0;color:#22182c;border:3px solid #22182c;border-radius:999px;padding:4px 16px 4px 6px;font-weight:700;font-size:18px;box-shadow:3px 3px 0 #22182c}
+.badge svg{width:34px;height:34px}
+.ytag{display:flex;justify-content:flex-end;margin:0 0 6px}
+.ytag small{font:700 13px "Source Sans 3",sans-serif;color:#43205f;background:#ffe3a0;border:1px solid #e9b949;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ytag small.ok{color:#fff;background:#2e8b57;border-color:#2e8b57}
 .yp p{margin:4px 0 8px}
 .yq{font-size:18px;font-style:italic}
 .yp textarea,.yp input[type=text]{width:100%;box-sizing:border-box;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -50,21 +61,27 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 </style>
 </head>
 <body>
-<div class="yhead"><p class="kt">Comunione</p><p class="kd">Lunedì 21 dicembre · I tuoi punti: <b id="ytot">0</b></p></div>
+<header class="top">
+  <h1>Per gli adolescenti e i giovani</h1>
+  <p class="kt">Uomini eucaristici</p>
+  <p class="ks"><span class="kw">Comunione</span> Fermati un momento e prenditi del tempo per te. Ogni sera un passo verso il Natale: Dio si è fatto uomo per insegnarci a essere davvero uomini e donne.</p>
+  <p class="kd">Lunedì 21 dicembre</p>
+  <div class="badge" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20,2 l5.3,11 12,1.7 -8.7,8.4 2.1,12 -10.7,-5.7 -10.7,5.7 2.1,-12 -8.7,-8.4 12,-1.7z" fill="#ffd166" stroke="#22182c" stroke-width="2.5" stroke-linejoin="round"/></svg><span>I tuoi punti: <b id="ytot">0</b></span></div>
+</header>
 <div class="ybody" id="ybody">
-    <div class="yp"><h4>La domanda <small id="yqs">10 punti</small></h4><p class="yq">Che cosa vuol dire per te essere «una sola cosa» con gli altri, senza smettere di essere te stesso?</p>
+    <div class="yp"><div class="ytag"><small id="yqs">10 punti</small></div><p class="yq">Che cosa vuol dire per te essere «una sola cosa» con gli altri, senza smettere di essere te stesso?</p>
       <label class="sr" for="yans">La tua risposta</label><textarea id="yans" placeholder="Scrivi qui la tua risposta. Resta solo sul tuo telefono."></textarea>
       <div class="yrow"><button class="btn sm" id="yqsave" type="button">Salva la risposta</button></div><p class="ymsg" id="yqm" role="status"></p></div>
-    <div class="yp"><h4>Disegna la parola <small id="yds">10 punti</small></h4><p>Disegna una scena che per te racconta la parola <span class="tword">Comunione</span>.</p>
+    <div class="yp"><div class="ytag"><small id="yds">10 punti</small></div><p>Disegna una scena che per te racconta la parola <span class="tword">Comunione</span>.</p>
       <canvas class="ycv" id="ycv" width="800" height="600" aria-label="Spazio per disegnare"></canvas>
       <div class="yrow" id="ycols"></div>
       <div class="yrow"><button class="btn sm" id="ythin" type="button">Sottile</button><button class="btn sm on" id="ythick" type="button">Spesso</button><button class="btn sm" id="yrub" type="button">Gomma</button><button class="btn sm" id="yclr" type="button">Cancella tutto</button></div>
       <div class="yrow"><button class="btn sm" id="ydone" type="button">Ho finito</button><button class="btn sm" id="yshare" type="button">Salva o condividi</button></div><p class="ymsg" id="ydm" role="status"></p></div>
-    <div class="yp"><h4>Tabù <small id="yts">10 punti</small></h4><p>Se dovessi spiegare a qualcuno la parola <span class="tword">Comunione</span> senza usarla e senza usare queste tre parole, che cosa scriveresti?</p>
+    <div class="yp"><div class="ytag"><small id="yts">10 punti</small></div><p>Se dovessi spiegare a qualcuno la parola <span class="tword">Comunione</span> senza usarla e senza usare queste tre parole, che cosa scriveresti?</p>
       <div class="tabu"><span>insieme</span><span>unità</span><span>eucaristia</span></div>
       <label class="sr" for="ytx">La tua spiegazione</label><textarea id="ytx" placeholder="Scrivi qui la tua spiegazione."></textarea>
       <div class="yrow"><button class="btn sm" id="ytdone" type="button">Fatto!</button></div><p class="ymsg" id="ytm" role="status"></p></div>
-    <div class="yp"><h4>La parola nascosta <small id="yws">fino a 50 punti</small></h4><p>Cinque indizi nascondono una parola legata a <span class="tword">Comunione</span>. Si parte con due indizi: meno indizi ti servono, più punti prendi.</p>
+    <div class="yp"><div class="ytag"><small id="yws">fino a 50 punti</small></div><p>Cinque indizi nascondono una parola legata a <span class="tword">Comunione</span>. Si parte con due indizi: meno indizi ti servono, più punti prendi.</p>
       <ul class="clues" id="yclues"></ul>
       <label class="sr" for="yguess">La tua risposta</label><input type="text" id="yguess" autocomplete="off" autocapitalize="off" placeholder="Scrivi la parola">
       <div class="yrow"><button class="btn sm" id="ytry" type="button">Prova</button><button class="btn sm" id="ymore" type="button">Un altro indizio</button><button class="btn sm" id="ygive" type="button" hidden>Mostra la soluzione</button></div><p class="ymsg" id="ywm" role="status"></p></div>
@@ -72,7 +89,7 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 </div>
 <script>
 const d={n:21,t:"Comunione"};
-const g={"q": "Che cosa vuol dire per te essere «una sola cosa» con gli altri, senza smettere di essere te stesso?", "tb": ["insieme", "unità", "eucaristia"], "w": ["pane"], "i": ["Forno", "Lievito", "Briciole", "Quotidiano", "Spezzare"]};
+const g={"q": "Che cosa vuol dire per te essere «una sola cosa» con gli altri, senza smettere di essere te stesso?", "tb": ["insieme", "unità", "eucaristia"], "w": ["pane"], "i": ["Grattugiato", "Pomodoro", "Quotidiano", "Briciole", "Spezzare"]};
 const YPTS=[50,50,40,30,20];
 /* la domanda e le parole vietate si leggono da g, così basta modificarle lì */
 document.querySelector('.yq').textContent=g.q;document.querySelector('.tabu').innerHTML=g.tb.map(w=>'<span>'+yesc(w)+'</span>').join('');
