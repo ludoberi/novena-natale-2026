@@ -56,8 +56,8 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 **Per giovani e adolescenti**, dentro ogni giorno, si apre con il pulsante «Apri» e ha quattro parti:
 - **la domanda** del giorno, con uno spazio per scrivere la risposta (10 punti quando si salva);
 - **disegna la parola**: uno spazio per disegnare col dito una scena che racconta la parola del giorno, con otto colori, tratto sottile o spesso, gomma, «Cancella tutto», «Ho finito» (10 punti) e «Salva o condividi», che salva l’immagine o la manda per esempio su WhatsApp;
-- **Tabù**: spiegare a voce la parola del giorno senza usare tre parole vietate; con «Fatto!» si prendono 10 punti;
-- **la parola nascosta**: cinque indizi, mostrati uno alla volta, nascondono una parola legata al tema del giorno. Si prendono 50 punti indovinando con il primo indizio, poi 40, 30, 20 e 10. Ogni risposta sbagliata mostra l’indizio successivo; dopo il quinto si può chiedere la soluzione, senza punti.
+- **Tabù**: «Se dovessi spiegare a qualcuno la parola del giorno senza usarla e senza usare queste tre parole, che cosa scriveresti?». Si scrive la spiegazione e si preme «Fatto!». Se il testo contiene la parola del giorno o una delle tre parole vietate, compare «Tabù!» con la parola usata e bisogna riscrivere; altrimenti si prendono 10 punti. Il controllo riconosce le parole esatte, non i plurali o le altre forme (per esempio «piccoli» al posto di «piccolo»);
+- **la parola nascosta**: cinque indizi nascondono una parola legata al tema del giorno. Si parte con due indizi scoperti, poi se ne scopre uno alla volta. Si prendono 50 punti indovinando con due indizi, 40 con tre, 30 con quattro e 20 con cinque. Ogni risposta sbagliata mostra l’indizio successivo; dopo il quinto si può chiedere la soluzione, senza punti.
 
 **Per i ragazzi** (pensato fino ai 10 anni circa), dentro ogni giorno:
 - il titolo e la frase della pietra dal sussidio dei ragazzi, con la parola chiave in un’etichetta gialla;
@@ -229,8 +229,8 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Per chi: ✅ **giovani e adolescenti**, con il titolo «Per giovani e adolescenti». Le altre proposte erano un riquadro per tutti (adulti, giovani e adolescenti) chiamato «Mettiti in gioco» o «Per pensare e giocare».
 - Contenuto: ✅ **domanda, disegno, Tabù e parola nascosta, tutti ogni giorno**. Idee proposte e non scelte: una sfida del giorno, un testimone giovane (per esempio Carlo Acutis o Pier Giorgio Frassati), la "Magnifica Humanitas" spiegata in parole semplici, un audio di un giovane della comunità; e la possibilità di proporre una sola attività diversa ogni sera.
 - Disegno: ✅ **sul telefono**, col dito. In alternativa su carta, da portare in chiesa la sera del 24.
-- Gioco delle parole: ✅ **Tabù** (spiegare la parola senza tre parole vietate). In alternativa: scrivere una frase che contenga tre parole date.
-- Parola nascosta: ✅ **indizi uno alla volta, 50, 40, 30, 20, 10 punti**. In alternativa tutti e cinque gli indizi subito e tre tentativi (30, 20, 10). Il gioco si ispira alla «ghigliottina» televisiva, ma nella pagina si chiama «La parola nascosta». La soluzione non è la parola del giorno, che è già scritta sulla pietra e nel titolo.
+- Gioco delle parole: ✅ **Tabù scritto** (scrivere come si spiegherebbe la parola senza usarla e senza tre parole vietate, con controllo automatico). Prima versione: Tabù a voce, con il solo pulsante «Fatto!». In alternativa: scrivere una frase che contenga tre parole date.
+- Parola nascosta: ✅ **si parte con due indizi scoperti, poi uno alla volta: 50, 40, 30, 20 punti**. Prima versione: si partiva da un indizio (50, 40, 30, 20, 10). In alternativa tutti e cinque gli indizi subito e tre tentativi (30, 20, 10). Il gioco si ispira alla «ghigliottina» televisiva, ma nella pagina si chiama «La parola nascosta». La soluzione non è la parola del giorno, che è già scritta sulla pietra e nel titolo.
 - Punti per domanda, disegno e Tabù: ✅ **10 ciascuno, per averlo fatto**. In alternativa nessun punto.
 - Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
 

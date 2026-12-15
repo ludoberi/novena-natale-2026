@@ -334,7 +334,7 @@ const G={
 23:{q:'Qual è l’ultima cosa che ti ha lasciato a bocca aperta? E quando ti sei stupito di Dio?',tb:['stupore','bello','wow'],w:['stella','stelle'],i:['Cadente','Notte','Cielo','Magi','Cometa']},
 24:{q:'Se Gesù nascesse oggi nella tua città, dove pensi che lo troveresti?',tb:['Natale','bambino','Dio'],w:['emmanuele','emanuele'],i:['Nome','Profezia','Isaia','Vergine','Dio con noi']}
 };
-const YPTS=[50,40,30,20,10];
+const YPTS=[50,50,40,30,20];
 const KIDS=[16,17,18,19,20,21,22,23,24];
 const POS={16:0,17:8,18:1,19:7,20:2,21:6,22:3,23:5,24:4};
 const WD={16:'Mercoledì',17:'Giovedì',18:'Venerdì',19:'Sabato',20:'Domenica',21:'Lunedì',22:'Martedì',23:'Mercoledì',24:'Giovedì'};
@@ -526,16 +526,18 @@ function ybox(d){const g=G[d.n];return `<div class="yb"><div><h3>Per giovani e a
       <div class="yrow" id="ycols"></div>
       <div class="yrow"><button class="btn sm" id="ythin" type="button">Sottile</button><button class="btn sm on" id="ythick" type="button">Spesso</button><button class="btn sm" id="yrub" type="button">Gomma</button><button class="btn sm" id="yclr" type="button">Cancella tutto</button></div>
       <div class="yrow"><button class="btn sm" id="ydone" type="button">Ho finito</button><button class="btn sm" id="yshare" type="button">Salva o condividi</button></div><p class="ymsg" id="ydm" role="status"></p></div>
-    <div class="yp"><h4>Tabù <small id="yts">10 punti</small></h4><p>Spiega a qualcuno la parola <span class="tword">${d.t}</span> senza usare queste tre parole. Chi ascolta deve indovinarla.</p>
+    <div class="yp"><h4>Tabù <small id="yts">10 punti</small></h4><p>Se dovessi spiegare a qualcuno la parola <span class="tword">${d.t}</span> senza usarla e senza usare queste tre parole, che cosa scriveresti?</p>
       <div class="tabu">${g.tb.map(w=>`<span>${w}</span>`).join('')}</div>
+      <label class="sr" for="ytx">La tua spiegazione</label><textarea id="ytx" placeholder="Scrivi qui la tua spiegazione."></textarea>
       <div class="yrow"><button class="btn sm" id="ytdone" type="button">Fatto!</button></div><p class="ymsg" id="ytm" role="status"></p></div>
-    <div class="yp"><h4>La parola nascosta <small id="yws">fino a 50 punti</small></h4><p>Cinque indizi nascondono una parola legata a <span class="tword">${d.t}</span>. Meno indizi ti servono, più punti prendi.</p>
+    <div class="yp"><h4>La parola nascosta <small id="yws">fino a 50 punti</small></h4><p>Cinque indizi nascondono una parola legata a <span class="tword">${d.t}</span>. Si parte con due indizi: meno indizi ti servono, più punti prendi.</p>
       <ul class="clues" id="yclues"></ul>
       <label class="sr" for="yguess">La tua risposta</label><input type="text" id="yguess" autocomplete="off" autocapitalize="off" placeholder="Scrivi la parola">
       <div class="yrow"><button class="btn sm" id="ytry" type="button">Prova</button><button class="btn sm" id="ymore" type="button">Un altro indizio</button><button class="btn sm" id="ygive" type="button" hidden>Mostra la soluzione</button></div><p class="ymsg" id="ywm" role="status"></p></div>
   </div>`}
 function initY(d){
   const n=d.n,g=G[n],$=id=>document.getElementById(id);
+  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z ]/g,' ').replace(/^ *(il|lo|la|l|i|gli|le|un|uno|una) +/,'').replace(/ +/g,' ').trim();
   let all=yload();const st=()=>{all=yload();return all[n]||(all[n]={})};
   const put=f=>{const o=st();f(o);all[n]=o;ysave(all);$('ytot').textContent=ytot(all)};
   $('ytot').textContent=ytot(all);
@@ -567,19 +569,21 @@ function initY(d){
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Il mio disegno: '+d.t});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('ydm').textContent='Immagine salvata.'},'image/png')});
   /* 3. tabù */
-  if(o0.tp)mark('yts','+10 fatto');
-  $('ytdone').addEventListener('click',()=>{let first=false;put(o=>{if(!o.tp){o.tp=1;first=true}});mark('yts','+10 fatto');$('ytm').textContent=first?'Bravo! +10 punti':'Lo hai già fatto: puoi rigiocare quando vuoi.'});
+  if(o0.tp)mark('yts','+10 fatto');if(o0.tx)$('ytx').value=o0.tx;
+  $('ytdone').addEventListener('click',()=>{const v=$('ytx').value.trim();if(v.length<3){$('ytm').textContent='Scrivi prima la tua spiegazione.';return}
+    const nv=' '+norm(v)+' ',ban=[d.t,...g.tb].filter(w=>nv.includes(' '+norm(w)+' '));
+    if(ban.length){$('ytm').textContent='Tabù! Hai usato: '+ban.join(', ')+'. Prova a dirlo in un altro modo.';return}
+    let first=false;put(o=>{o.tx=v;if(!o.tp){o.tp=1;first=true}});mark('yts','+10 fatto');$('ytm').textContent=first?'Bravo! +10 punti':'Spiegazione aggiornata.'});
   /* 4. parola nascosta */
-  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,' ').replace(/[^a-z ]/g,'').replace(/^(il|lo|la|l|i|gli|le|un|uno|una) +/,'').replace(/ +/g,' ').trim();
   const sol=g.w.map(norm);
-  function draw(){const o=st(),k=o.wn||1,done=o.wd;
+  function draw(){const o=st(),k=Math.max(2,o.wn||2),done=o.wd;
     $('yclues').innerHTML=g.i.map((c,j)=>j<k||done?`<li>${yesc(c)}</li>`:`<li class="no">indizio ${j+1}</li>`).join('');
     if(done){$('yguess').hidden=true;$('ytry').hidden=true;$('ymore').hidden=true;$('ygive').hidden=true;
       $('ywm').innerHTML=(o.wp?'Esatto! ':'')+`La parola era <span class="ysol">${yesc(g.w[0].toUpperCase())}</span>`+(o.wp?`: +${o.wp} punti`:'');
       if(o.wp)mark('yws','+'+o.wp+' fatto');else $('yws').textContent='0 punti';return}
     $('yws').textContent='vale '+YPTS[k-1]+' punti';$('ymore').hidden=k>=5;$('ygive').hidden=k<5}
-  $('ymore').addEventListener('click',()=>{put(o=>{o.wn=Math.min(5,(o.wn||1)+1)});$('ywm').textContent='';draw()});
-  const tryIt=()=>{const v=norm($('yguess').value);if(!v)return;const o=st(),k=o.wn||1;
+  $('ymore').addEventListener('click',()=>{put(o=>{o.wn=Math.min(5,Math.max(2,o.wn||2)+1)});$('ywm').textContent='';draw()});
+  const tryIt=()=>{const v=norm($('yguess').value);if(!v)return;const o=st(),k=Math.max(2,o.wn||2);
     if(sol.includes(v)){const pts=YPTS[k-1];put(x=>{x.wd=1;x.wp=pts});$('yguess').value='';draw();return}
     $('yguess').value='';if(k<5){put(x=>{x.wn=k+1});draw();$('ywm').textContent='No, non è questa. Ecco un altro indizio.'}else{$('ywm').textContent='No, non è questa. Riprova!'}};
   $('ytry').addEventListener('click',tryIt);$('yguess').addEventListener('keydown',e=>{if(e.key==='Enter')tryIt()});
