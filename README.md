@@ -108,8 +108,8 @@ L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può apri
 
 ### Presentazione e orari dal 16 dicembre
 Fino al 15 dicembre «La Novena» e «Ci incontriamo» sono aperte per intero. Dal 16 dicembre, per lasciare spazio alla parola del giorno:
-- di «La Novena» resta la prima frase, con il pulsante **«Scopri di più»** che apre il resto (e poi diventa «Mostra meno»);
-- di «Ci incontriamo» resta la riga di stasera, per esempio «Stasera ore 18:00, Chiesa di S. Paolo», con il pulsante **«Orari della Novena»** che apre l’elenco completo.
+- di «La Novena» resta la prima frase, seguita dal link sottolineato **«Scopri di più…»** che apre il resto (e poi diventa «Mostra meno»);
+- al posto di «Ci incontriamo» resta solo il pulsante **«Orari della Novena»**, che apre il titolo e l’elenco completo (e poi diventa «Nascondi gli orari»).
 
 ### L’anteprima per gli organizzatori
 Aggiungendo `#anteprima` alla fine del link compare una tendina che simula le date e permette di vedere tutti i giorni in anticipo. Con la pagina pubblica, chiunque abbia questo link può usarla.
@@ -244,7 +244,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Punteggio: ✅ **separato** da quello del quiz dei ragazzi. In alternativa un solo punteggio.
 
 ### Presentazione e orari dal 16 dicembre
-- ✅ **Chiusi dietro un pulsante, con la prima frase e la riga di stasera sempre visibili.** In alternativa: tutto aperto come prima del 16, oppure gli orari chiusi del tutto, senza la riga di stasera.
+- ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, Chiesa di…». In alternativa: tutto aperto come prima del 16.
 
 ### Musica di sottofondo
 Mentre suona la storia del giorno:

@@ -90,7 +90,9 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .how h2{font-size:28px;color:#3a2450;margin-bottom:6px}
 .how p{margin:0 0 10px}
 .cal2{margin-top:22px}
-#presmore[hidden],#calist[hidden],.tonight[hidden],.morebtn[hidden]{display:none}
+#presmore[hidden],#calist[hidden],#calh[hidden],.tonight[hidden],.morebtn[hidden],.linkbtn[hidden]{display:none}
+.linkbtn{background:none;border:0;padding:4px 0;min-height:44px;font:600 16.5px "Source Sans 3",sans-serif;color:#3a2450;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .how .morebtn{margin-top:6px;background:#fffaf0;border:2px solid #3a2450;color:#3a2450}
 .tonight{font-size:17px;padding:10px 14px;border-radius:12px;background:#fffaf0;border:1px solid rgba(58,36,80,.25)}
 .tonight b{color:#3a2450}
@@ -130,10 +132,10 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
     <p>Vivere cercando, attendendo, interrogando, desiderando è il modo migliore, ma anche l’unico, per trovare Dio. Un Dio che scopriamo essere Lui a venirci incontro, a correrci dietro perché non sa stare senza di noi.</p>
     <p>Il conto alla rovescia della novena di Natale è un bell’esercizio a cui possiamo dedicarci, per scorgere la presenza di un Dio piccolo, semplice, che ci viene incontro per stare con noi.</p>
     </div>
-    <button type="button" class="btn morebtn" id="presbtn" aria-controls="presmore" aria-expanded="true" hidden>Scopri di più</button>
+    <button type="button" class="linkbtn" id="presbtn" aria-controls="presmore" aria-expanded="true" hidden>Scopri di più</button>
   </div>
   <div class="how cal2" id="cal">
-    <h2>Ci incontriamo</h2>
+    <h2 id="calh">Ci incontriamo</h2>
     <p class="tonight" id="tonight" hidden></p>
     <ul id="calist">
       <li><span>Mercoledì 16</span><span>ore 19:30</span><span>Chiesa di S. Francesco di Paola</span></li>
@@ -480,12 +482,12 @@ function open(n,scroll){
 /* dal 16 dicembre la presentazione e gli orari si chiudono: restano la prima frase, la riga di stasera e i pulsanti per aprire il resto */
 function compactIntro(){
   const on=upTo()>=16,pm=document.getElementById('presmore'),pb=document.getElementById('presbtn'),cl=document.getElementById('calist'),cb=document.getElementById('calbtn'),tn=document.getElementById('tonight');
-  pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più';cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
+  pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più…';document.getElementById('calh').hidden=on;cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
   const t=new Date(),oggi=sim??((t.getFullYear()===2026&&t.getMonth()===11)?t.getDate():0);
-  if(on&&ORA[oggi]){tn.hidden=false;tn.innerHTML=`<b>Stasera</b> ore ${ORA[oggi]}, ${LUOGO[oggi]}`}else tn.hidden=true;
+  tn.hidden=true;
 }
-document.getElementById('presbtn').addEventListener('click',e=>{const m=document.getElementById('presmore'),o=m.hidden;m.hidden=!o;e.currentTarget.textContent=o?'Mostra meno':'Scopri di più';e.currentTarget.setAttribute('aria-expanded',o)});
-document.getElementById('calbtn').addEventListener('click',e=>{const m=document.getElementById('calist'),o=m.hidden;m.hidden=!o;e.currentTarget.textContent=o?'Nascondi gli orari':'Orari della Novena';e.currentTarget.setAttribute('aria-expanded',o)});
+document.getElementById('presbtn').addEventListener('click',e=>{const m=document.getElementById('presmore'),o=m.hidden;m.hidden=!o;e.currentTarget.textContent=o?'Mostra meno':'Scopri di più…';e.currentTarget.setAttribute('aria-expanded',o)});
+document.getElementById('calbtn').addEventListener('click',e=>{const m=document.getElementById('calist'),o=m.hidden;m.hidden=!o;document.getElementById('calh').hidden=!o;e.currentTarget.textContent=o?'Nascondi gli orari':'Orari della Novena';e.currentTarget.setAttribute('aria-expanded',o)});
 function start(){
   compactIntro();
   const up=upTo();
