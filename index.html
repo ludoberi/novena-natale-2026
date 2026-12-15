@@ -474,8 +474,8 @@ setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start
 function updPts(){const k=document.getElementById('kpts');if(k){let t=0;try{const P=JSON.parse(localStorage.getItem('novena-punti')||'{}');for(const d in P)for(const v of Object.values(P[d].pts||{}))t+=v}catch(e){}k.textContent=t}
   const y=document.getElementById('ytot');if(y)y.textContent=ytot(yload())}
 window.addEventListener('storage',e=>{if(!e.key||e.key==='novena-punti'||e.key==='novena-giovani')updPts()});
-/* ===== Per giovani e adolescenti: header nella pagina, contenuto in giovani/giovani-NN.html ===== */
-function ybox(d){return `<div class="yb"><div><h3>Per giovani e adolescenti</h3><p>Una domanda, un disegno e due giochi a punti.</p><p class="ypts">I tuoi punti: <span id="ytot">0</span></p></div><button class="btn ybtn" id="ybtn" type="button" aria-expanded="false" aria-controls="giovaniframe">Apri</button></div><iframe class="gframe" id="giovaniframe" title="Per giovani e adolescenti" hidden></iframe>`}
+/* ===== Per gli adolescenti e i giovani: header nella pagina, contenuto in giovani/giovani-NN.html ===== */
+function ybox(d){return `<div class="yb"><div><h3>Per gli adolescenti e i giovani</h3><p>Una domanda, un disegno e due giochi a punti.</p><p class="ypts">I tuoi punti: <span id="ytot">0</span></p></div><button class="btn ybtn" id="ybtn" type="button" aria-expanded="false" aria-controls="giovaniframe">Apri</button></div><iframe class="gframe" id="giovaniframe" title="Per gli adolescenti e i giovani" hidden></iframe>`}
 
 
 function yload(){try{return JSON.parse(localStorage.getItem('novena-giovani'))||{}}catch(e){return {}}}
