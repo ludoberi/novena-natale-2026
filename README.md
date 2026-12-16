@@ -49,6 +49,7 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
+   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16): schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
 9. il riquadro **Per gli adolescenti e i giovani** (vedi sotto);
 10. il riquadro **Per i ragazzi** (vedi sotto);
 11. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
@@ -187,6 +188,8 @@ Cose da sapere:
 
 **La sezione per gli adolescenti e i giovani** è in `giovani/giovani-NN.html`. I testi del giorno sono in una sola riga, `const g={ … }`, verso la fine del file: `q` è la domanda, `tb` le tre parole vietate del Tabù, `w` la parola nascosta (la prima è quella mostrata come soluzione, le altre sono forme accettate, per esempio il plurale), `i` i cinque indizi, dal più difficile al più facile. Maiuscole, accenti e articoli («la», «il»…) non contano quando si controlla la risposta.
 
+**Gli approfondimenti** sono in `index.html`, nella lista `const APPRO={ … }`: per ogni giorno un elenco di schede con `lab` (etichetta), `v` e `ref` (versetto e riferimento, facoltativi), `q` (il testo) e `src` (la fonte, facoltativa). Un giorno senza voce in `APPRO` non mostra la sezione.
+
 **La parola dei ragazzi sulle pietre** è nella lista `const KN={ … }` di `index.html`.
 
 **La sezione dei ragazzi** è in `bambini/bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
@@ -245,6 +248,14 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 
 ### Presentazione e orari dal 16 dicembre
 - ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, chiesa di…». In alternativa: tutto aperto come prima del 16.
+
+### Per approfondire
+- ✅ **Schede affiancate da scorrere, con un’etichetta per ogni testo, subito dopo «Un piccolo impegno».**
+- Riquadro chiuso in fondo al giorno, da aprire con un tocco, con o senza etichette.
+- Sezione sempre aperta in fondo al giorno.
+- Riquadro chiuso subito dopo la "Magnifica Humanitas".
+
+Nel primo testo del 16 la frase sull’incarnazione non ha fonte né virgolette, perché la fonte non è nota.
 
 ### Il titolo del riquadro audio
 - ✅ **«Una voce della Comunità»**, perché a parlare è una persona della parrocchia. Prima era «La storia del giorno». Le altre proposte: «La testimonianza del giorno», oppure «Ascolta» seguito dal nome di chi parla (solo con il suo consenso).

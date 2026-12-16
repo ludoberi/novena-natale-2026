@@ -188,6 +188,17 @@ details p{margin:0 0 14px;font-size:16px}
 .segno{background:linear-gradient(135deg,var(--wine),#5d3a80);color:#fffaf0;border-radius:14px;padding:14px 16px;margin-top:22px}
 .segno h3{color:#fff;font-size:18px}
 .segno p{margin:6px 0 0;font-size:16.5px}
+.appro .apsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-top:6px}
+.appro .apsc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.apcard{flex:0 0 86%;max-width:460px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.apcard:only-child{flex-basis:100%}
+.ap{padding:4px 0 4px 14px;border-left:4px solid var(--gold)}
+.apl{margin:0 0 6px;font:700 12.5px "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.apv{margin:0;font:italic 500 18px/1.5 Lora,Georgia,serif}
+.ap .ref{margin-top:2px}
+.apq{margin:10px 0 0;font-size:16.5px;line-height:1.65}
+.aps{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.apn{margin:8px 0 0;font-size:13px;color:var(--soft);text-align:right}
 .mh blockquote{margin:8px 0 0;padding:4px 0 4px 16px;border-left:4px solid var(--gold);font-size:16.5px;line-height:1.65}
 .casa{border:2px solid var(--gold);border-radius:16px;padding:20px;margin-top:14px}
 .casa h3{font-size:22px}
@@ -318,6 +329,14 @@ c:'Mi preparo a celebrare il mistero del Natale, andando a trovare una persona s
 /* sagome della Santa Famiglia con i bambini, ricavate dall'immagine del sussidio */
 const SIL='M664,239 L658,234 L645,233 L641,230 L640,198 L636,188 L625,177 L616,173 L606,173 L587,162 L575,162 L558,171 L541,169 L523,177 L490,146 L481,141 L478,136 L480,122 L490,110 L490,90 L497,76 L495,64 L490,56 L488,36 L472,22 L467,11 L459,5 L436,0 L402,0 L392,8 L376,13 L370,20 L368,28 L358,37 L355,43 L355,61 L352,72 L364,90 L360,112 L369,126 L370,138 L379,149 L379,155 L348,186 L343,187 L340,175 L339,138 L330,98 L315,77 L306,69 L284,63 L276,63 L251,74 L215,109 L191,164 L174,279 L172,278 L173,187 L170,185 L165,189 L159,189 L151,179 L150,167 L146,160 L137,157 L128,146 L111,146 L98,143 L86,150 L71,152 L62,165 L58,165 L51,170 L49,180 L40,192 L41,206 L37,215 L39,222 L47,230 L49,239 L52,242 L76,242 L90,253 L98,256 L102,260 L102,265 L87,277 L73,276 L58,286 L52,286 L46,281 L43,282 L35,298 L30,302 L21,299 L12,301 L18,316 L1,336 L2,339 L12,343 L7,367 L10,370 L20,367 L23,371 L22,387 L26,394 L36,393 L43,402 L57,404 L60,407 L60,412 L24,470 L24,475 L37,486 L38,494 L35,498 L21,497 L14,501 L1,520 L1,531 L6,537 L14,538 L23,543 L41,538 L48,544 L144,544 L154,541 L170,531 L184,534 L224,534 L231,540 L266,541 L275,531 L291,531 L300,523 L317,520 L331,513 L350,513 L358,521 L370,525 L402,525 L412,537 L447,536 L450,534 L448,522 L453,517 L465,524 L480,528 L507,527 L515,533 L551,534 L572,533 L576,529 L577,522 L588,516 L623,518 L626,515 L626,508 L610,453 L610,446 L620,434 L616,421 L616,411 L620,406 L628,404 L631,397 L616,345 L597,311 L597,305 L601,302 L610,302 L621,308 L630,307 L640,300 L645,291 L657,290 L664,286 L669,278 L669,270 L662,259 L665,249Z';
 
+/* Per approfondire: testi per giorno, mostrati come schede affiancate da scorrere.
+   lab = etichetta, v = versetto, ref = riferimento, q = testo, src = fonte (facoltativa) */
+const APPRO={
+16:[{lab:'Dal Vangelo del giorno',v:'«E beato è colui che non trova in me motivo di scandalo»',ref:'Lc 7,23',q:'L’incarnazione non inaugura una improvvisa trasformazione del mondo, ma la sua trasfigurazione nell’amore, dove le cose cambiano solo attraverso i gesti della comunione e della carità.'},
+    {lab:'Dal Concilio Vaticano II',q:'«Con l’incarnazione il Figlio di Dio si è unito in certo modo ad ogni uomo. Ha lavorato con mani d’uomo, ha pensato con intelligenza d’uomo, ha agito con volontà d’uomo, ha amato con cuore d’uomo.»',src:'Concilio Vaticano II, Gaudium et spes, n. 22'}]
+};
+function appro(n){const a=APPRO[n];if(!a)return '';
+  return `<section class="sec appro"><h3>Per approfondire</h3><div class="apsc" tabindex="0" aria-label="Testi per approfondire, scorri per vederli tutti">${a.map((x,i)=>`<div class="apcard"><div class="ap"><p class="apl">${x.lab}</p>${x.v?`<p class="apv">${x.v}</p><div class="ref">${x.ref}</div>`:''}<p class="apq">${x.q}</p>${x.src?`<p class="aps">${x.src}</p>`:''}</div>${a.length>1?`<p class="apn">${i+1} di ${a.length}${i<a.length-1?' · scorri →':''}</p>`:''}</div>`).join('')}</div></section>`}
 const GIOV=[16,17,18,19,20,21,22,23,24];
 const KIDS=[16,17,18,19,20,21,22,23,24];
 const POS={16:0,17:8,18:1,19:7,20:2,21:6,22:3,23:5,24:4};
@@ -458,6 +477,7 @@ function render(d){
   <section class="sec mh"><h3>Dalla "Magnifica Humanitas"</h3><div class="ref">Papa Leone XIV, n. ${d.mh}</div><blockquote>${d.m}</blockquote></section>
   <section class="sec"><h3>Preghiera</h3><p class="prayer">${d.l.join('<br>')}</p><p>Padre nostro.</p></section>
   <div class="segno"><h3>Un piccolo impegno</h3><p>${d.c}</p></div>
+  ${appro(d.n)}
   ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p><p class="kpts">I tuoi punti: <span id="kpts">0</span></p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" scrolling="no" title="Per i ragazzi" hidden></iframe>`:''}
   ${GIOV.includes(d.n)?ybox(d):''}
   <div class="acts">
