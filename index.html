@@ -489,8 +489,8 @@ function render(d){
   ${GIOV.includes(d.n)?ybox(d):''}
   <div class="acts">
     <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
-    <button class="btn" data-go="${prev?prev.n:''}" ${prev?'':'disabled'}>Giorno prima</button>
-    ${next&&!nextOpen?'':`<button class="btn" data-go="${next?next.n:''}" ${next?'':'disabled'}>Giorno dopo</button>`}
+    ${prev?`<button class="btn" data-go="${prev.n}">Giorno prima</button>`:''}
+    ${next&&nextOpen?`<button class="btn" data-go="${next.n}">Giorno dopo</button>`:''}
   </div>`;
   card.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.go;if(!n)return;if(isOpen(n))open(n,true);else locked(n)}));
   const yb=document.getElementById('ybtn');
