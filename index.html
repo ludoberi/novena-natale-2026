@@ -458,7 +458,7 @@ function render(d){
   <section class="sec mh"><h3>Dalla "Magnifica Humanitas"</h3><div class="ref">Papa Leone XIV, n. ${d.mh}</div><blockquote>${d.m}</blockquote></section>
   <section class="sec"><h3>Preghiera</h3><p class="prayer">${d.l.join('<br>')}</p><p>Padre nostro.</p></section>
   <div class="segno"><h3>Un piccolo impegno</h3><p>${d.c}</p></div>
-  ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p><p class="kpts">I tuoi punti: <span id="kpts">0</span></p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" title="Per i ragazzi" hidden></iframe>`:''}
+  ${KIDS.includes(d.n)?`<div class="kids"><div><h3>Per i ragazzi</h3><p>Una vignetta da colorare e un quiz a punti.</p><p class="kpts">I tuoi punti: <span id="kpts">0</span></p></div><button class="btn kbtn" id="kidsbtn" type="button" aria-expanded="false">Apri</button></div><iframe class="kframe" id="kidsframe" scrolling="no" title="Per i ragazzi" hidden></iframe>`:''}
   ${GIOV.includes(d.n)?ybox(d):''}
   <div class="acts">
     <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
@@ -522,7 +522,7 @@ function updPts(){const k=document.getElementById('kpts');if(k){let t=0;try{cons
   const y=document.getElementById('ytot');if(y)y.textContent=ytot(yload())}
 window.addEventListener('storage',e=>{if(!e.key||e.key==='novena-punti'||e.key==='novena-giovani')updPts()});
 /* ===== Per gli adolescenti e i giovani: header nella pagina, contenuto in giovani/giovani-NN.html ===== */
-function ybox(d){return `<div class="yb"><div><h3>Per gli adolescenti e i giovani</h3><p>Ogni sera una sfida nuova da scoprire. Quanti punti riuscirai a fare?</p><p class="ypts">I tuoi punti: <span id="ytot">0</span></p></div><button class="btn ybtn" id="ybtn" type="button" aria-expanded="false" aria-controls="giovaniframe">Apri</button></div><iframe class="gframe" id="giovaniframe" title="Per gli adolescenti e i giovani" hidden></iframe>`}
+function ybox(d){return `<div class="yb"><div><h3>Per gli adolescenti e i giovani</h3><p>Ogni sera una sfida nuova da scoprire. Quanti punti riuscirai a fare?</p><p class="ypts">I tuoi punti: <span id="ytot">0</span></p></div><button class="btn ybtn" id="ybtn" type="button" aria-expanded="false" aria-controls="giovaniframe">Apri</button></div><iframe class="gframe" id="giovaniframe" scrolling="no" title="Per gli adolescenti e i giovani" hidden></iframe>`}
 
 
 function yload(){try{return JSON.parse(localStorage.getItem('novena-giovani'))||{}}catch(e){return {}}}
