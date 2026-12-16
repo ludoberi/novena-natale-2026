@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 .btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-color-scheme:dark){.yhead .kt{color:var(--gold)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yhead .kt{color:var(--gold)}}
 .ybody{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:6px 16px 18px;background:var(--panel)}
 .ybody[hidden],.yp [hidden]{display:none!important}
 .yp{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -54,7 +54,7 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 .tabu{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
 .tabu span{padding:6px 12px;border-radius:999px;border:2px solid #c0392b;color:#c0392b;font-weight:600;text-decoration:line-through}
 .tword{font-weight:700;color:var(--wine)}
-@media (prefers-color-scheme:dark){.tword{color:var(--gold)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tword{color:var(--gold)}}
 .clues{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
 .clues li{padding:6px 12px;border-radius:10px;background:var(--wine);color:#fff;font-weight:600}
 .clues li.no{background:transparent;color:var(--soft);border:1px dashed var(--line);font-weight:400}
@@ -63,8 +63,9 @@ h4{font-family:Lora,Georgia,serif;font-weight:600}
 /* niente barra di scorrimento interna: l’altezza del riquadro si adatta da sola */
 html{overflow:hidden}
 .yinvito{margin:14px 0 2px;font:700 18px/1.4 "Comic Neue","Trebuchet MS",sans-serif;color:#43205f}
-@media (prefers-color-scheme:dark){.yinvito{color:var(--gold)}}
-@media (prefers-color-scheme:dark){.tabu span{color:#ff8f80;border-color:#ff8f80}.ycol{border-color:#cbbfd8}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yinvito{color:var(--gold)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabu span{color:#ff8f80;border-color:#ff8f80}:root:not([data-theme=light]) .ycol{border-color:#cbbfd8}}
+:root[data-theme=light]{color-scheme:light}
 </style>
 </head>
 <body>

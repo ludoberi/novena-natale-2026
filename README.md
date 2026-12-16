@@ -261,6 +261,10 @@ Nel primo testo del 16 la frase sull’incarnazione non ha fonte né virgolette,
 ### Il titolo del riquadro audio
 - ✅ **«Una voce della Comunità»**, perché a parlare è una persona della parrocchia. Prima era «La storia del giorno». Le altre proposte: «La testimonianza del giorno», oppure «Ascolta» seguito dal nome di chi parla (solo con il suo consenso).
 
+### Tema chiaro o scuro
+- ✅ **Sempre chiaro**, anche sui telefoni impostati con il tema scuro: in ogni pagina il tag `<html>` ha `data-theme="light"`.
+- Tema automatico (chiaro o scuro secondo il telefono). Non eliminato: per riattivarlo basta togliere `data-theme="light"` dal tag `<html>` di ogni pagina. La versione con il tema automatico, già controllata per la leggibilità, è salvata anche nel ramo `tema-scuro` del repository ludoberi/novena-natale-2026.
+
 ### Musica di sottofondo
 Mentre suona l’audio di «Una voce della Comunità»:
 - ✅ **la musica si mette in pausa e riparte da sola alla fine** (o quando si mette in pausa l’audio o si cambia giorno). Alla fine dell’audio la musica parte anche se prima non suonava. Se qualcuno aveva spento la musica con il pulsante, resta spenta.
