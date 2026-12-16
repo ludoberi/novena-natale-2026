@@ -188,7 +188,14 @@ details p{margin:0 0 14px;font-size:16px}
 .segno{background:linear-gradient(135deg,var(--wine),#5d3a80);color:#fffaf0;border-radius:14px;padding:14px 16px;margin-top:22px}
 .segno h3{color:#fff;font-size:18px}
 .segno p{margin:6px 0 0;font-size:16.5px}
-.appro .apsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-top:6px}
+.appro{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.appro summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font:600 20px Lora,Georgia,serif;color:var(--wine)}
+.appro summary::-webkit-details-marker{display:none}
+.appro summary small{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);display:flex;align-items:center;gap:8px}
+.appro summary small::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.appro[open] summary small::after{transform:rotate(225deg);margin-top:4px}
+.appro summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.appro .apsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin-top:2px}
 .appro .apsc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .apcard{flex:0 0 86%;max-width:460px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;display:flex;flex-direction:column;justify-content:space-between}
 .apcard:only-child{flex-basis:100%}
@@ -336,7 +343,7 @@ const APPRO={
     {lab:'Dal Concilio Vaticano II',q:'«Con l’incarnazione il Figlio di Dio si è unito in certo modo ad ogni uomo. Ha lavorato con mani d’uomo, ha pensato con intelligenza d’uomo, ha agito con volontà d’uomo, ha amato con cuore d’uomo.»',src:'Concilio Vaticano II, Gaudium et spes, n. 22'}]
 };
 function appro(n){const a=APPRO[n];if(!a)return '';
-  return `<section class="sec appro"><h3>Per approfondire</h3><div class="apsc" tabindex="0" aria-label="Testi per approfondire, scorri per vederli tutti">${a.map((x,i)=>`<div class="apcard"><div class="ap"><p class="apl">${x.lab}</p>${x.v?`<p class="apv">${x.v}</p><div class="ref">${x.ref}</div>`:''}<p class="apq">${x.q}</p>${x.src?`<p class="aps">${x.src}</p>`:''}</div>${a.length>1?`<p class="apn">${i+1} di ${a.length}${i<a.length-1?' · scorri →':''}</p>`:''}</div>`).join('')}</div></section>`}
+  return `<details class="appro"><summary><span>Per approfondire</span><small>${a.length} ${a.length===1?'testo':'testi'}</small></summary><div class="apsc" tabindex="0" aria-label="Testi per approfondire, scorri per vederli tutti">${a.map((x,i)=>`<div class="apcard"><div class="ap"><p class="apl">${x.lab}</p>${x.v?`<p class="apv">${x.v}</p><div class="ref">${x.ref}</div>`:''}<p class="apq">${x.q}</p>${x.src?`<p class="aps">${x.src}</p>`:''}</div>${a.length>1?`<p class="apn">${i+1} di ${a.length}${i<a.length-1?' · scorri →':''}</p>`:''}</div>`).join('')}</div></details>`}
 const GIOV=[16,17,18,19,20,21,22,23,24];
 const KIDS=[16,17,18,19,20,21,22,23,24];
 const POS={16:0,17:8,18:1,19:7,20:2,21:6,22:3,23:5,24:4};

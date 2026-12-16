@@ -49,7 +49,7 @@ La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello ste
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
-   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16): schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
+   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16): un riquadro chiuso che si apre con un tocco e contiene schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
 9. il riquadro **Per gli adolescenti e i giovani** (vedi sotto);
 10. il riquadro **Per i ragazzi** (vedi sotto);
 11. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
@@ -250,7 +250,7 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - ✅ **La prima frase con il link «Scopri di più…» e, per gli orari, solo il pulsante «Orari della Novena».** Prima versione: «Scopri di più» come pulsante e, sopra il pulsante degli orari, il titolo «Ci incontriamo» con la riga «Stasera ore…, chiesa di…». In alternativa: tutto aperto come prima del 16.
 
 ### Per approfondire
-- ✅ **Schede affiancate da scorrere, con un’etichetta per ogni testo, subito dopo «Un piccolo impegno».**
+- ✅ **Riquadro chiuso subito dopo «Un piccolo impegno», che si apre con un tocco; dentro, schede affiancate da scorrere, con un’etichetta per ogni testo.**
 - Riquadro chiuso in fondo al giorno, da aprire con un tocco, con o senza etichette.
 - Sezione sempre aperta in fondo al giorno.
 - Riquadro chiuso subito dopo la "Magnifica Humanitas".
