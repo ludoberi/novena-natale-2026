@@ -215,6 +215,8 @@ details p{margin:0 0 14px;font-size:16px}
 .card.in>*{animation:rise .6s both}
 .card.in>*:nth-child(2){animation-delay:.06s}.card.in>*:nth-child(3){animation-delay:.12s}.card.in>*:nth-child(4){animation-delay:.18s}.card.in>*:nth-child(n+5){animation-delay:.24s}
 .count{font-size:clamp(64px,10vw,96px)!important;color:var(--wine);line-height:1}
+.count.oggi{font-size:clamp(40px,6vw,56px)!important}
+.count.oggi small{font-size:.5em}
 .count small{font-size:.32em;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--ink);letter-spacing:0}
 .cal{list-style:none;padding:0;margin:20px 0 0}
 .cal li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -422,7 +424,7 @@ function waiting(){
   const left=Math.max(0,Math.round((start16-t)/864e5));
   card.innerHTML=`
   <p class="date">Novena di Natale 2026</p>
-  <h2 class="count">${left===0?'Stasera':left} <small>${left===0?'alle '+ORA[16]:left===1?'giorno':'giorni'}</small></h2>
+  <h2 class="count${left===0?' oggi':''}">${left===0?'Stasera':left} <small>${left===0?'alle '+ORA[16]:left===1?'giorno':'giorni'}</small></h2>
   <p class="tag">${left===0?'si scopre la prima parola della novena':'all’inizio della Novena 2026'}</p>
   <ul class="cal">${D.map(d=>`<li><span class="d">${d.n} dic</span><span><b>${d.t}</b><br><span class="w">${WD[d.n]} ore ${ORA[d.n]}, ${LUOGO[d.n]}</span></span></li>`).join('')}</ul>`;
   anim();draw();
