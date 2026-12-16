@@ -423,7 +423,7 @@ function waiting(){
   card.innerHTML=`
   <p class="date">Novena di Natale 2026</p>
   <h2 class="count">${left===0?'Stasera':left} <small>${left===0?'alle '+ORA[16]:left===1?'giorno':'giorni'}</small></h2>
-  <p class="tag">${left===0?'si posa la prima pietra dell’arco':'all’inizio della Novena 2026'}</p>
+  <p class="tag">${left===0?'si scopre la prima parola della novena':'all’inizio della Novena 2026'}</p>
   <ul class="cal">${D.map(d=>`<li><span class="d">${d.n} dic</span><span><b>${d.t}</b><br><span class="w">${WD[d.n]} ore ${ORA[d.n]}, ${LUOGO[d.n]}</span></span></li>`).join('')}</ul>`;
   anim();draw();
 }
