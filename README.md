@@ -191,7 +191,7 @@ Cose da sapere:
 
 **La sezione dei ragazzi** è in `bambini/bambini-NN.html`. I testi si trovano nell’intestazione (titolo e frase della pietra), nel riquadro «La storia di oggi» e nel riquadro «Il Vangelo di oggi». Le domande del quiz sono nella lista `const Q=[ … ]`: per ogni domanda `src` è l’etichetta, `q` la domanda, `o` le tre risposte, `a` la posizione di quella giusta (0, 1 o 2) e `w` la spiegazione.
 
-**Gli audio di «Una voce della Comunità»** vanno nella cartella `audio`, con il nome `giorno-16.mp3` … `giorno-24.mp3`. Non serve toccare il codice: la pagina cerca da sola il file del giorno e mostra il riquadro solo se lo trova. Se il file manca, il riquadro non si vede. Gli audio ricevuti in altri formati (per esempio .ogg o .mpeg da WhatsApp) vanno convertiti in MP3: quelli del 16 e del 20 sono stati convertiti in MP3 mono a 96 kbps, con il volume uniformato.
+**Gli audio di «Una voce della Comunità»** vanno nella cartella `audio`, con il nome `giorno-16.mp3` … `giorno-24.mp3`. Non serve toccare il codice: la pagina cerca da sola il file del giorno e mostra il riquadro solo se lo trova. Se il file manca, il riquadro non si vede. Gli audio ricevuti in altri formati (per esempio .ogg o .mpeg da WhatsApp) vanno convertiti in MP3: quelli già inseriti sono stati convertiti in MP3 mono a 96 kbps, con il volume uniformato.
 
 ## Le scelte fatte e le alternative
 
@@ -286,7 +286,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina) e il 20 (Clelia); mancano 17, 18, 19, 21, 22, 23 e 24.
+- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo) e il 20 (Clelia); mancano 19, 21, 22, 23 e 24.
 
 ## Diritti
 
