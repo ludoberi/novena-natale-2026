@@ -49,7 +49,7 @@ La pagina porta questo segno nelle case. Mezz’ora prima della novena in chiesa
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
-   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16): un riquadro chiuso che si apre con un tocco e contiene schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
+   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16 e il 17): un riquadro chiuso che si apre con un tocco e contiene schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
 9. il riquadro **Per gli adolescenti e i giovani** (vedi sotto);
 10. il riquadro **Per i ragazzi** (vedi sotto);
 11. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
@@ -257,6 +257,14 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Riquadro chiuso subito dopo la "Magnifica Humanitas".
 
 Nel primo testo del 16 la frase sull’incarnazione non ha fonte né virgolette, perché la fonte non è nota.
+
+Testi presenti:
+- 16 dicembre: «Dal Vangelo del giorno» (Lc 7,23), «Dal Concilio Vaticano II» (Gaudium et spes, n. 22), «Una poesia» («Il mio Dio è fragile», Juan Arias).
+- 17 dicembre: «Una riflessione» («Si entra in una persona non per prenderne possesso», don Primo Mazzolari).
+
+Per la poesia di Juan Arias e la riflessione di don Primo Mazzolari:
+- ✅ **Scheda con titolo, autore e una breve presentazione scritta da Claude**, senza il testo originale.
+- Testo completo dell’opera. Non usato: Claude non riproduce testi protetti da diritto d’autore, nemmeno in parte.
 
 ### Quando si apre la parola del giorno
 - ✅ **Mezz’ora prima della novena in chiesa** (19:00, il 19 e il 20 alle 17:30, il 24 alle 23:00), così chi viene in chiesa la può leggere prima.
