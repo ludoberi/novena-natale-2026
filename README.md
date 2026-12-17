@@ -1,6 +1,6 @@
 # Novena di Natale 2026: «Fa’ come Dio, diventa uomo!»
 
-Pagina web della Novena di Natale 2026 dell’Unità pastorale SS. Salvatore - S. Paolo di Nicosia, con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV. La novena si tiene dal 16 al 24 dicembre 2026 nella chiesa di San Francesco di Paola (sabato 19 nella chiesa di San Paolo). La pagina permette di viverla anche a casa: ogni giorno, all’ora della novena in chiesa, si scopre la parola di quel giorno.
+Pagina web della Novena di Natale 2026 dell’Unità pastorale SS. Salvatore - S. Paolo di Nicosia, con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV. La novena si tiene dal 16 al 24 dicembre 2026 nella chiesa di San Francesco di Paola (sabato 19 nella chiesa di San Paolo). La pagina permette di viverla anche a casa: ogni giorno, mezz’ora prima della novena in chiesa, si scopre la parola di quel giorno.
 
 Indirizzi della pagina:
 - su GitHub Pages (indirizzo da condividere): https://san-francesco-nicosia.github.io/Novena-2026/
@@ -29,7 +29,7 @@ Entrambi accompagnano i nove giorni con brani della "Magnifica Humanitas", la pr
 
 Il segno della novena è una **grotta fatta di pietre con una parola**. Ogni sera si presenta una parola, e ogni parola è un atteggiamento che Gesù ci insegna facendosi uomo: umiltà, fragilità, ascolto e così via.
 
-La pagina porta questo segno nelle case. In chiesa si posa la pietra e nello stesso momento, all’ora della novena, sulla pagina si colora la stessa pietra.
+La pagina porta questo segno nelle case. Mezz’ora prima della novena in chiesa, sulla pagina si colora la pietra del giorno; poi in chiesa si posa la stessa pietra.
 
 ## Cosa trova chi apre la pagina
 
@@ -87,23 +87,23 @@ La grotta e le vignette sono disegnate direttamente nel codice e il logo è incl
 ## Come funziona
 
 ### L’apertura dei giorni
-Ogni giorno si apre **all’ora della novena in chiesa di quel giorno**:
+Ogni giorno si apre **mezz’ora prima della novena in chiesa di quel giorno**:
 
-| Giorno | Ora | Chiesa |
-|---|---|---|
-| Mercoledì 16 | 19:30 | San Francesco di Paola |
-| Giovedì 17 | 19:30 | San Francesco di Paola |
-| Venerdì 18 | 19:30 | San Francesco di Paola |
-| Sabato 19 | 18:00 | San Paolo |
-| Domenica 20 | 18:00 | San Francesco di Paola |
-| Lunedì 21 | 19:30 | San Francesco di Paola |
-| Martedì 22 | 19:30 | San Francesco di Paola |
-| Mercoledì 23 | 19:30 | San Francesco di Paola |
-| Giovedì 24 | 23:30 | San Francesco di Paola |
+| Giorno | Si apre sulla pagina | Novena in chiesa | Chiesa |
+|---|---|---|---|
+| Mercoledì 16 | 19:00 | 19:30 | S. Francesco di Paola |
+| Giovedì 17 | 19:00 | 19:30 | S. Francesco di Paola |
+| Venerdì 18 | 19:00 | 19:30 | S. Francesco di Paola |
+| Sabato 19 | 17:30 | 18:00 | S. Paolo |
+| Domenica 20 | 17:30 | 18:00 | S. Francesco di Paola |
+| Lunedì 21 | 19:00 | 19:30 | S. Francesco di Paola |
+| Martedì 22 | 19:00 | 19:30 | S. Francesco di Paola |
+| Mercoledì 23 | 19:00 | 19:30 | S. Francesco di Paola |
+| Giovedì 24 | 23:00 | 23:30 | S. Francesco di Paola |
 
-Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con ora e chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio, per esempio «Questa parola si apre Sabato 19 dicembre alle 18:00». Se la pagina è aperta all’ora della novena, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
+Prima del 16 dicembre la pagina mostra quanti giorni mancano «all’inizio della Novena 2026» e l’elenco dei nove giorni con l’ora della novena in chiesa. Se qualcuno tocca una pietra ancora chiusa compare un messaggio con l’ora in cui si apre, per esempio «Questa parola si apre Sabato 19 dicembre alle 17:30». Se la pagina è aperta in quel momento, la pietra nuova si apre da sola e compare il messaggio «È stata scoperta la parola di oggi».
 
-Gli orari sono nella lista `const ORA={ … }` di `index.html`, le chiese in `const LUOGO={ … }`. I nomi delle chiese sono scritti «chiesa di S. Francesco di Paola» e «chiesa di S. Paolo», con la minuscola.
+Gli orari della novena in chiesa sono nella lista `const ORA={ … }` di `index.html` (sono quelli mostrati negli orari), gli orari di apertura sulla pagina in `const APRE={ … }`, le chiese in `const LUOGO={ … }`. I nomi delle chiese sono scritti «chiesa di S. Francesco di Paola» e «chiesa di S. Paolo», con la minuscola.
 
 L’ora è quella del telefono di chi legge. Chi cambia l’ora a mano può aprire prima i giorni: per una novena è un limite accettabile.
 
@@ -257,6 +257,10 @@ Per ogni scelta sono elencate tutte le opzioni considerate. Quella scelta è seg
 - Riquadro chiuso subito dopo la "Magnifica Humanitas".
 
 Nel primo testo del 16 la frase sull’incarnazione non ha fonte né virgolette, perché la fonte non è nota.
+
+### Quando si apre la parola del giorno
+- ✅ **Mezz’ora prima della novena in chiesa** (19:00, il 19 e il 20 alle 17:30, il 24 alle 23:00), così chi viene in chiesa la può leggere prima.
+- All’ora della novena in chiesa. Era la prima versione (fino al 17 dicembre).
 
 ### Il titolo del riquadro audio
 - ✅ **«Una voce della Comunità»**, perché a parlare è una persona della parrocchia. Prima era «La storia del giorno». Le altre proposte: «La testimonianza del giorno», oppure «Ascolta» seguito dal nome di chi parla (solo con il suo consenso).
