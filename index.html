@@ -350,7 +350,7 @@ const APPRO={
     {lab:'Parole del Papa',v:'«L’ascolto genera cammini di liberazione»',ref:'Papa Leone XIV'}],
 };
 function appro(n){const a=APPRO[n];if(!a)return '';
-  return `<details class="appro"><summary><span>Per approfondire</span><small>${a.length} ${a.length===1?'testo':'testi'}</small></summary><div class="apsc" tabindex="0" aria-label="Testi per approfondire, scorri per vederli tutti">${a.map((x,i)=>`<div class="apcard"><div class="ap"><p class="apl">${x.lab}</p>${x.v?`<p class="apv">${x.v}</p><div class="ref">${x.ref}</div>`:''}${x.q?`<p class="apq">${x.q}</p>`:''}${x.src?`<p class="aps">${x.src}</p>`:''}</div>${a.length>1?`<p class="apn">${i+1} di ${a.length}${i<a.length-1?' · scorri →':''}</p>`:''}</div>`).join('')}</div></details>`}
+  return `<details class="appro"><summary><span>Per approfondire</span><small>${a.length} ${a.length===1?'testo':'testi'}</small></summary><div class="apsc" tabindex="0" aria-label="Testi per approfondire, scorri per vederli tutti">${a.map((x,i)=>`<div class="apcard"><div class="ap"><p class="apl">${x.lab}</p>${x.v?`${[].concat(x.v).map(s=>`<p class="apv">${s}</p>`).join('')}<div class="ref">${x.ref}</div>`:''}${x.q?`<p class="apq">${x.q}</p>`:''}${x.src?`<p class="aps">${x.src}</p>`:''}</div>${a.length>1?`<p class="apn">${i+1} di ${a.length}${i<a.length-1?' · scorri →':''}</p>`:''}</div>`).join('')}</div></details>`}
 const GIOV=[16,17,18,19,20,21,22,23,24];
 const KIDS=[16,17,18,19,20,21,22,23,24];
 const POS={16:0,17:8,18:1,19:7,20:2,21:6,22:3,23:5,24:4};
