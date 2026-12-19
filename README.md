@@ -49,7 +49,7 @@ La pagina porta questo segno nelle case. Mezz’ora prima della novena in chiesa
 6. il brano della **"Magnifica Humanitas"**, sempre visibile;
 7. **la preghiera**: tre invocazioni «Vieni, Signore Gesù…» e il Padre nostro;
 8. **un piccolo impegno** da vivere in casa;
-   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora il 16 e il 17): un riquadro chiuso che si apre con un tocco e contiene schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
+   - **Per approfondire**, solo nei giorni che hanno dei testi in più (per ora dal 16 al 20): un riquadro chiuso che si apre con un tocco e contiene schede affiancate da scorrere con il dito, ognuna con un’etichetta («Dal Vangelo del giorno», «Dal Concilio Vaticano II»…);
 9. il riquadro **Per gli adolescenti e i giovani** (vedi sotto);
 10. il riquadro **Per i ragazzi** (vedi sotto);
 11. il pulsante **Condividi su WhatsApp**, che manda il link diretto a quel giorno.
@@ -261,10 +261,29 @@ Nel primo testo del 16 la frase sull’incarnazione non ha fonte né virgolette,
 Testi presenti:
 - 16 dicembre: «Dal Vangelo del giorno» (Lc 7,23), «Dal Concilio Vaticano II» (Gaudium et spes, n. 22), «Una poesia» («Il mio Dio è fragile», Juan Arias).
 - 17 dicembre: «Una riflessione» («Si entra in una persona non per prenderne possesso», don Primo Mazzolari).
+- 18 dicembre: «Una preghiera» («Salvare in noi un piccolo pezzo di Dio», Etty Hillesum, Preghiera della domenica mattina, 12 luglio 1942).
+- 19 dicembre: «Una preghiera» («Mio Dio, prendimi per mano», Etty Hillesum).
+- 20 dicembre: «Un video» («L’intelligenza è artificiale ma la direzione resta umana», Salvatore Scellato, TEDxCatania), con il link a YouTube.
 
-Per la poesia di Juan Arias e la riflessione di don Primo Mazzolari:
-- ✅ **Scheda con titolo, autore e una breve presentazione scritta da Claude**, senza il testo originale.
-- Testo completo dell’opera. Non usato: Claude non riproduce testi protetti da diritto d’autore, nemmeno in parte.
+Per i testi di Juan Arias, don Primo Mazzolari ed Etty Hillesum:
+- ✅ **Testo completo, inserito da Ludovica** nella pagina, sul sito ufficiale e su ludoberi.
+- Scheda con titolo, autore e una breve presentazione scritta da Claude, senza il testo originale. È la versione rimasta sulla pagina di claude.ai, che pubblica Claude: Claude non riproduce testi protetti da diritto d’autore.
+
+Per il video del 20:
+- ✅ **Solo il link «Apri su YouTube»**: la pagina non carica niente da YouTube e il video si apre in una nuova scheda o nell’app.
+- Video dentro la scheda, con la copertina e il tasto play: il video si carica solo al tocco e ferma la musica di sottofondo. Provato e scartato.
+
+Campi di ogni scheda, nell’oggetto `APPRO` di `index.html`:
+- `lab`: l’etichetta in alto (per esempio «Una preghiera»);
+- `v`: il titolo o la frase in corsivo. Per mettere più frasi una sotto l’altra si scrivono tra parentesi quadre, separate da virgole: `v:['«prima frase»','«seconda frase»']`;
+- `ref`: l’autore o il riferimento, sotto `v`;
+- `q`: il testo, facoltativo (se manca non compare niente);
+- `src`: la fonte in piccolo in fondo, facoltativa;
+- `yt`: il codice del video di YouTube, facoltativo (aggiunge il link «Apri su YouTube»).
+
+Le schede hanno ciascuna la propria altezza: una scheda corta non si allunga quanto quella accanto. In alto il riquadro dice «1 testo» o «N testi» anche quando c’è un video; le altre possibilità erano «contenuti» oppure «1 video».
+
+Attenzione: nei testi racchiusi tra apostrofi dritti (`'…'`) va usato l’apostrofo tipografico `’` (per esempio `l’uomo`). Un apostrofo dritto chiude il testo a metà e blocca tutta la pagina.
 
 ### Quando si apre la parola del giorno
 - ✅ **Mezz’ora prima della novena in chiesa** (19:00, il 19 e il 20 alle 17:30, il 24 alle 23:00), così chi viene in chiesa la può leggere prima.
@@ -314,7 +333,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo) e il 20 (Clelia); mancano 19, 21, 22, 23 e 24.
+- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo), il 19 (Andrea) e il 20 (Clelia, sostituito il 18 dicembre con una nuova versione); mancano 21, 22, 23 e 24.
 
 ## Diritti
 
