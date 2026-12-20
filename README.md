@@ -263,11 +263,12 @@ Testi presenti:
 - 17 dicembre: «Una riflessione» («Si entra in una persona non per prenderne possesso», don Primo Mazzolari).
 - 18 dicembre: «Una preghiera» («Salvare in noi un piccolo pezzo di Dio», Etty Hillesum, Preghiera della domenica mattina, 12 luglio 1942).
 - 19 dicembre: «Una preghiera» («Mio Dio, prendimi per mano», Etty Hillesum).
-- 20 dicembre: «Un video» («L’intelligenza è artificiale ma la direzione resta umana», Salvatore Scellato, TEDxCatania), con il link a YouTube.
+- 20 dicembre: «Lettera ai reggitori dei popoli» (san Francesco d’Assisi, Fonti Francescane nn. 210-213), con il link «Leggi di più» al commento su vita.sanfrancesco.org; poi «Un video» («L’intelligenza è artificiale ma la direzione resta umana», Salvatore Scellato, TEDxCatania), con il link a YouTube.
 
-Per i testi di Juan Arias, don Primo Mazzolari ed Etty Hillesum:
+Per i testi di Juan Arias, don Primo Mazzolari, Etty Hillesum e la lettera di san Francesco (traduzione delle Fonti Francescane):
 - ✅ **Testo completo, inserito da Ludovica** nella pagina, sul sito ufficiale e su ludoberi.
 - Scheda con titolo, autore e una breve presentazione scritta da Claude, senza il testo originale. È la versione rimasta sulla pagina di claude.ai, che pubblica Claude: Claude non riproduce testi protetti da diritto d’autore.
+- Per la lettera di san Francesco: traduzione di Claude dall’originale latino, senza la benedizione finale di Numeri 6, che non fa parte della lettera. Non scelta.
 
 Per il video del 20:
 - ✅ **Solo il link «Apri su YouTube»**: la pagina non carica niente da YouTube e il video si apre in una nuova scheda o nell’app.
@@ -279,7 +280,12 @@ Campi di ogni scheda, nell’oggetto `APPRO` di `index.html`:
 - `ref`: l’autore o il riferimento, sotto `v`;
 - `q`: il testo, facoltativo (se manca non compare niente);
 - `src`: la fonte in piccolo in fondo, facoltativa;
-- `yt`: il codice del video di YouTube, facoltativo (aggiunge il link «Apri su YouTube»).
+- `yt`: il codice del video di YouTube, facoltativo (aggiunge il link «Apri su YouTube»);
+- `url`: un link a una pagina web, facoltativo; `lt` è il testo del link (se manca, compare «Leggi di più»).
+
+Per il link della lettera di san Francesco:
+- ✅ **«Leggi di più»**, sottolineato, nello stesso stile di «Apri su YouTube».
+- «Leggi la lettera e il commento →» oppure «Leggi il commento →», con la freccia.
 
 Le schede hanno ciascuna la propria altezza: una scheda corta non si allunga quanto quella accanto. In alto il riquadro dice «1 testo» o «N testi» anche quando c’è un video; le altre possibilità erano «contenuti» oppure «1 video».
 
