@@ -20,6 +20,6 @@ Su GitHub, per aggiungere un audio: apri la cartella `audio`, scegli «Add file 
 
 La pagina cerca da sola il file del giorno: se c'è, nel riquadro «Una voce della Comunità» compare il lettore; se non c'è, il riquadro resta nascosto. Usa il formato MP3: i file .ogg o .mpeg (per esempio i vocali di WhatsApp) vanno prima convertiti.
 
-Già inseriti: `giorno-16.mp3` (Cristina), `giorno-17.mp3` (Rosalba), `giorno-18.mp3` (Angelo), `giorno-19.mp3` (Andrea) e `giorno-20.mp3` (Clelia, nuova versione del 18 dicembre).
+Già inseriti: `giorno-16.mp3` (Cristina), `giorno-17.mp3` (Rosalba), `giorno-18.mp3` (Angelo), `giorno-19.mp3` (Andrea), `giorno-20.mp3` (Clelia, nuova versione del 18 dicembre) e `giorno-21.mp3` (Stefania).
 
 GitHub non conserva le cartelle vuote: questo file serve anche a tenere la cartella nel repository.

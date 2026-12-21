@@ -339,7 +339,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo), il 19 (Andrea) e il 20 (Clelia, sostituito il 18 dicembre con una nuova versione); mancano 21, 22, 23 e 24.
+- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo), il 19 (Andrea), il 20 (Clelia, sostituito il 18 dicembre con una nuova versione) e il 21 (Stefania); mancano 22, 23 e 24.
 
 ## Diritti
 
