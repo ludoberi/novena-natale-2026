@@ -567,9 +567,9 @@ function natale(){
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#giorno-(\d+)$/);if(m&&+m[1]!==cur)open(+m[1])});
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 window.addEventListener('message',e=>{const f=document.getElementById('kidsframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.kidsH)f.style.height=(e.data.kidsH+6)+'px';if(f&&e.source===f.contentWindow)updPts();const g=document.getElementById('giovaniframe');if(g&&e.source===g.contentWindow){if(e.data&&e.data.giovaniH)g.style.height=(e.data.giovaniH+6)+'px';updPts()}});
-/* «L’Evangelo» nella grotta, dal 25 dicembre in poi: 8 secondi i personaggi, poi una strofa, a turno.
+/* «L’Evangelo» nella grotta, dal 25 dicembre in poi: si parte dal testo, poi 5 secondi i personaggi e di nuovo una strofa, a turno.
    Una strofa comincia con una parte con il titolo (<b>…</b>); le parti senza titolo che seguono scorrono di seguito.
-   Le righe compaiono una alla volta (0,6 secondi l’una); poi il testo completo resta 12 secondi.
+   Le righe compaiono una alla volta (RIGA = 0,4 secondi l’una); poi il testo completo resta NTESTO = 7 secondi.
    Ogni elemento di VANGELO è una parte: <b>…</b> per il titolo in maiuscoletto, <br> per andare a capo.
    Gli apostrofi vanno scritti ’ (non ') */
 const VANGELO=[
@@ -583,16 +583,16 @@ const VANGELO=[
 'primizia di quelli che dormono<br>principio della nuova creazione<br>primogenito di molti fratelli.',
 '<b>L’Evangelo</b>è che se uno è in Cristo<br>è una nuova creatura:<br>le cose vecchie sono passate<br>ecco sono divenute nuove.',
 ];
-const NPERS=8,NTESTO=12;
+const NPERS=5,NTESTO=7,RIGA=.4;
 {const nx=document.getElementById('natxt');let k=-1,sec=0,testo=false,dur=NTESTO;
  /* mostra la parte i: le righe compaiono una alla volta */
  const mostra=i=>{k=i;const s=VANGELO[k],tit=/^<b>/.test(s),r=s.replace(/^<b>(.*?)<\/b>/,'$1<br>').split('<br>');
-  nx.innerHTML='<div>'+r.map((x,j)=>`<span class="ln" style="animation-delay:${(j*.6).toFixed(1)}s">${tit&&!j?'<b>'+x+'</b>':x}</span>`).join('')+'</div>';
-  svg.classList.add('txt');nx.classList.add('on');testo=true;sec=0;dur=NTESTO+Math.ceil(r.length*.6)};
+  nx.innerHTML='<div>'+r.map((x,j)=>`<span class="ln" style="animation-delay:${(j*RIGA).toFixed(1)}s">${tit&&!j?'<b>'+x+'</b>':x}</span>`).join('')+'</div>';
+  svg.classList.add('txt');nx.classList.add('on');testo=true;sec=0;dur=NTESTO+Math.ceil(r.length*RIGA)};
  setInterval(()=>{
   if(upTo()!==31||!VANGELO.length){if(testo||k>=0){svg.classList.remove('txt');nx.classList.remove('on');testo=false;k=-1;sec=0}return}
   sec++;
-  if(!testo&&sec>=NPERS)mostra((k+1)%VANGELO.length);
+  if(!testo&&(k<0||sec>=NPERS))mostra((k+1)%VANGELO.length);
   else if(testo&&sec>=dur){const n=(k+1)%VANGELO.length;
    /* la parte dopo senza titolo continua la stessa strofa: si cambia il testo senza tornare ai personaggi */
    if(n&&!/^<b>/.test(VANGELO[n])){nx.classList.remove('on');sec=-99;setTimeout(()=>{if(upTo()===31)mostra(n)},1500)}
