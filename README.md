@@ -339,7 +339,7 @@ Pulsante per tornare su:
 | Gio 24 dicembre | Lc 2,8-12 (lo stesso brano della pagina dei giovani) |
 
 ## Cose ancora aperte
-- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo), il 19 (Andrea), il 20 (Clelia, sostituito il 18 dicembre con una nuova versione) , il 21 (Stefania) , il 22 (Chiara) e il 23 (Maria Antonella); manca il 24.
+- **Audio di «Una voce della Comunità»**: inseriti il 16 (Cristina), il 17 (Rosalba), il 18 (Angelo), il 19 (Andrea), il 20 (Clelia, sostituito il 18 dicembre con una nuova versione) , il 21 (Stefania) , il 22 (Chiara) , il 23 (Maria Antonella) e il 24 (Davide). Ci sono tutti.
 
 ## Diritti
 
@@ -348,3 +348,22 @@ Il codice della pagina e i disegni (grotta e vignette) sono stati realizzati per
 I testi dei sussidi appartengono alla Conferenza Episcopale Pugliese. I testi biblici sono tratti dai sussidi. Il testo della "Magnifica Humanitas" appartiene alla Santa Sede. Il logo appartiene all’Unità pastorale SS. Salvatore - S. Paolo. La base musicale nella cartella `musica` non è stata realizzata per questo progetto e appartiene a chi l’ha registrata.
 
 Per questo il repository non ha una licenza libera: prima di riusare i testi altrove, chiedere il permesso a chi ne detiene i diritti.
+
+
+## Dal 25 dicembre: «L’Evangelo»
+
+Dalla mezzanotte del 25 dicembre, senza scadenza, la pagina cambia così:
+- **Nella grotta** si alternano i personaggi (Maria, Giuseppe e il Bambino) e il testo «L’Evangelo»: 8 secondi i personaggi, poi una parte del testo. Le righe compaiono una alla volta (0,6 secondi l’una); quando il testo è completo resta 12 secondi, poi sfuma e tornano i personaggi. Mentre c’è il testo, i personaggi restano appena visibili sullo sfondo.
+- **Sotto «Insieme verso il Natale»** compare il testo intero, diviso in strofe.
+- **Il riquadro del giorno** non apre più il 24 da solo: mostra «Buon Natale!» e invita a toccare una pietra per rileggere la parola di ogni giorno.
+
+Il testo si scrive una volta sola, nell’elenco `VANGELO` di `index.html`: una parte per riga, `<b>…</b>` per il titolo della strofa, `<br>` per andare a capo, apostrofi `’`. È diviso in 9 parti di 6 righe al massimo, perché entrino nella grotta anche sul telefono; nel testo sotto il titolo le parti senza titolo si uniscono alla strofa precedente. I tempi si cambiano in `NPERS` (personaggi) e `NTESTO` (testo).
+
+Con `#anteprima` nell’indirizzo, il menu ha anche la voce «25 dicembre e dopo» per provarlo.
+
+Come compare il testo nella grotta:
+- ✅ **Una riga alla volta**, con una piccola dissolvenza.
+- Tutto insieme, con una dissolvenza lenta. Era la prima versione.
+- Lettera per lettera, come una macchina da scrivere: più d’effetto, ma con le strofe lunghe ci vogliono diversi secondi per leggere la frase intera.
+
+Il testo «L’Evangelo» l’ha inserito Ludovica: l’autore non è indicato e Claude non trascrive testi che possono essere protetti.
