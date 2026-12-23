@@ -79,6 +79,14 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .fig{position:relative;z-index:1;max-width:600px;margin:0 auto}
 .fig>svg{display:block;width:100%;height:auto;aspect-ratio:1000/880;overflow:visible}
 .stoneg{cursor:pointer}
+/* dal 25 dicembre: nella grotta si alternano i personaggi e il testo «L’Evangelo» */
+.natxt{position:absolute;left:31%;width:38%;top:42%;height:52%;display:flex;align-items:center;justify-content:center;text-align:center;font:italic 500 clamp(10px,2.75vw,15px)/1.3 Lora,Georgia,serif;color:#fff4c9;text-shadow:0 1px 8px rgba(20,8,31,.9);opacity:0;transition:opacity 1.4s;pointer-events:none}
+.natxt.on{opacity:1}
+.natxt .ln{display:block;animation:lnIn 1s both}
+@keyframes lnIn{from{opacity:0;transform:translateY(6px)}}
+.natxt b{display:block;font:600 .78em "Source Sans 3",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#f6d77e;margin-bottom:.5em;line-height:1.3}
+#arch .ppl{transition:opacity 1.4s}
+#arch.txt .ppl{opacity:.1}
 .stoneg{cursor:pointer;outline:none}
 .stoneg:focus-visible .sp{stroke:var(--gold);stroke-width:4}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px;color:#e6dcf0;margin-top:6px}
@@ -89,6 +97,11 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
 .how{max-width:620px;margin:0 auto;font-size:16.5px;color:#3f3150;line-height:1.6}
 .how h2{font-size:28px;color:#3a2450;margin-bottom:6px}
 .how p{margin:0 0 10px}
+/* dal 25 dicembre: il testo «L’Evangelo» intero sotto «Insieme verso il Natale» */
+.evang[hidden]{display:none}
+.evang{margin:12px 0 18px;font:italic 500 17px/1.6 Lora,Georgia,serif;color:#3a2450}
+.evang p{margin:0 0 14px}
+.evang b{display:block;font:700 13px/1.4 "Source Sans 3",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#8a5a12;margin-bottom:2px}
 .cal2{margin-top:22px}
 #presmore[hidden],#calist[hidden],#calh[hidden],.tonight[hidden],.morebtn[hidden],.linkbtn[hidden]{display:none}
 .linkbtn{background:none;border:0;padding:4px 0;min-height:44px;font:600 16.5px "Source Sans 3",sans-serif;color:#3a2450;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -118,13 +131,14 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-
   <p class="theme">Novena di Natale 2026 con riferimenti all’Enciclica "Magnifica Humanitas" di Papa Leone XIV</p>
   <p class="sub">Dal 16 al 24 dicembre</p>
 </header>
-  <div class="fig"><svg id="arch" role="group" aria-label="Arco di nove pietre, una per giorno"></svg></div>
+  <div class="fig"><svg id="arch" role="group" aria-label="Arco di nove pietre, una per giorno"></svg><div class="natxt" id="natxt" aria-hidden="true"></div></div>
   <div class="sim" id="simbox" hidden><label for="simday">Anteprima per gli organizzatori, simula la data:</label>
     <select id="simday"></select></div>
   </div>
   <div class="dawn">
   <div class="how" id="pres">
     <h2 id="presh">La Novena</h2>
+    <div class="evang" id="evang" hidden></div>
     <p>Nove parole per prepararci al Natale, una per ogni giorno, per assumere quegli atteggiamenti che Gesù ci insegna facendosi uomo.</p>
     <div id="presmore">
     <p>Ci lasciamo raggiungere da una storia, dalla Parola, da una preghiera e da un piccolo impegno da vivere in casa. Ci accompagnano alcune parole della "Magnifica Humanitas", la lettera di Papa Leone XIV sulla custodia della persona umana.</p>
@@ -378,7 +392,7 @@ let sim=null,cur=null;const shown=new Set();
 const upTo=()=>sim??realDay;
 const isOpen=n=>n<=upTo();
 if(preview){document.getElementById('simbox').hidden=false;
-  sel.innerHTML='<option value="">Data di oggi</option>'+D.map(d=>`<option value="${d.n}">${d.n} dicembre</option>`).join('');
+  sel.innerHTML='<option value="">Data di oggi</option>'+D.map(d=>`<option value="${d.n}">${d.n} dicembre</option>`).join('')+'<option value="31">25 dicembre e dopo</option>';
   sel.addEventListener('change',()=>{sim=sel.value?+sel.value:null;start()});}
 {const st=document.getElementById('stars');let q=7,h='';const r=()=>(q=q*16807%2147483647)/2147483647;
  for(let i=0;i<46;i++)h+=`<span style="left:${(r()*100).toFixed(1)}%;top:${(r()*92).toFixed(1)}%;animation-delay:${(r()*4).toFixed(2)}s;transform:scale(${(0.6+r()*1.1).toFixed(2)})"></span>`;st.innerHTML=h;}
@@ -428,7 +442,7 @@ function draw(){
   s+=`<path d="M236,836 L236,520 Q236,262 500,250 Q764,262 764,520 L764,836 Z" fill="${all?'#8f939b':'rgba(255,255,255,.07)'}" stroke="rgba(255,255,255,.28)" stroke-width="3" ${all?'':'stroke-dasharray="10 8"'}/>`;
   s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="#1c0d2c"/>`;
   s+=`<path d="M300,836 L300,540 Q300,336 500,326 Q700,336 700,540 L700,836 Z" fill="url(#cave)"/>`;
-  s+=people(all);
+  s+=`<g class="ppl">${people(all)}</g>`;
   let order=0;
   D.forEach(d=>{
     const n=d.n,[cx,cy,rx,ry,rot]=ST[n],open=isOpen(n),fresh=open&&!shown.has(n),on=n===cur,key=n===24;
@@ -529,6 +543,7 @@ function open(n,scroll){
 }
 /* dal 16 dicembre la presentazione e gli orari si chiudono: restano la prima frase, la riga di stasera e i pulsanti per aprire il resto */
 function compactIntro(){
+  document.getElementById('evang').hidden=upTo()!==31||!VANGELO.length;
   const on=upTo()>=16,pm=document.getElementById('presmore'),pb=document.getElementById('presbtn'),cl=document.getElementById('calist'),cb=document.getElementById('calbtn'),tn=document.getElementById('tonight');
   pb.hidden=!on;cb.hidden=!on;pm.hidden=on;cl.hidden=on;pb.textContent='Scopri di più…';document.getElementById('presh').textContent=on?'Insieme verso il Natale':'La Novena';document.getElementById('calh').hidden=on;cb.textContent='Orari della Novena';pb.setAttribute('aria-expanded',!on);cb.setAttribute('aria-expanded',!on);
   const t=new Date(),oggi=sim??((t.getFullYear()===2026&&t.getMonth()===11)?t.getDate():0);
@@ -542,11 +557,43 @@ function start(){
   if(up<16){waiting();return}
   const h=location.hash.match(/^#giorno-(\d+)$/),want=h?+h[1]:null;
   if(want&&!isOpen(want))locked(want);
+  if(up===31&&!(want&&isOpen(want))){natale();return}
   open(want&&isOpen(want)?want:Math.min(up,24));
+}
+/* dal 25 dicembre: «L’Evangelo» intero nella presentazione; il riquadro del giorno si apre solo toccando una pietra */
+function natale(){
+  cur=null;
+  const ev=document.getElementById('evang');
+  if(VANGELO.length){const st=[];VANGELO.forEach(x=>{if(/^<b>/.test(x)||!st.length)st.push(x);else st[st.length-1]+='<br>'+x});ev.innerHTML=st.map(x=>'<p>'+x+'</p>').join('');ev.hidden=false}
+  card.innerHTML=`<p class="date">Natale del Signore</p><h2>Buon Natale!</h2><p class="tag">Tocca una pietra dell’arco per rileggere la parola di ogni giorno della novena.</p>`;
+  anim();draw();
 }
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#giorno-(\d+)$/);if(m&&+m[1]!==cur)open(+m[1])});
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 window.addEventListener('message',e=>{const f=document.getElementById('kidsframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.kidsH)f.style.height=(e.data.kidsH+6)+'px';if(f&&e.source===f.contentWindow)updPts();const g=document.getElementById('giovaniframe');if(g&&e.source===g.contentWindow){if(e.data&&e.data.giovaniH)g.style.height=(e.data.giovaniH+6)+'px';updPts()}});
+/* «L’Evangelo» nella grotta, dal 25 dicembre in poi: 8 secondi i personaggi, poi una parte del testo, a turno.
+   Le righe compaiono una alla volta (0,6 secondi l’una); poi il testo completo resta 12 secondi.
+   Ogni elemento di VANGELO è una parte: <b>…</b> per il titolo in maiuscoletto, <br> per andare a capo.
+   Gli apostrofi vanno scritti ’ (non ') */
+const VANGELO=[
+'<b>L’Evangelo</b>è la ricchezza di Dio<br>nella nostra povertà<br>è la pace di Dio<br>nella nostra inquietudine',
+'è la forza di Dio<br>nella nostra fragilità<br>è la certezza di Dio<br>nei nostri dubbi',
+'è la vittoria di Dio<br>nelle nostre sconfitte<br>è la parola di Dio<br>nei nostri silenzi',
+'è la vita di Dio<br>nella nostra caducità<br>è la consolazione di Dio<br>in mezzo alle prove<br>e ai mille turbamenti della vita.',
+'<b>L’Evangelo è l’annuncio</b>che non siamo amati perchè siamo belli<br>ma che siamo belli perchè siamo amati.',
+'<b>L’Evangelo è la bella notizia</b>che i peccatori sono perdonati<br>e non c’è sotto il cielo e sulla terra<br>un mistero più grande<br>che il perdono dei peccati.',
+'<b>L’Evangelo è Cristo</b>che non solo è morto per i nostri peccati<br>ma è Risorto',
+'primizia di quelli che dormono<br>principio della nuova creazione<br>primogenito di molti fratelli.',
+'<b>L’Evangelo</b>è che se uno è in Cristo<br>è una nuova creatura:<br>le cose vecchie sono passate<br>ecco sono divenute nuove.',
+];
+const NPERS=8,NTESTO=12;
+{const nx=document.getElementById('natxt');let k=-1,sec=0,testo=false,dur=NTESTO;
+ setInterval(()=>{
+  if(upTo()!==31||!VANGELO.length){if(testo||k>=0){svg.classList.remove('txt');nx.classList.remove('on');testo=false;k=-1;sec=0}return}
+  sec++;
+  if(!testo&&sec>=NPERS){k=(k+1)%VANGELO.length;const r=VANGELO[k].replace(/^<b>(.*?)<\/b>/,'$1<br>').split('<br>'),tit=/^<b>/.test(VANGELO[k]);nx.innerHTML='<div>'+r.map((x,i)=>`<span class="ln" style="animation-delay:${(i*.6).toFixed(1)}s">${tit&&!i?'<b>'+x+'</b>':x}</span>`).join('')+'</div>';dur=NTESTO+Math.ceil(r.length*.6);svg.classList.add('txt');nx.classList.add('on');testo=true;sec=0}
+  else if(testo&&sec>=dur){svg.classList.remove('txt');nx.classList.remove('on');testo=false;sec=0}
+ },1000);}
 start();
 setInterval(()=>{const d=calcDay();if(d!==realDay){realDay=d;if(sim==null){start();if(d>=16&&d<=24)say('È stata scoperta la parola di oggi')}}},30000);
 
