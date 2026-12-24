@@ -354,7 +354,7 @@ Per questo il repository non ha una licenza libera: prima di riusare i testi alt
 
 Dal 25 dicembre alle 2 di notte, senza scadenza, la pagina cambia così (fino alle 2 resta aperto il 24):
 - **Nella grotta** si alternano i personaggi (Maria, Giuseppe e il Bambino) e il testo «L’Evangelo»: si parte dal testo; i personaggi tornano solo tra una strofa e l’altra, per 5 secondi. Le righe compaiono una alla volta (0,4 secondi l’una); quando una parte è completa resta 7 secondi. Le parti senza titolo continuano la strofa precedente senza tornare ai personaggi. Mentre c’è il testo, i personaggi restano appena visibili sullo sfondo.
-- **Il riquadro del giorno** non apre più il 24 da solo: mostra «Buon Natale!», poi il testo intero de «L’Evangelo», diviso in strofe, e invita a toccare una pietra per rileggere la parola di ogni giorno.
+- **Il riquadro del giorno** non apre più il 24 da solo: mostra «Buon Natale!», poi il testo intero de «L’Evangelo», diviso in strofe, e invita a toccare una parola del presepe per rileggere quel giorno della novena.
 
 Il testo si scrive una volta sola, nell’elenco `VANGELO` di `index.html`: una parte per riga, `<b>…</b>` per il titolo della strofa, `<br>` per andare a capo, apostrofi `’`. È diviso in 9 parti di 6 righe al massimo, perché entrino nella grotta anche sul telefono; nel testo sotto il titolo le parti senza titolo si uniscono alla strofa precedente. I tempi si cambiano in `NPERS` (personaggi), `NTESTO` (testo) e `RIGA` (tra una riga e l’altra); l’ora di partenza in `NATALE`.
 
